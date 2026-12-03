@@ -17,8 +17,12 @@
     "cryptopp",
     {
       "name": "glslang",
-      "features": ["tools"]
+      "features": ["tools"],
+      "platform": "!android"
     },
-    "spirv-cross"
+    {
+      "name": "spirv-cross",
+      "platform": "!android"
+    }
   ]
 }
