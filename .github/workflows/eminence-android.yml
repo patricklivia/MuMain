@@ -107,7 +107,8 @@ jobs:
           find "$BUILD_DIR" -name '*.so' -not -path '*/CMakeFiles/*' -exec cp -v {} "$libs/" \;
           if [ -f "$libs/MUnique.Client.Library.so" ]; then mv -v "$libs/MUnique.Client.Library.so" "$libs/libMUnique.Client.Library.so"; fi
           cp -v "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "$libs/"
-          cp -v src/shaders/compiled/* android/app/src/main/assets/shaders/ || true
+          cp -v src/shaders/compiled/*.spv android/app/src/main/assets/shaders/
+          (cd android/app/src/main/assets/shaders && ls *.spv > index.txt && wc -l index.txt)
           ls -la "$libs" | tee ci-logs/libs.txt
           cd android
           gradle --version
