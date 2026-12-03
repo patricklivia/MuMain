@@ -2170,6 +2170,30 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
         MessageBox(nullptr, L"Windows aplication error!", L"Aplication Error", MB_ICONERROR);
         return 0;
     }
+
+#ifdef __ANDROID__
+    // A phone has one window, always the whole screen: config.ini's Width/Height do not apply.
+    // Use the size the window really has, so the game fills the screen instead of a 1024x768 corner.
+    {
+        int screenW = 0;
+        int screenH = 0;
+        SDL_GetWindowSize(g_sdlWindow, &screenW, &screenH);
+        if (screenW > 0 && screenH > 0)
+        {
+            WindowWidth = static_cast<unsigned int>(screenW);
+            WindowHeight = static_cast<unsigned int>(screenH);
+            g_ErrorReport.Write(L"> Android screen size = %d x %d.\r\n", screenW, screenH);
+            UI::Scaling::SetActiveTransform(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
+            // Once everything is up, let the normal resize path refresh the UI, input and RmlUi too.
+            SDL_Event resize{};
+            resize.type = SDL_EVENT_WINDOW_RESIZED;
+            resize.window.windowID = SDL_GetWindowID(g_sdlWindow);
+            resize.window.data1 = screenW;
+            resize.window.data2 = screenH;
+            SDL_PushEvent(&resize);
+        }
+    }
+#endif
     Core::Platform::SetGameWindow(g_sdlWindow);
 
     RefreshWindowContentScale();

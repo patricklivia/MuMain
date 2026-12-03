@@ -11,8 +11,8 @@ android {
         // SDL_GPU renders through Vulkan, available on every device from Android 9 on.
         minSdkVersion 28
         targetSdkVersion 35
-        versionCode 2
-        versionName "0.2-eminence"
+        versionCode 3
+        versionName "0.3-eminence"
         ndk {
             abiFilters 'arm64-v8a'
         }
@@ -26,10 +26,20 @@ android {
             useLegacyPackaging = true
         }
     }
+    signingConfigs {
+        // Fixed key for the test builds, so a new APK installs over the previous one (an APK signed
+        // with a different key is refused as "conflicting package"). Not for a Play Store release.
+        eminenceTeste {
+            storeFile file('../eminence-teste.keystore')
+            storePassword 'eminence-teste'
+            keyAlias 'eminence'
+            keyPassword 'eminence-teste'
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.eminenceTeste
         }
     }
     lint {
