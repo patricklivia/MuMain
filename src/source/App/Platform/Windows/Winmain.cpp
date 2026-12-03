@@ -22,6 +22,9 @@
 #endif
 #include <clocale>
 #include <cstring>
+#ifdef __ANDROID__
+static void AndroidPressEnter(); // defined before WinMain
+#endif
 #include <filesystem>
 #include <optional>
 #include <utility>
@@ -1562,6 +1565,29 @@ MSG MainLoop()
             case SDL_EVENT_KEY_UP:
             case SDL_EVENT_KEY_DOWN:
             {
+#ifdef __ANDROID__
+                // The phone keyboard's Enter arrives as a "\n" in the text, which SDL turns into no
+                // key at all. Drop it from the text and press a real Enter instead (chat, login).
+                if (event.type == SDL_EVENT_TEXT_INPUT && event.text.text != nullptr &&
+                    std::strpbrk(event.text.text, "\r\n") != nullptr)
+                {
+                    std::string rest;
+                    for (const char* c = event.text.text; *c != '\0'; ++c)
+                    {
+                        if (*c != '\r' && *c != '\n')
+                            rest.push_back(*c);
+                    }
+                    if (!rest.empty())
+                    {
+                        SDL_Event text = event;
+                        text.text.text = rest.c_str();
+                        bool propagates = true;
+                        RouteActionInput(text, false, propagates);
+                    }
+                    AndroidPressEnter();
+                    break;
+                }
+#endif
                 bool propagates = true;
                 RouteActionInput(event, false, propagates);
                 break;
@@ -2016,6 +2042,27 @@ static void InitializeWorkingDirectoryAndLog()
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nCmdShow)
 #else
 // Off Windows the Linux entry point (main.cpp) calls this directly.
+#ifdef __ANDROID__
+#include <jni.h>
+// Asks the Java side (GameActivity.pressKey) to press Enter, so SDL's keyboard state sees a real key.
+static void AndroidPressEnter()
+{
+    auto* env = static_cast<JNIEnv*>(SDL_GetAndroidJNIEnv());
+    auto activity = static_cast<jobject>(SDL_GetAndroidActivity());
+    if (env == nullptr || activity == nullptr)
+        return;
+    jclass cls = env->GetObjectClass(activity);
+    jmethodID press = cls != nullptr ? env->GetStaticMethodID(cls, "pressKey", "(I)V") : nullptr;
+    if (press != nullptr)
+        env->CallStaticVoidMethod(cls, press, static_cast<jint>(66)); // KeyEvent.KEYCODE_ENTER
+    if (env->ExceptionCheck())
+        env->ExceptionClear();
+    if (cls != nullptr)
+        env->DeleteLocalRef(cls);
+    env->DeleteLocalRef(activity);
+}
+#endif
+
 int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nCmdShow)
 #endif
 {
