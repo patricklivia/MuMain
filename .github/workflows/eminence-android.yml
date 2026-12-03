@@ -48,6 +48,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
+          # o SDL traz um gradle-wrapper.jar próprio que o validador não conhece; não usamos esse wrapper
+          validate-wrappers: false
 
       - name: Ferramentas
         run: |
@@ -114,6 +116,7 @@ jobs:
       - name: Gravar os logs no ramo eminence-android-logs
         if: always()
         run: |
+          mkdir -p ci-logs
           cd ci-logs
           for f in *.log; do
             [ -f "$f" ] || continue
