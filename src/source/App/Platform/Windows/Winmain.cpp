@@ -2237,6 +2237,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
         }
         return ok;
     };
+#ifdef _WIN32
     // Eminence: ordem de video
     //  1) placa (o que estiver no config, depois DirectX 12 e Vulkan);
     //  2) DirectX 12 compativel (placas Intel antigas, shaders montados na hora);
@@ -2333,6 +2334,14 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
             }
         }
     }
+#else
+    // Android / Linux: no "modo leve" child process; use the configured backend, then Vulkan.
+    bool rendererReady = tryRenderer(renderBackend);
+    if (!rendererReady && renderBackend != "vulkan")
+    {
+        rendererReady = tryRenderer("vulkan");
+    }
+#endif
     if (!rendererReady)
     {
         g_ErrorReport.Write(L"SDL_gpu renderer init failed.\r\n");

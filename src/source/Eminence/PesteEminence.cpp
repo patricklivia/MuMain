@@ -12,7 +12,9 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 namespace Eminence::Peste
 {
