@@ -1,0 +1,136 @@
+# MU Eminence Mobile: compila o cliente MuMain (o mesmo Main do PC) para Android arm64 e gera o APK.
+# Roda a cada envio no ramo "eminence-android" ou à mão (Actions -> Eminence Android APK -> Run workflow).
+# O fim de cada log (configuração, compilação, Gradle) é gravado no ramo "eminence-android-logs"
+# para poder ser lido sem login, junto com o resultado.
+name: Eminence Android APK
+
+on:
+  push:
+    branches: [eminence-android]
+  workflow_dispatch:
+
+concurrency:
+  group: eminence-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  ANDROID_ABI: arm64-v8a
+  ANDROID_API: '28'
+  BUILD_DIR: out/build/android-arm64
+
+jobs:
+  build:
+    name: Compilar APK (Android arm64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Gradle 8.12
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ninja-build python3
+          echo "NDK=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+          mkdir -p ci-logs
+
+      - name: Pacotes do vcpkg (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: eminence-vcpkg-android-arm64-${{ hashFiles('vcpkg.json') }}
+          restore-keys: eminence-vcpkg-android-arm64-
+
+      - name: Configurar (CMake)
+        id: configure
+        run: |
+          set -o pipefail
+          cmake -S . -B "$BUILD_DIR" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DVCPKG_TARGET_TRIPLET=arm64-android \
+            -DANDROID_ABI="$ANDROID_ABI" \
+            -DANDROID_PLATFORM="android-$ANDROID_API" \
+            -DANDROID_STL=c++_shared \
+            -DENABLE_EDITOR=OFF \
+            -DENABLE_CONTROL_SOCKET=OFF \
+            -DENABLE_IN_GAME_TESTS=OFF \
+            -DBUILD_TESTING=OFF \
+            -DMU_WARNINGS_AS_ERRORS=OFF \
+            -DMU_COPY_RUNTIME_ASSETS=OFF \
+            2>&1 | tee ci-logs/configure.log
+
+      - name: Compilar libmain.so
+        id: compile
+        run: |
+          set -o pipefail
+          cmake --build "$BUILD_DIR" --target Main -- -k 0 2>&1 | tee ci-logs/build.log
+
+      - name: Montar o APK
+        id: apk
+        run: |
+          set -o pipefail
+          libs=android/app/libs/$ANDROID_ABI
+          mkdir -p "$libs" android/app/src/main/assets/shaders
+          find "$BUILD_DIR" -name '*.so' -not -path '*/CMakeFiles/*' -exec cp -v {} "$libs/" \;
+          cp -v "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "$libs/"
+          cp -v src/shaders/compiled/* android/app/src/main/assets/shaders/ || true
+          ls -la "$libs" | tee ci-logs/libs.txt
+          cd android
+          gradle --version
+          gradle assembleRelease --no-daemon 2>&1 | tee ../ci-logs/gradle.log
+
+      - name: Publicar o APK (aba Actions -> este run -> Artifacts)
+        if: steps.apk.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MU-Eminence-Android-${{ github.run_number }}
+          path: android/app/build/outputs/apk/release/*.apk
+          retention-days: 30
+
+      - name: Gravar os logs no ramo eminence-android-logs
+        if: always()
+        run: |
+          cd ci-logs
+          for f in *.log; do
+            [ -f "$f" ] || continue
+            grep -n -E "error|Error|ERROR|fatal|FAILED" "$f" | head -300 > "${f%.log}.errors.txt" || true
+            tail -n 400 "$f" > "${f%.log}.tail.txt"
+            rm -f "$f"
+          done
+          {
+            echo "run: ${{ github.run_number }}"
+            echo "sha: ${{ github.sha }}"
+            echo "configure: ${{ steps.configure.outcome }}"
+            echo "compile: ${{ steps.compile.outcome }}"
+            echo "apk: ${{ steps.apk.outcome }}"
+          } > status.txt
+          git init -q .
+          git config user.name "eminence-ci"
+          git config user.email "eminence-ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "logs do run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/eminence-android-logs

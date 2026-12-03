@@ -1,0 +1,19 @@
+// MU Eminence Mobile: Android wrapper around the native MuMain client.
+// The native libraries (libmain.so, libSDL3.so, libc++_shared.so) are built by
+// CMake first and copied into app/libs/<abi>/ (see .github/workflows/eminence-android.yml).
+buildscript {
+    repositories {
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+    }
+}

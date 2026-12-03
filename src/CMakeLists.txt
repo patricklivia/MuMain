@@ -22,8 +22,14 @@ mu_ensure_submodule("ThirdParty/SDL"
   URL "https://github.com/libsdl-org/SDL.git")
 
 # SDL3 — static link, no tests, no install
-set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-set(SDL_STATIC ON CACHE BOOL "" FORCE)
+if(ANDROID)
+  # SDLActivity loads libSDL3.so itself before libmain.so.
+  set(SDL_SHARED ON CACHE BOOL "" FORCE)
+  set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+else()
+  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+  set(SDL_STATIC ON CACHE BOOL "" FORCE)
+endif()
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
 set(SDL_INSTALL OFF CACHE BOOL "" FORCE)
@@ -430,10 +436,12 @@ elseif (APPLE)
     "source/App/Platform/macOS/main.mm"
     "source/App/Platform/Windows/Winmain.cpp")
 elseif (ANDROID)
-  message(FATAL_ERROR "Android is not a supported build target yet: it needs "
-    "an OpenGL ES renderer port, and its entry point is android_main via "
-    "native_app_glue built as a shared library, not an executable. When that "
-    "work starts, add source/App/Platform/Android/ and replace this branch.")
+  # MU Eminence Mobile: SDL3's SDLActivity loads the game as libmain.so and
+  # calls SDL_main (see source/App/Platform/Android/main.cpp). Rendering goes
+  # through SDL_GPU (Vulkan on Android), the same path as the desktop builds.
+  set(MU_APP_ENTRY
+    "source/App/Platform/Android/main.cpp"
+    "source/App/Platform/Windows/Winmain.cpp")
 elseif (UNIX)
   # Linux entry (main.cpp) plus the shared bootstrap/game-loop from Winmain.cpp,
   # which now compiles off Windows (issue #462). main() calls into it.
@@ -461,6 +469,13 @@ if (APPLE)
     MACOSX_BUNDLE_ICON_FILE "MuMain.icns"
     MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/source/App/Platform/macOS/Info.plist.in"
   )
+elseif (ANDROID)
+  # SDLActivity loads "main" (libmain.so) by default.
+  add_library(Main SHARED
+    "${CMAKE_CURRENT_SOURCE_DIR}/${MU_APP_ENTRY}"
+  )
+  set_target_properties(Main PROPERTIES OUTPUT_NAME "main")
+  target_link_libraries(Main PRIVATE android log)
 else()
   add_executable(Main
     "${CMAKE_CURRENT_SOURCE_DIR}/${MU_APP_ENTRY}"

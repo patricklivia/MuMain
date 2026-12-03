@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // SDL3's Java glue lives in org.libsdl.app; the application id is our own.
+    namespace = "org.libsdl.app"
+    compileSdkVersion 35
+    defaultConfig {
+        applicationId "com.eminence.mumobile"
+        // SDL_GPU renders through Vulkan, available on every device from Android 9 on.
+        minSdkVersion 28
+        targetSdkVersion 35
+        versionCode 1
+        versionName "0.1-eminence"
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+    sourceSets.main {
+        java.srcDirs = ['../../src/ThirdParty/SDL/android-project/app/src/main/java']
+        jniLibs.srcDirs = ['libs']
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    lint {
+        abortOnError = false
+    }
+}
