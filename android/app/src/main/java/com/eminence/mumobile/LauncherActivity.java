@@ -48,10 +48,19 @@ import java.util.zip.ZipInputStream;
  */
 public class LauncherActivity extends Activity {
 
-    /** Game files published by the build (GitHub Releases), reachable from any network. */
+    /** Base game files published by the build (GitHub Releases), reachable from any network. */
     private static final String DATA_URL =
             "https://github.com/patricklivia/MuMain/releases/download/android-dados/MU-Eminence-Data.zip";
     private static final String DATA_MARKER = "eminence-data.ok";
+    /**
+     * The Eminence client's own Data (custom items, interface, server names...), the same package
+     * the PC builds with GERAR-DATA-MOBILE (original Lorencia). First from GitHub Releases, if it
+     * was uploaded there; otherwise from the PC's data server on the home network.
+     */
+    private static final String EMINENCE_URL =
+            "https://github.com/patricklivia/MuMain/releases/download/eminence-dados/Data.zip";
+    private static final String EMINENCE_MARKER = "eminence-pc-data.ok";
+    private static final String DEFAULT_PC = "192.168.15.90";
     private static final String DEFAULT_HOST = "179.199.147.193";
     private static final String DEFAULT_PORT = "44406";
 
@@ -74,6 +83,10 @@ public class LauncherActivity extends Activity {
     private File gameDir() {
         File dir = getExternalFilesDir(null);
         return dir != null ? dir : getFilesDir();
+    }
+
+    private boolean eminenceInstalled() {
+        return new File(gameDir(), EMINENCE_MARKER).exists();
     }
 
     private boolean dataInstalled() {
@@ -154,7 +167,11 @@ public class LauncherActivity extends Activity {
     }
 
     private void refreshButton() {
-        if (dataInstalled()) {
+        if (dataInstalled() && !eminenceInstalled()) {
+            playButton.setText("BAIXAR ARQUIVOS DO EMINENCE E JOGAR");
+            status.setText("Faltam os arquivos do Eminence (itens, interface e nomes dos servidores).");
+            progress.setProgress(0);
+        } else if (dataInstalled()) {
             playButton.setText("JOGAR");
             status.setText("Arquivos do jogo instalados.");
             progress.setProgress(1000);
@@ -176,7 +193,7 @@ public class LauncherActivity extends Activity {
         }
         getSharedPreferences("eminence", MODE_PRIVATE).edit().putString("host", host).putString("port", port).apply();
 
-        if (dataInstalled()) {
+        if (dataInstalled() && eminenceInstalled()) {
             startGame(host, port);
             return;
         }
@@ -185,8 +202,16 @@ public class LauncherActivity extends Activity {
         playButton.setEnabled(false);
         new Thread(() -> {
             try {
-                File zip = download();
-                install(zip);
+                if (!dataInstalled()) {
+                    File zip = download(DATA_URL, "MU-Eminence-Data.zip", "Baixando arquivos do jogo");
+                    install(zip, "", "Instalando");
+                    writeMarker(DATA_MARKER, zip.length());
+                    //noinspection ResultOfMethodCallIgnored
+                    zip.delete();
+                }
+                if (!eminenceInstalled()) {
+                    installEminencePackage();
+                }
                 ui.post(() -> {
                     busy = false;
                     playButton.setEnabled(true);
@@ -213,17 +238,47 @@ public class LauncherActivity extends Activity {
     }
 
     /** Downloads the data package, resuming a partial download when possible. */
-    private File download() throws IOException {
-        File part = new File(gameDir(), "MU-Eminence-Data.zip.part");
-        File zip = new File(gameDir(), "MU-Eminence-Data.zip");
+    /** Eminence's own files: GitHub first, then the PC on the home Wi-Fi. Missing is not fatal. */
+    private void installEminencePackage() throws IOException {
+        String pc = getSharedPreferences("eminence", MODE_PRIVATE).getString("pc", DEFAULT_PC);
+        String[] sources = {EMINENCE_URL, "http://" + pc + ":8766/Data.zip"};
+        IOException last = null;
+        for (String source : sources) {
+            File zip;
+            try {
+                zip = download(source, "Eminence-Data.zip", "Baixando arquivos do Eminence");
+            } catch (IOException error) {
+                last = error;
+                continue;
+            }
+            install(zip, "Data/", "Instalando Eminence");
+            writeMarker(EMINENCE_MARKER, zip.length());
+            //noinspection ResultOfMethodCallIgnored
+            zip.delete();
+            return;
+        }
+        // Play with the base files; the button offers the Eminence files again next time.
+        show("Arquivos do Eminence indisponíveis agora (" + (last != null ? last.getMessage() : "?")
+                + "). O jogo abre com os arquivos base.", 1, 1);
+    }
+
+    private void writeMarker(String name, long size) throws IOException {
+        try (Writer marker = new OutputStreamWriter(new FileOutputStream(new File(gameDir(), name)), StandardCharsets.UTF_8)) {
+            marker.write("size=" + size + "\n");
+        }
+    }
+
+    private File download(String url, String fileName, String label) throws IOException {
+        File part = new File(gameDir(), fileName + ".part");
+        File zip = new File(gameDir(), fileName);
         if (zip.exists()) {
             return zip;
         }
 
         long have = part.exists() ? part.length() : 0;
-        HttpURLConnection connection = (HttpURLConnection) new URL(DATA_URL).openConnection();
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setInstanceFollowRedirects(true);
-        connection.setConnectTimeout(20000);
+        connection.setConnectTimeout(url.startsWith("http://") ? 6000 : 20000);
         connection.setReadTimeout(60000);
         if (have > 0) {
             connection.setRequestProperty("Range", "bytes=" + have + "-");
@@ -253,7 +308,7 @@ public class LauncherActivity extends Activity {
                 long now = System.currentTimeMillis();
                 if (now - lastUpdate > 250) {
                     lastUpdate = now;
-                    show(String.format("Baixando arquivos do jogo: %d de %d MB",
+                    show(String.format("%s: %d de %d MB", label,
                             done >> 20, Math.max(total, done) >> 20), done, total);
                 }
             }
@@ -268,7 +323,8 @@ public class LauncherActivity extends Activity {
     }
 
     /** Extracts the package into the game folder (Data/, fonts/, config.ini.template). */
-    private void install(File zip) throws IOException {
+    /** Extracts a package into the game folder, under {@code into} ("" or "Data/"). */
+    private void install(File zip, String into, String label) throws IOException {
         File root = gameDir();
         String rootPath = root.getCanonicalPath() + File.separator;
         long total = zip.length();
@@ -280,6 +336,10 @@ public class LauncherActivity extends Activity {
             long lastUpdate = 0;
             while ((entry = in.getNextEntry()) != null) {
                 String name = entry.getName().replace('\\', '/');
+                if (!into.isEmpty() && name.regionMatches(true, 0, into, 0, into.length())) {
+                    name = name.substring(into.length()); // the package already has the Data/ prefix
+                }
+                name = into + name;
                 File target = new File(root, name);
                 if (!target.getCanonicalPath().startsWith(rootPath)) {
                     continue; // never write outside the game folder
@@ -301,16 +361,11 @@ public class LauncherActivity extends Activity {
                 long now = System.currentTimeMillis();
                 if (now - lastUpdate > 250) {
                     lastUpdate = now;
-                    show("Instalando: " + name, counter.count, total);
+                    show(label + ": " + name, counter.count, total);
                 }
             }
         }
 
-        try (Writer marker = new OutputStreamWriter(new FileOutputStream(new File(root, DATA_MARKER)), StandardCharsets.UTF_8)) {
-            marker.write("size=" + total + "\n");
-        }
-        //noinspection ResultOfMethodCallIgnored
-        zip.delete();
         show("Arquivos instalados!", 1, 1);
     }
 
