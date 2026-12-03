@@ -58,8 +58,8 @@ jobs:
           echo "NDK=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
           mkdir -p ci-logs
 
-      - name: Pacotes do vcpkg (cache)
-        uses: actions/cache@v4
+      - name: Pacotes do vcpkg (restaurar cache)
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/vcpkg/archives
           key: eminence-vcpkg-android-arm64-${{ hashFiles('vcpkg.json') }}
@@ -85,6 +85,13 @@ jobs:
             -DMU_COPY_RUNTIME_ASSETS=OFF \
             2>&1 | tee ci-logs/configure.log
 
+      - name: Pacotes do vcpkg (salvar cache, mesmo se algo falhar)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: eminence-vcpkg-android-arm64-${{ hashFiles('vcpkg.json') }}-${{ github.run_id }}
+
       - name: Compilar libmain.so
         id: compile
         run: |
@@ -98,6 +105,7 @@ jobs:
           libs=android/app/libs/$ANDROID_ABI
           mkdir -p "$libs" android/app/src/main/assets/shaders
           find "$BUILD_DIR" -name '*.so' -not -path '*/CMakeFiles/*' -exec cp -v {} "$libs/" \;
+          if [ -f "$libs/MUnique.Client.Library.so" ]; then mv -v "$libs/MUnique.Client.Library.so" "$libs/libMUnique.Client.Library.so"; fi
           cp -v "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "$libs/"
           cp -v src/shaders/compiled/* android/app/src/main/assets/shaders/ || true
           ls -la "$libs" | tee ci-logs/libs.txt
