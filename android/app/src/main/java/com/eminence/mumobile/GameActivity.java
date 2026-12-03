@@ -95,6 +95,9 @@ public class GameActivity extends SDLActivity {
                 // game library not ready yet
             }
             boolean playing = scene == MAIN_SCENE && !big;
+            if (!playing) {
+                setAttack(0);
+            }
             if (gameControls != null) {
                 gameControls.setVisibility(playing ? View.VISIBLE : View.GONE);
             }
@@ -409,6 +412,14 @@ public class GameActivity extends SDLActivity {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     if (slot == 0) {
                         setAttack(attackMode()); // the game attacks the nearest target while held
+                        follow[0] = new Runnable() {
+                            @Override
+                            public void run() {
+                                setAttack(attackMode()); // renew; the game stops if this stops
+                                UI.postDelayed(this, 150);
+                            }
+                        };
+                        UI.postDelayed(follow[0], 150);
                     } else {
                         longPress[0] = () -> {
                             longPress[0] = null;
@@ -423,6 +434,10 @@ public class GameActivity extends SDLActivity {
                 case MotionEvent.ACTION_CANCEL:
                     v.setAlpha(1f);
                     if (slot == 0) {
+                        if (follow[0] != null) {
+                            UI.removeCallbacks(follow[0]);
+                            follow[0] = null;
+                        }
                         setAttack(0);
                     } else if (longPress[0] != null) {
                         // short tap: choose the skill, then cast it on the last target

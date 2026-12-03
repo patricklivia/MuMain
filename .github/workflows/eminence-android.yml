@@ -119,6 +119,8 @@ jobs:
           # tira os símbolos de depuração (o libmain.so passa de 300 MB com eles)
           "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-unneeded "$libs"/*.so
           ls -la "$libs" | tee ci-logs/libs.txt
+          # Enter do teclado do celular: o "\n" que o SDL descartava vira um Enter de verdade.
+          python3 android/tools/patch_sdl_enter.py
           cd android
           gradle --version
           gradle assembleRelease --no-daemon 2>&1 | tee ../ci-logs/gradle.log

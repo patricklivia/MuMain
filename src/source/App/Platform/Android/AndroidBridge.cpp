@@ -11,6 +11,8 @@
 #include "Engine/Object/ZzzInfomation.h"
 #include "GameLogic/Automation/Attack.h"
 #include "GameLogic/Automation/Skill.h"
+#include "GameLogic/Combat/SkillExecution.h"
+#include "GameLogic/Skills/SkillManager.h"
 #include "Scenes/SceneCore.h"
 #include "UI/Core/WindowSystem.h"
 
@@ -31,6 +33,9 @@ std::atomic<float> g_playerY{-1.f};
 
 // Touch attack (ATK and skill buttons): 0 = off, 1 = monsters, 2 = players (PvP).
 std::atomic<int> g_attackHeld{0};
+// The Java side renews the held attack every 150 ms; if that stops (button hidden, app paused),
+// the attack ends by itself instead of running forever.
+std::atomic<int> g_attackHeldFrames{0};
 // One cast from a skill button: frames left to try, and on whom.
 std::atomic<int> g_attackOnceFrames{0};
 std::atomic<int> g_attackOnceMode{1};
@@ -107,7 +112,7 @@ void AndroidBridgeFrame()
         const OBJECT* o = &c->Object;
         if (c == Hero || !o->Live || !o->Visible || c->Dead > 0)
             continue;
-        const bool monster = o->Kind == KIND_MONSTER;
+        const bool monster = o->Kind == KIND_MONSTER && IsMonster(c);
         const bool player = o->Kind == KIND_PLAYER;
         if (!monster && !player)
             continue;
@@ -147,6 +152,19 @@ void AndroidBridgeFrame()
     // ATK held or a skill button tapped: attack the nearest target without the mouse, the same
     // way the MU Helper does (walks into range when needed, casts the selected skill).
     int mode = g_attackHeld.load();
+    if (mode != 0)
+    {
+        const int left = g_attackHeldFrames.load();
+        if (left <= 0)
+        {
+            g_attackHeld.store(0);
+            mode = 0;
+        }
+        else
+        {
+            g_attackHeldFrames.store(left - 1);
+        }
+    }
     const int onceFrames = g_attackOnceFrames.load();
     const bool once = mode == 0 && onceFrames > 0;
     if (once)
@@ -162,20 +180,28 @@ void AndroidBridgeFrame()
     const ActionSkillType skill = CharacterAttribute != nullptr
                                       ? static_cast<ActionSkillType>(CharacterAttribute->Skill[Hero->CurrentSkill])
                                       : AT_SKILL_UNDEFINED;
+    // Same order as the MU Helper: one action at a time, the skill only when it can be used now
+    // (mana, cooldown, range), otherwise the normal attack.
+    if (GameLogic::Automation::IsSwingInProgress())
+        return;
+
     bool done = false;
+    bool castTried = false;
     if (skill > AT_SKILL_UNDEFINED)
     {
         using GameLogic::Automation::SkillResult;
-        const SkillResult result =
-            GameLogic::Automation::CastSkill(skill, targetKey >= 0, targetKey, pvp, kHuntingDistance);
-        done = result == SkillResult::Cast;
-        if ((result == SkillResult::Refused || result == SkillResult::NotAttackable) && targetKey >= 0)
+        const float distance = gSkillManager.GetSkillDistance(skill, Hero);
+        if (targetKey < 0 || GameLogic::Combat::CanExecuteSkill(Hero, skill, distance))
         {
-            const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, kHuntingDistance);
-            done = basic == GameLogic::Automation::AttackResult::Attacked;
+            castTried = true;
+            const SkillResult result =
+                GameLogic::Automation::CastSkill(skill, targetKey >= 0, targetKey, pvp, kHuntingDistance);
+            done = result == SkillResult::Cast;
+            if (result == SkillResult::Refused || result == SkillResult::NotAttackable)
+                castTried = false;
         }
     }
-    else if (targetKey >= 0)
+    if (!castTried && targetKey >= 0 && !Hero->Movement)
     {
         const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, kHuntingDistance);
         done = basic == GameLogic::Automation::AttackResult::Attacked;
@@ -211,6 +237,7 @@ JNIEXPORT jfloatArray JNICALL Java_com_eminence_mumobile_GameActivity_nativeAim(
 JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeSetAttack(JNIEnv*, jclass, jint mode)
 {
     g_attackHeld.store(mode);
+    g_attackHeldFrames.store(mode != 0 ? 30 : 0); // about half a second until the next renewal
 }
 
 // Skill button tap: cast the selected skill once (trying for up to about a second).
