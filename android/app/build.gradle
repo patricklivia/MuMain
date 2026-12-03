@@ -11,8 +11,8 @@ android {
         // SDL_GPU renders through Vulkan, available on every device from Android 9 on.
         minSdkVersion 28
         targetSdkVersion 35
-        versionCode 10
-        versionName "0.10-eminence"
+        versionCode 11
+        versionName "0.11-eminence"
         ndk {
             abiFilters 'arm64-v8a'
         }

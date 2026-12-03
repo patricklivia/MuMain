@@ -50,6 +50,8 @@ public class GameActivity extends SDLActivity {
 
     private boolean helperOn;
     private boolean autoPotOn;
+    private boolean itemsOn;
+    private static final int FILL_OFF = Color.argb(45, 20, 16, 12);
     /** PvP mode: skills aim at the nearest player, with Ctrl held (forced attack, as on the PC). */
     static volatile boolean pvpMode;
 
@@ -61,6 +63,7 @@ public class GameActivity extends SDLActivity {
     private static native void nativeAttackOnce(int mode);
     private static native void nativeToggleSkillList();
     private static native void nativeAssignSkill(int slot);
+    private static native boolean nativeSkillGridOpen();
 
     private static int attackMode() {
         return pvpMode ? 2 : 1;
@@ -214,33 +217,46 @@ public class GameActivity extends SDLActivity {
             stick.setLayoutParams(p);
         });
 
-        // Top right: windows and menus.
-        LinearLayout menus = row();
-        menus.addView(keyButton("C", KeyEvent.KEYCODE_C, 40, 40));
-        menus.addView(keyButton("V", KeyEvent.KEYCODE_V, 40, 40));
-        menus.addView(keyButton("M", KeyEvent.KEYCODE_M, 40, 40));
-        menus.addView(keyButton("MAPA", KeyEvent.KEYCODE_TAB, 54, 40));
-        menus.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 60, 40));
-        menus.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 46, 40));
-        game.addView(menus, at(Gravity.TOP | Gravity.END, 0, 4, 6, 0));
-
-        // Under it: automation, coloured by state.
-        LinearLayout auto = row();
-        TextView pot = pill("AUTO POT\nOFF", 80, 42, Color.argb(110, 40, 34, 26));
+        // Top right, always: ITENS (names of what is on the ground, Alt), AUTO POT, HELPER and the
+        // MENU button that opens everything else. Kept small and see-through.
+        LinearLayout top = row();
+        TextView items = pill("ITENS\nOFF", 58, 38, FILL_OFF);
+        items.setOnClickListener(v -> {
+            tapKeys(new int[]{KeyEvent.KEYCODE_ALT_LEFT});
+            itemsOn = !itemsOn;
+            paintToggle((TextView) v, "ITENS", itemsOn);
+        });
+        TextView pot = pill("AUTO POT\nOFF", 70, 38, FILL_OFF);
         pot.setOnClickListener(v -> {
             tapKeys(new int[]{KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_Q});
             autoPotOn = !autoPotOn;
             paintToggle((TextView) v, "AUTO POT", autoPotOn);
         });
-        TextView config = pill("CONFIG\nHELPER", 70, 42, Color.argb(100, 20, 16, 12));
-        config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
-        TextView helper = pill("HELPER\nOFF", 80, 42, Color.argb(110, 40, 34, 26));
+        TextView helper = pill("HELPER\nOFF", 64, 38, FILL_OFF);
         helper.setOnClickListener(v -> {
             tapKeys(new int[]{KeyEvent.KEYCODE_MOVE_HOME});
             helperOn = !helperOn;
             paintToggle((TextView) v, "HELPER", helperOn);
         });
-        TextView pvp = pill("PVP\nOFF", 60, 42, Color.argb(110, 40, 34, 26));
+        TextView menuButton = pill("MENU", 54, 38, FILL_OFF);
+        top.addView(items);
+        top.addView(pot);
+        top.addView(helper);
+        top.addView(menuButton);
+        game.addView(top, at(Gravity.TOP | Gravity.END, 0, 4, 6, 0));
+
+        // The MENU panel: windows, chat, PvP, helper settings. Closed by default.
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout windows = row();
+        windows.addView(keyButton("C", KeyEvent.KEYCODE_C, 40, 38));
+        windows.addView(keyButton("V", KeyEvent.KEYCODE_V, 40, 38));
+        windows.addView(keyButton("M", KeyEvent.KEYCODE_M, 40, 38));
+        windows.addView(keyButton("MAPA", KeyEvent.KEYCODE_TAB, 52, 38));
+        windows.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 58, 38));
+        windows.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 46, 38));
+        LinearLayout extra = row();
+        TextView pvp = pill("PVP\nOFF", 58, 38, FILL_OFF);
         pvp.setOnClickListener(v -> {
             pvpMode = !pvpMode;
             paintToggle((TextView) v, "PVP", pvpMode);
@@ -248,24 +264,29 @@ public class GameActivity extends SDLActivity {
                     ? "PVP: ATK e skills atacam o jogador mais perto"
                     : "PVP desligado: ATK e skills atacam monstros", Toast.LENGTH_SHORT).show();
         });
-        auto.addView(pvp);
-        auto.addView(pot);
-        auto.addView(config);
-        auto.addView(helper);
-        game.addView(auto, at(Gravity.TOP | Gravity.END, 0, 50, 6, 0));
-
-        // Potions, under the automation row (right thumb).
-        LinearLayout potions = row();
-        potions.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 42, 42));
-        potions.addView(keyButton("W", KeyEvent.KEYCODE_W, 42, 42));
-        potions.addView(keyButton("E", KeyEvent.KEYCODE_E, 42, 42));
-        potions.addView(keyButton("R", KeyEvent.KEYCODE_R, 42, 42));
-        game.addView(potions, at(Gravity.TOP | Gravity.END, 0, 98, 6, 0));
+        TextView config = pill("CONFIG\nHELPER", 70, 38, FILL_OFF);
+        config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
+        extra.addView(pvp);
+        extra.addView(config);
+        extra.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 38, 38));
+        extra.addView(keyButton("W", KeyEvent.KEYCODE_W, 38, 38));
+        extra.addView(keyButton("E", KeyEvent.KEYCODE_E, 38, 38));
+        extra.addView(keyButton("R", KeyEvent.KEYCODE_R, 38, 38));
+        panel.addView(windows);
+        panel.addView(extra);
+        panel.setGravity(Gravity.END);
+        panel.setVisibility(View.GONE);
+        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 48, 6, 0));
+        menuButton.setOnClickListener(v -> {
+            boolean open = panel.getVisibility() != View.VISIBLE;
+            panel.setVisibility(open ? View.VISIBLE : View.GONE);
+            ((TextView) v).setText(open ? "FECHAR" : "MENU");
+        });
 
         // Bottom right: ATK with the five skills around it.
         TextView atk = skillButton("ATK", 0, 78);
         game.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 16, 24, 78, 78));
-        TextView skills = pill("SKILLS", 62, 34, Color.argb(110, 40, 34, 26));
+        TextView skills = pill("SKILLS", 62, 34, FILL_OFF);
         skills.setOnClickListener(v -> {
             try {
                 nativeToggleSkillList();
@@ -306,12 +327,12 @@ public class GameActivity extends SDLActivity {
         TextView view = new TextView(this);
         view.setText(text);
         view.setGravity(Gravity.CENTER);
-        view.setTextColor(GOLD);
+        view.setTextColor(Color.argb(210, 240, 214, 150));
         view.setTextSize(text.replace("\n", "").length() > 3 ? 11 : 16);
         view.setShadowLayer(3f, 0f, 1f, Color.BLACK);
         GradientDrawable background = new GradientDrawable();
         background.setColor(fill);
-        background.setStroke(dp(1.5f), Color.argb(150, 210, 170, 90));
+        background.setStroke(dp(1.2f), Color.argb(110, 210, 170, 90));
         background.setCornerRadius(dp(Math.min(widthDp, heightDp) / 2f));
         view.setBackground(background);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(widthDp), dp(heightDp));
@@ -323,7 +344,7 @@ public class GameActivity extends SDLActivity {
     private void paintToggle(TextView view, String name, boolean on) {
         view.setText(name + (on ? "\nLIGADO" : "\nOFF"));
         ((GradientDrawable) view.getBackground()).setColor(
-                on ? Color.argb(200, 30, 120, 40) : Color.argb(110, 40, 34, 26));
+                on ? Color.argb(150, 30, 120, 40) : FILL_OFF);
         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
     }
 
@@ -343,7 +364,7 @@ public class GameActivity extends SDLActivity {
     }
 
     private TextView keyButton(String text, int keyCode, int widthDp, int heightDp) {
-        TextView view = pill(text, widthDp, heightDp, Color.argb(80, 20, 16, 12));
+        TextView view = pill(text, widthDp, heightDp, FILL_OFF);
         view.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
@@ -410,7 +431,7 @@ public class GameActivity extends SDLActivity {
      */
     private TextView skillButton(String text, int slot, int sizeDp) {
         TextView view = pill(text, sizeDp, sizeDp,
-                slot == 0 ? Color.argb(120, 140, 30, 20) : Color.argb(100, 90, 22, 14));
+                slot == 0 ? Color.argb(70, 140, 30, 20) : Color.argb(55, 90, 22, 14));
         if (slot == 0) {
             view.setTextSize(17);
         }
@@ -458,6 +479,22 @@ public class GameActivity extends SDLActivity {
                         // short tap: choose the skill, then cast it on the last target
                         UI.removeCallbacks(longPress[0]);
                         longPress[0] = null;
+                        boolean gridOpen = false;
+                        try {
+                            gridOpen = nativeSkillGridOpen();
+                        } catch (Throwable ignored) {
+                            // game library not ready
+                        }
+                        if (gridOpen) {
+                            // skill list open: the skill just tapped in it goes on this number
+                            try {
+                                nativeAssignSkill(slot);
+                            } catch (Throwable ignored) {
+                                // game library not ready
+                            }
+                            Toast.makeText(this, "Skill colocada no botão " + slot, Toast.LENGTH_SHORT).show();
+                            return true;
+                        }
                         int key = KeyEvent.KEYCODE_0 + slot;
                         SDLActivity.onNativeKeyDown(key);
                         UI.postDelayed(() -> SDLActivity.onNativeKeyUp(key), 60);

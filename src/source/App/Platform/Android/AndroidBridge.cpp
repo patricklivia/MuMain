@@ -49,6 +49,7 @@ constexpr int kHuntingDistance = 8;
 
 // Requests from the touch layer, done on the game thread.
 std::atomic<bool> g_toggleSkillList{false};
+std::atomic<bool> g_skillGridOpen{false};
 std::atomic<int> g_assignSlot{-1}; // put the current skill on this number (1-5)
 int g_setupCountdown = 0;
 
@@ -161,7 +162,12 @@ void AndroidBridgeFrame()
         g_pSkillList->OnCurrentSkillClick();
     const int assign = g_assignSlot.exchange(-1);
     if (assign >= 1 && assign <= 9 && g_pSkillList != nullptr)
+    {
         g_pSkillList->SetHotKey(assign, Hero->CurrentSkill);
+        if (g_pSkillList->IsSkillGridOpen())
+            g_pSkillList->OnCurrentSkillClick(); // close the list: done
+    }
+    g_skillGridOpen.store(g_pSkillList != nullptr && g_pSkillList->IsSkillGridOpen());
     if (--g_setupCountdown <= 0)
     {
         g_setupCountdown = 60; // about once a second
@@ -328,6 +334,12 @@ JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeAttackOnce(
 {
     g_attackOnceMode.store(mode);
     g_attackOnceFrames.store(45);
+}
+
+// Whether the skill list (grid) is open: then a tap on 1-5 puts the selected skill there.
+JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeSkillGridOpen(JNIEnv*, jclass)
+{
+    return g_skillGridOpen.load() ? JNI_TRUE : JNI_FALSE;
 }
 
 // SKILLS button: open or close the skill list (the click on the current-skill icon on the PC).
