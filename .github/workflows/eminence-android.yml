@@ -102,6 +102,7 @@ jobs:
         id: apk
         run: |
           set -o pipefail
+          exec > >(tee ci-logs/apk.log) 2>&1
           libs=android/app/libs/$ANDROID_ABI
           mkdir -p "$libs" android/app/src/main/assets/shaders
           find "$BUILD_DIR" -name '*.so' -not -path '*/CMakeFiles/*' -exec cp -v {} "$libs/" \;
@@ -111,7 +112,7 @@ jobs:
           # versões sem SV_ClipDistance para GPUs de celular sem shaderClipDistance (Mali)
           for src in src/shaders/*.vert.hlsl; do
             name=$(basename "$src" .hlsl)
-            glslangValidator -V -D -S vert -e main -DMU_NO_CLIP_DISTANCE -I src/shaders \
+            glslangValidator -V -D -S vert -e main -DMU_NO_CLIP_DISTANCE -Isrc/shaders \
               -o "android/app/src/main/assets/shaders/$name.noclip.spv" "$src"
           done
           (cd android/app/src/main/assets/shaders && ls *.spv > index.txt && wc -l index.txt)
