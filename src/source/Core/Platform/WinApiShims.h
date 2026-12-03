@@ -151,6 +151,14 @@ inline DWORD GetModuleFileNameW(HMODULE /*hModule*/, LPWSTR lpFilename, DWORD nS
     const std::string& executable = mu_detail::absoluteExecutablePath();
     const char* path = executable.c_str();
     const ssize_t n = static_cast<ssize_t>(executable.size());
+#elif defined(__ANDROID__)
+    // On Android the process image is the system's app_process. The game's files (config.ini,
+    // Data/, shaders/, fonts/) live in the app's external files folder, which the Android entry
+    // point makes the working directory, so report a virtual "main" executable inside it.
+    char path[4096] = {};
+    if (getcwd(path, sizeof(path) - 6) == nullptr) { lpFilename[0] = L'\0'; return 0; }
+    std::strcat(path, "/main");
+    const ssize_t n = static_cast<ssize_t>(std::strlen(path));
 #else
     char path[4096] = {};
     const ssize_t n = readlink("/proc/self/exe", path, sizeof(path) - 1);
