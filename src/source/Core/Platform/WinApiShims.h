@@ -8,6 +8,7 @@
 #include <cerrno>
 #include <chrono>
 #include <cstdint>
+#include <type_traits>
 #include <cstdio>
 #include <pthread.h>
 #include <cstdlib>
@@ -177,7 +178,18 @@ inline DWORD GetCurrentThreadId()
 {
     // pthread_t is 8 bytes on LP64; fold the high half into the low half before
     // truncating so two threads are less likely to collide on the low 32 bits.
-    const std::uint64_t id = reinterpret_cast<std::uintptr_t>(pthread_self());
+    // pthread_t is a pointer on macOS but an integer on glibc and Android's Bionic; the generic
+    // lambda keeps the branch that does not apply from being compiled.
+    const std::uint64_t id = [](auto self) -> std::uint64_t {
+        if constexpr (std::is_pointer_v<decltype(self)>)
+        {
+            return reinterpret_cast<std::uintptr_t>(self);
+        }
+        else
+        {
+            return static_cast<std::uint64_t>(self);
+        }
+    }(pthread_self());
     return static_cast<DWORD>(id ^ (id >> 32));
 }
 

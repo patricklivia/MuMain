@@ -330,6 +330,10 @@ if(MSVC)
   target_compile_options(MuClient PRIVATE $<$<CONFIG:Release>:/Z7>)
 endif()
 target_compile_definitions(MuClient PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
+if (ANDROID)
+  # glew.h is only used for GL type and enum declarations; the NDK has no GLU.
+  target_compile_definitions(MuClient PUBLIC GLEW_NO_GLU)
+endif()
 target_link_libraries(MuClient PUBLIC SDL3::SDL3 glm::glm spdlog::spdlog)
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND MU_LINK_SDL_PLATFORM_BACKENDS)
@@ -938,7 +942,7 @@ if (DOTNET_EXECUTABLE)
   # 1. Define the output path. Native AOT emits a platform-native shared
   # library: .dll on Windows, .so on Linux (the runtime client dlopen's it by
   # this name).
-  if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  if (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR ANDROID)
     set(DOTNET_LIB_NAME "MUnique.Client.Library.so")
   elseif (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     set(DOTNET_LIB_NAME "MUnique.Client.Library.dylib")
@@ -986,7 +990,14 @@ if (DOTNET_EXECUTABLE)
   # Override environment variables to avoid issues with umlauts in Windows username
   # Determine the runtime identifier from the target OS and pointer width. Native
   # AOT has no linux-x86 target, so 32-bit is Windows-only.
-  if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  if (ANDROID)
+    # Android: Native AOT targets the Bionic libc (linux-bionic-arm64) and links with the NDK's clang,
+    # which must come first on PATH (see dotnet/runtime nativeaot docs, android-bionic.md).
+    set(DOTNET_RID "linux-bionic-arm64")
+    set(DOTNET_PLATFORM "arm64")
+    set(DOTNET_EXTRA_ARGS "-p:ci=true" "-p:DisableUnsupportedError=true" "-p:PublishAotUsingRuntimePack=true")
+    message(STATUS ".NET Client Library will build for linux-bionic-arm64")
+  elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(DOTNET_RID "linux-x64")
     set(DOTNET_PLATFORM "x64")
     # The PreBuild XSLT step regenerates files using Windows-style backslash
@@ -1025,6 +1036,10 @@ if (DOTNET_EXECUTABLE)
       "TEMP=${DOTNET_TEMP_DIR_NATIVE}"
       "TMP=${DOTNET_TEMP_DIR_NATIVE}"
     )
+    if (ANDROID)
+      list(APPEND DOTNET_PUBLISH_ENV
+        "PATH=${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin:$ENV{PATH}")
+    endif()
 
     if (UNIX)
       set(MU_NATIVE_AOT_LIBRARY_PATH "" CACHE STRING

@@ -33,8 +33,12 @@ class PacketFunctions_ClientToServer;
 inline std::string ManagedLibraryPath()
 {
     const auto libraryName = "MUnique.Client.Library" + std::string(MU_DOTNET_LIB_EXT);
-#ifdef _WIN32
+#if defined(_WIN32)
     return libraryName;
+#elif defined(__ANDROID__)
+    // Android only installs lib*.so files from the APK, and the app's native library folder is
+    // already on the loader's search path, so a bare name is enough.
+    return "lib" + libraryName;
 #else
     constexpr DWORD executablePathCapacity = 4096;
     wchar_t executablePath[executablePathCapacity] = {};
