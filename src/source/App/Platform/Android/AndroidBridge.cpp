@@ -8,6 +8,9 @@
 #include "Camera/CameraProjection.h"
 #include "Camera/CameraState.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "Engine/Object/ZzzInfomation.h"
+#include "GameLogic/Automation/Attack.h"
+#include "GameLogic/Automation/Skill.h"
 #include "Scenes/SceneCore.h"
 #include "UI/Core/WindowSystem.h"
 
@@ -25,6 +28,13 @@ std::atomic<float> g_heroX{-1.f};
 std::atomic<float> g_heroY{-1.f};
 std::atomic<float> g_playerX{-1.f};
 std::atomic<float> g_playerY{-1.f};
+
+// Touch attack (ATK and skill buttons): 0 = off, 1 = monsters, 2 = players (PvP).
+std::atomic<int> g_attackHeld{0};
+// One cast from a skill button: frames left to try, and on whom.
+std::atomic<int> g_attackOnceFrames{0};
+std::atomic<int> g_attackOnceMode{1};
+constexpr int kHuntingDistance = 8;
 
 // Windows that fill a side of the screen: the touch buttons step aside while one is open.
 bool AnyBigWindowOpen()
@@ -89,6 +99,8 @@ void AndroidBridgeFrame()
     float ty = -1.f;
     float px = -1.f;
     float py = -1.f;
+    int monsterKey = -1;
+    int playerKey = -1;
     for (int i = 0; i < MAX_CHARACTERS_CLIENT; ++i)
     {
         CHARACTER* c = &CharactersClient[i];
@@ -108,28 +120,68 @@ void AndroidBridgeFrame()
 
         vec3_t aim;
         Vector(o->Position[0], o->Position[1], o->Position[2] + o->BoundingBoxMax[2] * 0.5f, aim);
-        float sx = 0.f;
-        float sy = 0.f;
-        if (!ToWindow(aim, &sx, &sy))
-            continue;
+        float sx = -1.f;
+        float sy = -1.f;
+        ToWindow(aim, &sx, &sy); // off screen still counts as a target
 
         if (monster)
         {
             bestMonster = d2;
             tx = sx;
             ty = sy;
+            monsterKey = c->Key;
         }
         else
         {
             bestPlayer = d2;
             px = sx;
             py = sy;
+            playerKey = c->Key;
         }
     }
     g_targetX.store(tx);
     g_targetY.store(ty);
     g_playerX.store(px);
     g_playerY.store(py);
+
+    // ATK held or a skill button tapped: attack the nearest target without the mouse, the same
+    // way the MU Helper does (walks into range when needed, casts the selected skill).
+    int mode = g_attackHeld.load();
+    const int onceFrames = g_attackOnceFrames.load();
+    const bool once = mode == 0 && onceFrames > 0;
+    if (once)
+    {
+        mode = g_attackOnceMode.load();
+        g_attackOnceFrames.store(onceFrames - 1);
+    }
+    if (mode == 0)
+        return;
+
+    const bool pvp = mode == 2;
+    const int targetKey = pvp ? playerKey : monsterKey;
+    const ActionSkillType skill = CharacterAttribute != nullptr
+                                      ? static_cast<ActionSkillType>(CharacterAttribute->Skill[Hero->CurrentSkill])
+                                      : AT_SKILL_UNDEFINED;
+    bool done = false;
+    if (skill > AT_SKILL_UNDEFINED)
+    {
+        using GameLogic::Automation::SkillResult;
+        const SkillResult result =
+            GameLogic::Automation::CastSkill(skill, targetKey >= 0, targetKey, pvp, kHuntingDistance);
+        done = result == SkillResult::Cast;
+        if ((result == SkillResult::Refused || result == SkillResult::NotAttackable) && targetKey >= 0)
+        {
+            const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, kHuntingDistance);
+            done = basic == GameLogic::Automation::AttackResult::Attacked;
+        }
+    }
+    else if (targetKey >= 0)
+    {
+        const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, kHuntingDistance);
+        done = basic == GameLogic::Automation::AttackResult::Attacked;
+    }
+    if (once && done)
+        g_attackOnceFrames.store(0);
 }
 
 extern "C" {
@@ -153,6 +205,19 @@ JNIEXPORT jfloatArray JNICALL Java_com_eminence_mumobile_GameActivity_nativeAim(
     if (result != nullptr)
         env->SetFloatArrayRegion(result, 0, 6, values);
     return result;
+}
+
+// ATK button: mode 0 = released, 1 = attack monsters, 2 = attack players.
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeSetAttack(JNIEnv*, jclass, jint mode)
+{
+    g_attackHeld.store(mode);
+}
+
+// Skill button tap: cast the selected skill once (trying for up to about a second).
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeAttackOnce(JNIEnv*, jclass, jint mode)
+{
+    g_attackOnceMode.store(mode);
+    g_attackOnceFrames.store(45);
 }
 
 } // extern "C"

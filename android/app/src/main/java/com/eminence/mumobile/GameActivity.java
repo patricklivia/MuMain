@@ -57,6 +57,28 @@ public class GameActivity extends SDLActivity {
     private static native int nativeScene();
     private static native boolean nativeBigWindowOpen();
     private static native float[] nativeAim();
+    private static native void nativeSetAttack(int mode);
+    private static native void nativeAttackOnce(int mode);
+
+    private static int attackMode() {
+        return pvpMode ? 2 : 1;
+    }
+
+    private static void setAttack(int mode) {
+        try {
+            nativeSetAttack(mode);
+        } catch (Throwable ignored) {
+            // game library not ready
+        }
+    }
+
+    private static void attackOnce() {
+        try {
+            nativeAttackOnce(attackMode());
+        } catch (Throwable ignored) {
+            // game library not ready
+        }
+    }
 
     private static final int MAIN_SCENE = 5;
     private View gameControls;
@@ -218,8 +240,8 @@ public class GameActivity extends SDLActivity {
             pvpMode = !pvpMode;
             paintToggle((TextView) v, "PVP", pvpMode);
             Toast.makeText(this, pvpMode
-                    ? "PVP: skills miram no jogador mais perto (com Ctrl)"
-                    : "PVP desligado: skills miram nos monstros", Toast.LENGTH_SHORT).show();
+                    ? "PVP: ATK e skills atacam o jogador mais perto"
+                    : "PVP desligado: ATK e skills atacam monstros", Toast.LENGTH_SHORT).show();
         });
         auto.addView(pvp);
         auto.addView(pot);
@@ -386,15 +408,7 @@ public class GameActivity extends SDLActivity {
                     v.setAlpha(0.6f);
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     if (slot == 0) {
-                        rightDown();
-                        follow[0] = new Runnable() {
-                            @Override
-                            public void run() {
-                                rightFollow();
-                                UI.postDelayed(this, 150);
-                            }
-                        };
-                        UI.postDelayed(follow[0], 150);
+                        setAttack(attackMode()); // the game attacks the nearest target while held
                     } else {
                         longPress[0] = () -> {
                             longPress[0] = null;
@@ -409,11 +423,7 @@ public class GameActivity extends SDLActivity {
                 case MotionEvent.ACTION_CANCEL:
                     v.setAlpha(1f);
                     if (slot == 0) {
-                        if (follow[0] != null) {
-                            UI.removeCallbacks(follow[0]);
-                            follow[0] = null;
-                        }
-                        UI.postDelayed(GameActivity::rightUp, 120);
+                        setAttack(0);
                     } else if (longPress[0] != null) {
                         // short tap: choose the skill, then cast it on the last target
                         UI.removeCallbacks(longPress[0]);
@@ -421,8 +431,7 @@ public class GameActivity extends SDLActivity {
                         int key = KeyEvent.KEYCODE_0 + slot;
                         SDLActivity.onNativeKeyDown(key);
                         UI.postDelayed(() -> SDLActivity.onNativeKeyUp(key), 60);
-                        UI.postDelayed(GameActivity::rightDown, 120);
-                        UI.postDelayed(GameActivity::rightUp, 260);
+                        UI.postDelayed(GameActivity::attackOnce, 100); // after the skill is selected
                     }
                     return true;
                 default:
