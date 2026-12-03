@@ -78,6 +78,15 @@ public class GameActivity extends SDLActivity {
         menus.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 44, 40));
         overlay.addView(menus, params(Gravity.TOP | Gravity.END, 0, dp(4), dp(6), 0));
 
+        // Second row: automation. AUTO POT = Shift+Q (Eminence), HELPER = Home (start/stop MU Helper),
+        // CONFIG = Z (MU Helper settings window).
+        LinearLayout auto = new LinearLayout(this);
+        auto.setOrientation(LinearLayout.HORIZONTAL);
+        auto.addView(comboButton("AUTO POT", new int[]{KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_Q}, 74, 36));
+        auto.addView(comboButton("HELPER", new int[]{KeyEvent.KEYCODE_MOVE_HOME}, 64, 36));
+        auto.addView(comboButton("CONFIG", new int[]{KeyEvent.KEYCODE_Z}, 60, 36));
+        overlay.addView(auto, params(Gravity.TOP | Gravity.END, 0, dp(50), dp(6), 0));
+
         // Right side: skills 1-5 and ATK, in a 2-column grid that always fits on screen.
         LinearLayout skills = new LinearLayout(this);
         skills.setOrientation(LinearLayout.VERTICAL);
@@ -140,6 +149,33 @@ public class GameActivity extends SDLActivity {
                 case MotionEvent.ACTION_CANCEL:
                     v.setAlpha(1f);
                     SDLActivity.onNativeKeyUp(keyCode);
+                    return true;
+                default:
+                    return true;
+            }
+        });
+        return view;
+    }
+
+    /** Presses keys together (in order) on touch, releases them on lift: for Shift+Q and similar. */
+    private TextView comboButton(String text, int[] keys, int widthDp, int heightDp) {
+        TextView view = label(text, widthDp, heightDp, false);
+        view.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    v.setAlpha(0.6f);
+                    for (int i = 0; i < keys.length; i++) {
+                        final int key = keys[i];
+                        UI.postDelayed(() -> SDLActivity.onNativeKeyDown(key), 40L * i);
+                    }
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    v.setAlpha(1f);
+                    for (int i = keys.length - 1, n = 0; i >= 0; i--, n++) {
+                        final int key = keys[i];
+                        UI.postDelayed(() -> SDLActivity.onNativeKeyUp(key), 90L + 40L * n);
+                    }
                     return true;
                 default:
                     return true;
