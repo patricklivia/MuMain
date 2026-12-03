@@ -1,0 +1,414 @@
+package com.eminence.mumobile;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+import org.libsdl.app.SDLActivity;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+/**
+ * MU Eminence Mobile: first screen.
+ *
+ * Downloads and installs the game files (the same Data/ the PC client uses, with the original
+ * Lorencia) into the app's external files folder on the first run, lets the player choose the
+ * server address, writes it into config.ini and then starts the game (SDLActivity -> libmain.so,
+ * the PC client compiled for Android).
+ */
+public class LauncherActivity extends Activity {
+
+    /** Game files published by the build (GitHub Releases), reachable from any network. */
+    private static final String DATA_URL =
+            "https://github.com/patricklivia/MuMain/releases/download/android-dados/MU-Eminence-Data.zip";
+    private static final String DATA_MARKER = "eminence-data.ok";
+    private static final String DEFAULT_HOST = "179.199.147.193";
+    private static final String DEFAULT_PORT = "44406";
+
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private TextView status;
+    private ProgressBar progress;
+    private EditText hostField;
+    private EditText portField;
+    private Button playButton;
+    private volatile boolean busy;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        buildScreen();
+        refreshButton();
+    }
+
+    private File gameDir() {
+        File dir = getExternalFilesDir(null);
+        return dir != null ? dir : getFilesDir();
+    }
+
+    private boolean dataInstalled() {
+        File dir = gameDir();
+        return new File(dir, DATA_MARKER).exists()
+                && new File(dir, "Data/World1").isDirectory()
+                && new File(dir, "Data/Player").isDirectory();
+    }
+
+    private void buildScreen() {
+        int pad = dp(24);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER);
+        root.setPadding(pad, pad, pad, pad);
+        root.setBackgroundColor(Color.rgb(12, 10, 8));
+
+        TextView title = new TextView(this);
+        title.setText("MU EMINENCE");
+        title.setTextColor(Color.rgb(226, 182, 92));
+        title.setTextSize(30);
+        title.setTypeface(Typeface.SERIF, Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        root.addView(title);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Season 6 - versão mobile (teste)");
+        subtitle.setTextColor(Color.rgb(170, 160, 140));
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setPadding(0, 0, 0, dp(16));
+        root.addView(subtitle);
+
+        SharedPreferences prefs = getSharedPreferences("eminence", MODE_PRIVATE);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        hostField = field("Endereço do servidor (IP)", prefs.getString("host", DEFAULT_HOST), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        portField = field("Porta", prefs.getString("port", DEFAULT_PORT), InputType.TYPE_CLASS_NUMBER);
+        row.addView(hostField, new LinearLayout.LayoutParams(dp(260), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(portField, new LinearLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(row);
+
+        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(1000);
+        progress.setProgress(0);
+        LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(dp(380), dp(18));
+        barParams.topMargin = dp(16);
+        root.addView(progress, barParams);
+
+        status = new TextView(this);
+        status.setTextColor(Color.rgb(220, 220, 220));
+        status.setGravity(Gravity.CENTER);
+        status.setPadding(0, dp(8), 0, dp(8));
+        root.addView(status);
+
+        playButton = new Button(this);
+        playButton.setTextSize(18);
+        playButton.setOnClickListener(v -> onPlay());
+        root.addView(playButton, new LinearLayout.LayoutParams(dp(300), ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        setContentView(root);
+    }
+
+    private EditText field(String hint, String value, int inputType) {
+        EditText edit = new EditText(this);
+        edit.setHint(hint);
+        edit.setText(value);
+        edit.setSingleLine(true);
+        edit.setInputType(inputType);
+        edit.setTextColor(Color.WHITE);
+        edit.setHintTextColor(Color.GRAY);
+        return edit;
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void refreshButton() {
+        if (dataInstalled()) {
+            playButton.setText("JOGAR");
+            status.setText("Arquivos do jogo instalados.");
+            progress.setProgress(1000);
+        } else {
+            playButton.setText("BAIXAR ARQUIVOS E JOGAR");
+            status.setText("Na primeira vez o jogo baixa os arquivos (~500 MB). Use Wi-Fi.");
+        }
+    }
+
+    private void onPlay() {
+        if (busy) {
+            return;
+        }
+        String host = hostField.getText().toString().trim();
+        String port = portField.getText().toString().trim();
+        if (host.isEmpty() || port.isEmpty()) {
+            status.setText("Preencha o endereço e a porta do servidor.");
+            return;
+        }
+        getSharedPreferences("eminence", MODE_PRIVATE).edit().putString("host", host).putString("port", port).apply();
+
+        if (dataInstalled()) {
+            startGame(host, port);
+            return;
+        }
+
+        busy = true;
+        playButton.setEnabled(false);
+        new Thread(() -> {
+            try {
+                File zip = download();
+                install(zip);
+                ui.post(() -> {
+                    busy = false;
+                    playButton.setEnabled(true);
+                    refreshButton();
+                    startGame(host, port);
+                });
+            } catch (Exception error) {
+                ui.post(() -> {
+                    busy = false;
+                    playButton.setEnabled(true);
+                    playButton.setText("TENTAR DE NOVO");
+                    status.setText("Falha: " + error.getMessage() + "\nO download continua de onde parou.");
+                });
+            }
+        }, "eminence-download").start();
+    }
+
+    private void show(String text, long done, long total) {
+        int value = total > 0 ? (int) Math.min(1000, done * 1000 / total) : 0;
+        ui.post(() -> {
+            status.setText(text);
+            progress.setProgress(value);
+        });
+    }
+
+    /** Downloads the data package, resuming a partial download when possible. */
+    private File download() throws IOException {
+        File part = new File(gameDir(), "MU-Eminence-Data.zip.part");
+        File zip = new File(gameDir(), "MU-Eminence-Data.zip");
+        if (zip.exists()) {
+            return zip;
+        }
+
+        long have = part.exists() ? part.length() : 0;
+        HttpURLConnection connection = (HttpURLConnection) new URL(DATA_URL).openConnection();
+        connection.setInstanceFollowRedirects(true);
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(60000);
+        if (have > 0) {
+            connection.setRequestProperty("Range", "bytes=" + have + "-");
+        }
+        int code = connection.getResponseCode();
+        if (code != 200 && code != 206) {
+            throw new IOException("servidor de arquivos respondeu " + code);
+        }
+        boolean resumed = code == 206;
+        if (!resumed) {
+            have = 0;
+        }
+        long total = connection.getContentLengthLong();
+        if (total > 0) {
+            total += have;
+        }
+
+        try (InputStream in = new BufferedInputStream(connection.getInputStream());
+             OutputStream out = new FileOutputStream(part, resumed)) {
+            byte[] buffer = new byte[1 << 16];
+            long done = have;
+            long lastUpdate = 0;
+            int read;
+            while ((read = in.read(buffer)) > 0) {
+                out.write(buffer, 0, read);
+                done += read;
+                long now = System.currentTimeMillis();
+                if (now - lastUpdate > 250) {
+                    lastUpdate = now;
+                    show(String.format("Baixando arquivos do jogo: %d de %d MB",
+                            done >> 20, Math.max(total, done) >> 20), done, total);
+                }
+            }
+        } finally {
+            connection.disconnect();
+        }
+
+        if (!part.renameTo(zip)) {
+            throw new IOException("não consegui finalizar o arquivo baixado");
+        }
+        return zip;
+    }
+
+    /** Extracts the package into the game folder (Data/, fonts/, config.ini.template). */
+    private void install(File zip) throws IOException {
+        File root = gameDir();
+        String rootPath = root.getCanonicalPath() + File.separator;
+        long total = zip.length();
+        byte[] buffer = new byte[1 << 16];
+
+        try (CountingInputStream counter = new CountingInputStream(new FileInputStream(zip));
+             ZipInputStream in = new ZipInputStream(new BufferedInputStream(counter, 1 << 16))) {
+            ZipEntry entry;
+            long lastUpdate = 0;
+            while ((entry = in.getNextEntry()) != null) {
+                String name = entry.getName().replace('\\', '/');
+                File target = new File(root, name);
+                if (!target.getCanonicalPath().startsWith(rootPath)) {
+                    continue; // never write outside the game folder
+                }
+                if (entry.isDirectory()) {
+                    target.mkdirs();
+                    continue;
+                }
+                File parent = target.getParentFile();
+                if (parent != null) {
+                    parent.mkdirs();
+                }
+                try (OutputStream out = new FileOutputStream(target)) {
+                    int read;
+                    while ((read = in.read(buffer)) > 0) {
+                        out.write(buffer, 0, read);
+                    }
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastUpdate > 250) {
+                    lastUpdate = now;
+                    show("Instalando: " + name, counter.count, total);
+                }
+            }
+        }
+
+        try (Writer marker = new OutputStreamWriter(new FileOutputStream(new File(root, DATA_MARKER)), StandardCharsets.UTF_8)) {
+            marker.write("size=" + total + "\n");
+        }
+        //noinspection ResultOfMethodCallIgnored
+        zip.delete();
+        show("Arquivos instalados!", 1, 1);
+    }
+
+    /** Writes the server address into config.ini (created from the template the first time). */
+    private void writeConfig(String host, String port) throws IOException {
+        File root = gameDir();
+        File config = new File(root, "config.ini");
+        List<String> lines = new ArrayList<>();
+        boolean fresh = !config.exists();
+        File source = fresh ? new File(root, "config.ini.template") : config;
+        if (source.exists()) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(source), StandardCharsets.UTF_8))) {
+                for (String line; (line = reader.readLine()) != null; ) {
+                    lines.add(line);
+                }
+            }
+        }
+
+        setValue(lines, "CONNECTION SETTINGS", "ServerIP", host);
+        setValue(lines, "CONNECTION SETTINGS", "ServerPort", port);
+        if (fresh) {
+            // Phone defaults: full screen, and no MSAA (it crashed Mali GPUs in the earlier test build).
+            setValue(lines, "Window", "Windowed", "0");
+            setValue(lines, "Render", "Antialiasing", "0");
+            setValue(lines, "Render", "VSync", "1");
+            setValue(lines, "UI", "Locale", "pt");
+        }
+
+        try (Writer out = new OutputStreamWriter(new FileOutputStream(config), StandardCharsets.UTF_8)) {
+            for (String line : lines) {
+                out.write(line);
+                out.write("\n");
+            }
+        }
+    }
+
+    private static void setValue(List<String> lines, String section, String key, String value) {
+        String header = "[" + section + "]";
+        int sectionAt = -1;
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i).trim();
+            if (line.equalsIgnoreCase(header)) {
+                sectionAt = i;
+                continue;
+            }
+            if (sectionAt >= 0) {
+                if (line.startsWith("[")) {
+                    lines.add(i, key + "=" + value);
+                    return;
+                }
+                if (line.toLowerCase().startsWith(key.toLowerCase() + "=")) {
+                    lines.set(i, key + "=" + value);
+                    return;
+                }
+            }
+        }
+        if (sectionAt < 0) {
+            lines.add(header);
+        }
+        lines.add(key + "=" + value);
+    }
+
+    private void startGame(String host, String port) {
+        try {
+            writeConfig(host, port);
+        } catch (IOException error) {
+            status.setText("Não consegui gravar config.ini: " + error.getMessage());
+            return;
+        }
+        startActivity(new Intent(this, SDLActivity.class));
+        finish();
+    }
+
+    /** Counts the compressed bytes read, for the install progress bar. */
+    private static final class CountingInputStream extends java.io.FilterInputStream {
+        long count;
+
+        CountingInputStream(InputStream in) {
+            super(in);
+        }
+
+        @Override
+        public int read() throws IOException {
+            int value = super.read();
+            if (value >= 0) {
+                count++;
+            }
+            return value;
+        }
+
+        @Override
+        public int read(byte[] b, int off, int len) throws IOException {
+            int read = super.read(b, off, len);
+            if (read > 0) {
+                count += read;
+            }
+            return read;
+        }
+    }
+}

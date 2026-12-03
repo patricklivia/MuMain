@@ -109,6 +109,8 @@ jobs:
           cp -v "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "$libs/"
           cp -v src/shaders/compiled/*.spv android/app/src/main/assets/shaders/
           (cd android/app/src/main/assets/shaders && ls *.spv > index.txt && wc -l index.txt)
+          # tira os símbolos de depuração (o libmain.so passa de 300 MB com eles)
+          "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-unneeded "$libs"/*.so
           ls -la "$libs" | tee ci-logs/libs.txt
           cd android
           gradle --version
@@ -121,6 +123,42 @@ jobs:
           name: MU-Eminence-Android-${{ github.run_number }}
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 30
+
+      - name: Publicar o APK para baixar sem login (Releases -> android-teste)
+        if: steps.apk.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          apk=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          cp "$apk" MU-Eminence-Android.apk
+          gh release delete android-teste --yes --cleanup-tag || true
+          gh release create android-teste MU-Eminence-Android.apk \
+            --target "${{ github.sha }}" --prerelease \
+            --title "MU Eminence Android (teste ${{ github.run_number }})" \
+            --notes "APK de teste gerado automaticamente do ramo eminence-android (commit ${{ github.sha }})."
+          echo "https://github.com/${{ github.repository }}/releases/download/android-teste/MU-Eminence-Android.apk" > ci-logs/apk-url.txt
+
+      - name: Publicar os arquivos do jogo (Releases -> android-dados), só quando mudam
+        if: steps.apk.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # a versão é o hash do src/bin no git (Data com a Lorencia original, fonts, config.ini.template)
+          version=$(git rev-parse HEAD:src/bin)
+          current=$(gh release view android-dados --json body --jq .body 2>/dev/null | grep -o 'versao=[0-9a-f]*' | cut -d= -f2 || true)
+          if [ "$current" = "$version" ]; then
+            echo "arquivos do jogo já publicados ($version)"
+            exit 0
+          fi
+          cd src/bin
+          zip -r -q ../../MU-Eminence-Data.zip Data fonts config.ini.template -x '*.dll' '*/Thumbs.db'
+          cd ../..
+          ls -la MU-Eminence-Data.zip
+          gh release delete android-dados --yes --cleanup-tag || true
+          gh release create android-dados MU-Eminence-Data.zip \
+            --target "${{ github.sha }}" --prerelease \
+            --title "MU Eminence Android - arquivos do jogo" \
+            --notes "Arquivos do jogo baixados pelo app na primeira abertura. versao=$version"
 
       - name: Gravar os logs no ramo eminence-android-logs
         if: always()
