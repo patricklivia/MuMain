@@ -18,7 +18,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import org.libsdl.app.SDLActivity;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -381,7 +380,7 @@ public class LauncherActivity extends Activity {
             status.setText("Não consegui gravar config.ini: " + error.getMessage());
             return;
         }
-        startActivity(new Intent(this, SDLActivity.class));
+        startActivity(new Intent(this, GameActivity.class));
         finish();
     }
 

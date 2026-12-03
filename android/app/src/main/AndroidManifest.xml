@@ -18,7 +18,7 @@
         android:usesCleartextTraffic="true"
         android:hardwareAccelerated="true">
 
-        <activity android:name="org.libsdl.app.SDLActivity"
+        <activity android:name="com.eminence.mumobile.GameActivity"
             android:label="@string/app_name"
             android:alwaysRetainTaskState="true"
             android:launchMode="singleInstance"
