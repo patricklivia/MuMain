@@ -25,6 +25,7 @@
 #ifdef __ANDROID__
 static void AndroidPressEnter(); // defined before WinMain
 void AndroidBridgeFrame();       // App/Platform/Android/AndroidBridge.cpp
+static bool g_androidInBackground = false;
 #endif
 #include <filesystem>
 #include <optional>
@@ -1562,6 +1563,16 @@ MSG MainLoop()
             case SDL_EVENT_WINDOW_FOCUS_LOST:
                 HandleFocusChange(false);
                 break;
+#ifdef __ANDROID__
+            case SDL_EVENT_WILL_ENTER_BACKGROUND:
+            case SDL_EVENT_DID_ENTER_BACKGROUND:
+                g_androidInBackground = true; // keep the connection alive, stop drawing
+                break;
+            case SDL_EVENT_WILL_ENTER_FOREGROUND:
+            case SDL_EVENT_DID_ENTER_FOREGROUND:
+                g_androidInBackground = false;
+                break;
+#endif
             case SDL_EVENT_TEXT_INPUT:
             case SDL_EVENT_KEY_UP:
             case SDL_EVENT_KEY_DOWN:
@@ -1630,6 +1641,15 @@ MSG MainLoop()
         // when the socket was never opened.
         App::Control::ControlServer::Instance().Poll();
 
+#ifdef __ANDROID__
+        if (g_androidInBackground)
+        {
+            // In the background (WhatsApp, home screen...) there is no surface to draw on, but the
+            // game keeps running so the server does not drop the character.
+            SDL_Delay(50);
+            continue;
+        }
+#endif
         if (CheckRenderNextFrame())
         {
             if (g_bUseWindowMode || g_bWndActive || g_HasInactiveFpsOverride)

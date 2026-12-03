@@ -75,6 +75,9 @@ int main(int argc, char* argv[])
     // Touch drives the PC UI as a mouse (tap = left click, drag = move).
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "1");
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    // Keep the game loop (and the connection to the server) running while the app is in the
+    // background for a moment; the loop stops drawing until it comes back (Winmain.cpp).
+    SDL_SetHint(SDL_HINT_ANDROID_BLOCK_ON_PAUSE, "0");
 
     if (const char* external = SDL_GetAndroidExternalStoragePath(); external != nullptr)
     {

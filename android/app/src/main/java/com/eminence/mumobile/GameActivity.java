@@ -50,6 +50,8 @@ public class GameActivity extends SDLActivity {
 
     private boolean helperOn;
     private boolean autoPotOn;
+    /** PvP mode: skills aim at the nearest player, with Ctrl held (forced attack, as on the PC). */
+    static volatile boolean pvpMode;
 
     /** Game state read from libmain.so (App/Platform/Android/AndroidBridge.cpp). */
     private static native int nativeScene();
@@ -85,6 +87,9 @@ public class GameActivity extends SDLActivity {
     private static float[] aimPoint() {
         try {
             float[] aim = nativeAim();
+            if (pvpMode && aim != null && aim.length >= 6 && aim[4] >= 0) {
+                return new float[]{aim[4], aim[5]};
+            }
             if (aim != null && aim[0] >= 0) {
                 return new float[]{aim[0], aim[1]};
             }
@@ -120,6 +125,22 @@ public class GameActivity extends SDLActivity {
         }
     }
 
+    /**
+     * The phone keyboard's Enter (the green arrow key) sends its press and release at the same
+     * instant, too fast for the game to notice. Turn it into a real, short press.
+     */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        if (code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                pressKey(KeyEvent.KEYCODE_ENTER);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override
     protected void onDestroy() {
         UI.removeCallbacks(poll);
@@ -137,13 +158,13 @@ public class GameActivity extends SDLActivity {
         overlay.setClickable(false);
 
         // Outside the game world (login, character choice) or with a big window open (inventory,
-        // MU Helper...): only Tab / Enter / Esc, small, on the left, out of the way.
-        LinearLayout menu = new LinearLayout(this);
-        menu.setOrientation(LinearLayout.VERTICAL);
+        // MU Helper...): only Tab / Enter / Esc, small, out of the way.
+        // At the top, so the phone keyboard never covers them.
+        LinearLayout menu = row();
         menu.addView(keyButton("TAB", KeyEvent.KEYCODE_TAB, 58, 38));
-        menu.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 58, 38));
-        menu.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 58, 38));
-        overlay.addView(menu, at(Gravity.CENTER_VERTICAL | Gravity.START, 6, 0, 0, 0));
+        menu.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 64, 38));
+        menu.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 52, 38));
+        overlay.addView(menu, at(Gravity.TOP | Gravity.START, 6, 34, 0, 0));
         menuControls = menu;
         menu.setVisibility(View.GONE);
 
@@ -192,6 +213,15 @@ public class GameActivity extends SDLActivity {
             helperOn = !helperOn;
             paintToggle((TextView) v, "HELPER", helperOn);
         });
+        TextView pvp = pill("PVP\nOFF", 60, 42, Color.argb(110, 40, 34, 26));
+        pvp.setOnClickListener(v -> {
+            pvpMode = !pvpMode;
+            paintToggle((TextView) v, "PVP", pvpMode);
+            Toast.makeText(this, pvpMode
+                    ? "PVP: skills miram no jogador mais perto (com Ctrl)"
+                    : "PVP desligado: skills miram nos monstros", Toast.LENGTH_SHORT).show();
+        });
+        auto.addView(pvp);
         auto.addView(pot);
         auto.addView(config);
         auto.addView(helper);
@@ -307,9 +337,15 @@ public class GameActivity extends SDLActivity {
         }
         aimX = aim[0];
         aimY = aim[1];
+        if (pvpMode) {
+            SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_CTRL_LEFT);
+            ctrlHeld = true;
+        }
         SDLActivity.onNativeMouse(0, MotionEvent.ACTION_MOVE, aimX, aimY, false);
         SDLActivity.onNativeMouse(MotionEvent.BUTTON_SECONDARY, MotionEvent.ACTION_DOWN, aimX, aimY, false);
     }
+
+    private static boolean ctrlHeld;
 
     /** While ATK is held, keep the cursor on the nearest monster as it moves or dies. */
     private static void rightFollow() {
@@ -323,10 +359,13 @@ public class GameActivity extends SDLActivity {
     }
 
     private static void rightUp() {
-        if (aimX < 0) {
-            return;
+        if (aimX >= 0) {
+            SDLActivity.onNativeMouse(0, MotionEvent.ACTION_UP, aimX, aimY, false);
         }
-        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_UP, aimX, aimY, false);
+        if (ctrlHeld) {
+            ctrlHeld = false;
+            UI.postDelayed(() -> SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_CTRL_LEFT), 60);
+        }
     }
 
     /**

@@ -23,6 +23,8 @@ std::atomic<float> g_targetX{-1.f};
 std::atomic<float> g_targetY{-1.f};
 std::atomic<float> g_heroX{-1.f};
 std::atomic<float> g_heroY{-1.f};
+std::atomic<float> g_playerX{-1.f};
+std::atomic<float> g_playerY{-1.f};
 
 // Windows that fill a side of the screen: the touch buttons step aside while one is open.
 bool AnyBigWindowOpen()
@@ -62,6 +64,7 @@ void AndroidBridgeFrame()
         g_bigWindowOpen.store(false);
         g_targetX.store(-1.f);
         g_heroX.store(-1.f);
+        g_playerX.store(-1.f);
         return;
     }
 
@@ -78,21 +81,29 @@ void AndroidBridgeFrame()
         g_heroY.store(hy);
     }
 
-    // Nearest living monster (about 9 tiles at most): where the skill buttons aim.
-    float best = 900.f * 900.f;
+    // Nearest living monster and nearest other player (about 9 tiles at most): where the skill
+    // buttons aim, in normal mode and in PvP mode.
+    float bestMonster = 900.f * 900.f;
+    float bestPlayer = 900.f * 900.f;
     float tx = -1.f;
     float ty = -1.f;
+    float px = -1.f;
+    float py = -1.f;
     for (int i = 0; i < MAX_CHARACTERS_CLIENT; ++i)
     {
         CHARACTER* c = &CharactersClient[i];
         const OBJECT* o = &c->Object;
-        if (!o->Live || !o->Visible || c->Dead > 0 || o->Kind != KIND_MONSTER)
+        if (c == Hero || !o->Live || !o->Visible || c->Dead > 0)
+            continue;
+        const bool monster = o->Kind == KIND_MONSTER;
+        const bool player = o->Kind == KIND_PLAYER;
+        if (!monster && !player)
             continue;
 
         const float dx = o->Position[0] - hero.Position[0];
         const float dy = o->Position[1] - hero.Position[1];
         const float d2 = dx * dx + dy * dy;
-        if (d2 >= best)
+        if (d2 >= (monster ? bestMonster : bestPlayer))
             continue;
 
         vec3_t aim;
@@ -102,12 +113,23 @@ void AndroidBridgeFrame()
         if (!ToWindow(aim, &sx, &sy))
             continue;
 
-        best = d2;
-        tx = sx;
-        ty = sy;
+        if (monster)
+        {
+            bestMonster = d2;
+            tx = sx;
+            ty = sy;
+        }
+        else
+        {
+            bestPlayer = d2;
+            px = sx;
+            py = sy;
+        }
     }
     g_targetX.store(tx);
     g_targetY.store(ty);
+    g_playerX.store(px);
+    g_playerY.store(py);
 }
 
 extern "C" {
@@ -122,13 +144,14 @@ JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeBigWind
     return g_bigWindowOpen.load() ? JNI_TRUE : JNI_FALSE;
 }
 
-// {targetX, targetY, heroX, heroY} in window pixels; -1 when there is none.
+// {monsterX, monsterY, heroX, heroY, playerX, playerY} in window pixels; -1 when there is none.
 JNIEXPORT jfloatArray JNICALL Java_com_eminence_mumobile_GameActivity_nativeAim(JNIEnv* env, jclass)
 {
-    const jfloat values[4] = {g_targetX.load(), g_targetY.load(), g_heroX.load(), g_heroY.load()};
-    jfloatArray result = env->NewFloatArray(4);
+    const jfloat values[6] = {g_targetX.load(), g_targetY.load(), g_heroX.load(),
+                              g_heroY.load(),   g_playerX.load(), g_playerY.load()};
+    jfloatArray result = env->NewFloatArray(6);
     if (result != nullptr)
-        env->SetFloatArrayRegion(result, 0, 4, values);
+        env->SetFloatArrayRegion(result, 0, 6, values);
     return result;
 }
 
