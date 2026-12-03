@@ -10,7 +10,7 @@
 #ifdef __APPLE__
 #include <OpenGL/gl.h>
 #include <OpenGL/glu.h>
-#else
+#elif !defined(__ANDROID__) // Android: the GL declarations come from stdafx.h (gl/GL.h); the NDK has no desktop GL/GLU
 #include <GL/gl.h>
 #include <GL/glu.h>
 #endif
