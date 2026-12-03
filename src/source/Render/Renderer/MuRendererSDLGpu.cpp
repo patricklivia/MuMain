@@ -22,6 +22,10 @@
 // SDL3 is a required project dependency, so these includes are unconditional.
 #include <optional>
 #include <SDL3/SDL_gpu.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <d3dcommon.h>
+#endif
 #include <SDL3/SDL.h>
 #if __has_include(<SDL3_ttf/SDL_ttf.h>)
 #include <SDL3_ttf/SDL_ttf.h>
@@ -247,6 +251,60 @@ static_assert(sizeof(FogUniform) == 48, "FogUniform must be 48 bytes (HLSL cbuff
 // Loads a compiled shader blob from disk into a byte vector.
 // Returns empty vector on failure (caller logs via mu::log).
 // ---------------------------------------------------------------------------
+// Eminence: placas antigas (Intel Haswell/Broadwell, ex.: HD 5500) tem Direct3D 12 sem Shader Model 6,
+// entao nao aceitam os shaders DXIL. Para elas o jogo compila o HLSL para DXBC (Shader Model 5.1) com o
+// d3dcompiler_47.dll que vem no Windows.
+static bool s_useDxbc = false;
+
+[[nodiscard]] static std::vector<Uint8> CompileHlslToDxbc(const char* name, const char* stage)
+{
+#ifdef _WIN32
+    using PFN_D3DCompileFromFile = HRESULT(WINAPI*)(LPCWSTR, const void*, void*, LPCSTR, LPCSTR, UINT, UINT,
+                                                     ID3DBlob**, ID3DBlob**);
+    static PFN_D3DCompileFromFile compileFromFile = []() -> PFN_D3DCompileFromFile
+    {
+        HMODULE dll = LoadLibraryW(L"d3dcompiler_47.dll");
+        return dll ? reinterpret_cast<PFN_D3DCompileFromFile>(GetProcAddress(dll, "D3DCompileFromFile")) : nullptr;
+    }();
+    if (!compileFromFile)
+    {
+        mu::log::Get("render")->error("SDL_gpu -- d3dcompiler_47.dll nao encontrado para compilar {}.{}", name, stage);
+        return {};
+    }
+    std::filesystem::path src;
+    const char* basePath = SDL_GetBasePath();
+    src = std::filesystem::path(basePath ? basePath : "") / "shaders" / (std::string(name) + "." + stage + ".hlsl");
+    const char* target = std::string(stage) == "vert" ? "vs_5_1" : "ps_5_1";
+    struct Macro { LPCSTR n; LPCSTR d; };
+    static const Macro macros[] = {{"MU_D3D12_RAW_STORAGE_BUFFER", "1"}, {nullptr, nullptr}};
+    ID3DBlob* code = nullptr;
+    ID3DBlob* errors = nullptr;
+    const HRESULT hr = compileFromFile(src.wstring().c_str(), macros, reinterpret_cast<void*>(static_cast<uintptr_t>(1)),
+                                       "main", target, (1u << 15) /* OPTIMIZATION_LEVEL3 */, 0, &code, &errors);
+    if (errors)
+    {
+        mu::log::Get("render")->warn("SDL_gpu -- HLSL {}.{}: {}", name, stage,
+                                     std::string(static_cast<const char*>(errors->GetBufferPointer()),
+                                                 errors->GetBufferSize()));
+        errors->Release();
+    }
+    if (FAILED(hr) || !code)
+    {
+        mu::log::Get("render")->error("SDL_gpu -- falha ao compilar {} para DXBC (0x{:08X})", src.string(),
+                                      static_cast<unsigned>(hr));
+        return {};
+    }
+    std::vector<Uint8> blob(static_cast<const Uint8*>(code->GetBufferPointer()),
+                            static_cast<const Uint8*>(code->GetBufferPointer()) + code->GetBufferSize());
+    code->Release();
+    return blob;
+#else
+    (void)name;
+    (void)stage;
+    return {};
+#endif
+}
+
 [[nodiscard]] static std::vector<Uint8> LoadShaderBlob(const char* name, const char* stage, const char* driver)
 {
     const std::string path = GetShaderBlobPath(driver, stage, name);
@@ -1812,6 +1870,30 @@ public:
             SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL,
                                 Render::kGpuValidationEnabled, requestedDriverName);
 
+#ifdef _WIN32
+        // Eminence: Direct3D 12 em placas antigas (Resource Binding Tier 1, sem Shader Model 6), usando
+        // shaders DXBC compilados na hora.
+        s_useDxbc = false;
+        if (!s_device && requestedDriverName != nullptr && std::string(requestedDriverName) == "direct3d12")
+        {
+            SDL_PropertiesID props = SDL_CreateProperties();
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXBC_BOOLEAN, true);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN, true);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, Render::kGpuValidationEnabled);
+            SDL_SetStringProperty(props, SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING, "direct3d12");
+            s_device = SDL_CreateGPUDeviceWithProperties(props);
+            SDL_DestroyProperties(props);
+            if (s_device)
+            {
+                s_useDxbc = true;
+                mu::log::Get("render")->info("SDL_gpu -- Eminence: Direct3D 12 compativel (placa antiga, shaders DXBC)");
+            }
+            else
+            {
+                mu::log::Get("render")->warn("SDL_gpu -- Direct3D 12 compativel tambem falhou: {}", SDL_GetError());
+            }
+        }
+#endif
         if (!s_device && requestedDriverName != nullptr)
         {
             mu::log::Get("render")->warn("SDL_gpu -- '{}' device creation failed ({}), falling back to "
@@ -5522,14 +5604,15 @@ private:
     // -----------------------------------------------------------------------
     [[nodiscard]] static bool LoadShaders(const char* driverName)
     {
-        const SDL_GPUShaderFormat fmt = GetShaderFormat(driverName);
+        const SDL_GPUShaderFormat fmt = s_useDxbc ? SDL_GPU_SHADERFORMAT_DXBC : GetShaderFormat(driverName);
 
         // Helper lambda: load blob + create shader.
         // Returns nullptr on failure (fatal=true logs error and propagates).
         auto createShader = [&](const char* name, const char* stage, SDL_GPUShaderStage shaderStage, Uint32 numSamplers,
                                 Uint32 numStorageBuffers, Uint32 numUniformBuffers, bool fatal) -> SDL_GPUShader*
         {
-            const std::vector<Uint8> blob = LoadShaderBlob(name, stage, driverName);
+            const std::vector<Uint8> blob =
+                s_useDxbc ? CompileHlslToDxbc(name, stage) : LoadShaderBlob(name, stage, driverName);
             if (blob.empty())
             {
                 if (fatal)

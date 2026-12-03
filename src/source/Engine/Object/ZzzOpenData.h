@@ -7,6 +7,14 @@ void OpenMonsterModel(EMonsterModelType Type);
 
 void OpenModel(int Type, wchar_t* Dir, wchar_t* ModelFileName, ...);
 void OpenBasicData(HDC hDC);
+
+// Eminence: montarias novas. Um Fenrir com nivel 1 a 7 usa a montaria daquele numero.
+inline bool IsEminenceMountModel(int t) { return t >= MODEL_EMINENCE_MOUNT1 && t <= MODEL_EMINENCE_MOUNT7; }
+inline bool IsFenrirMountModel(int t)
+{
+    return (t >= MODEL_FENRIR_BLACK && t <= MODEL_FENRIR_GOLD) || IsEminenceMountModel(t);
+}
+int EminenceMountModel(int fenrirModel, int skin);
 void ReleaseMainData();
 bool OpenFont();
 void OpenLogoSceneData();

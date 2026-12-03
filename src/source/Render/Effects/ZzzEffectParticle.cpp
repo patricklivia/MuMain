@@ -1712,6 +1712,34 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                     Vector(0.f, 0.0f, 0.0f, o->Velocity);
                     o->Position[2] += (float)(Random::Rand() % 16 - 8);
                 }
+                else if (SubType == 78)
+                {
+                    // Eminence: rastro de fumaca que sobe alto, acima da cabeca.
+                    o->LifeTime = 90;
+                    o->Scale = (float)(Random::Rand() % 40 + 60) * 0.01f * Scale;
+                    Vector((float)(Random::Rand() % 10 - 5) * 0.06f, (float)(Random::Rand() % 10 - 5) * 0.06f,
+                           (float)(Random::Rand() % 10 + 22) * 0.1f, o->Velocity);
+                    VectorCopy(Light, o->TurningForce);
+                }
+                else if (SubType == 76)
+                {
+                    // Eminence: rastro dos sets; quase parado no lugar, para ficar para tras quando o
+                    // personagem anda.
+                    o->LifeTime = 60;
+                    o->Scale = (float)(Random::Rand() % 40 + 50) * 0.01f * Scale;
+                    Vector((float)(Random::Rand() % 10 - 5) * 0.03f, (float)(Random::Rand() % 10 - 5) * 0.03f,
+                           (float)(Random::Rand() % 10 + 3) * 0.05f, o->Velocity);
+                    VectorCopy(Light, o->TurningForce);
+                }
+                else if (SubType == 77)
+                {
+                    // Eminence: fumaca negra do set Peste Eminence (cor fixa, sobe devagar).
+                    o->LifeTime = 50;
+                    o->Scale = (float)(Random::Rand() % 40 + 50) * 0.01f * Scale;
+                    Vector((float)(Random::Rand() % 10 - 5) * 0.08f, (float)(Random::Rand() % 10 - 5) * 0.08f,
+                           (float)(Random::Rand() % 10 + 10) * 0.1f, o->Velocity);
+                    VectorCopy(Light, o->TurningForce);
+                }
                 break;
             case BITMAP_SMOKE + 2:
                 o->LifeTime = 50;
@@ -7067,6 +7095,20 @@ void MoveParticles()
 
             case BITMAP_SMOKE + 1:
             case BITMAP_SMOKE + 4:
+                if (o->Type == BITMAP_SMOKE + 1 && (o->SubType == 76 || o->SubType == 77 || o->SubType == 78))
+                {
+                    // Eminence: fumaca negra; cresce, sobe e some encolhendo.
+                    VectorCopy(o->TurningForce, o->Light);
+                    VectorAddScaled(o->Position, o->Velocity, o->Position, FPS_ANIMATION_FACTOR);
+                    o->Rotation += 0.8f * FPS_ANIMATION_FACTOR;
+                    if (o->SubType == 78)
+                        o->Position[0] += sinf(WorldTime * 0.002f + o->Rotation) * 0.4f * FPS_ANIMATION_FACTOR;
+                    if (o->LifeTime > 14)
+                        o->Scale += FPS_ANIMATION_FACTOR * (o->SubType == 78 ? 0.02f : (o->SubType == 76 ? 0.012f : 0.015f));
+                    else
+                        o->Scale = std::max(0.f, o->Scale - FPS_ANIMATION_FACTOR * 0.06f);
+                    break;
+                }
                 Luminosity = (float)(o->LifeTime) / 32.f;
                 Vector(Luminosity, Luminosity, Luminosity, o->Light);
                 o->Scale += FPS_ANIMATION_FACTOR * 0.08f;

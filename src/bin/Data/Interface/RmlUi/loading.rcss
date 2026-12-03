@@ -24,3 +24,4 @@ body {
 .tile-top-right    { left: 50%; top: 0%;       width: 50%; height: 85.3333%; }
 .tile-bottom-left  { left: 0%;  top: 85.3333%; width: 50%; height: 14.6667%; }
 .tile-bottom-right { left: 50%; top: 85.3333%; width: 50%; height: 14.6667%; }
+.tile-full         { left: 0%;  top: 0%;       width: 100%; height: 100%; }

@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Eminence/JewelBank.h"
 #include "I18N/All.h"
 
 #include "UI/HUD/CommandWindow.h"
@@ -107,6 +108,7 @@ void mu::ui::window::CCommandWindow::PressCommandButton(int command)
     if (command == COMMAND_SPECIAL)
     {
         g_pNewUISystem->Hide(mu::ui::window::INTERFACE_COMMAND);
+        Eminence::JewelBank::SetWindowShowsBank(false);
         g_pNewUISystem->Show(mu::ui::window::INTERFACE_COMMAND_LIST);
         PlayBuffer(SOUND_CLICK01);
         return;

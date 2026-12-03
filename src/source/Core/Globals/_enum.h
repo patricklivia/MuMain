@@ -1157,6 +1157,14 @@ enum
     MODEL_WINDSPIN01,
     MODEL_WINDSPIN02,
     MODEL_WINDSPIN03,
+    // Eminence: montarias novas (Fenrir com nivel 1 a 7)
+    MODEL_EMINENCE_MOUNT1,
+    MODEL_EMINENCE_MOUNT2,
+    MODEL_EMINENCE_MOUNT3,
+    MODEL_EMINENCE_MOUNT4,
+    MODEL_EMINENCE_MOUNT5,
+    MODEL_EMINENCE_MOUNT6,
+    MODEL_EMINENCE_MOUNT7,
 
     MODEL_SKILL_END
 };
@@ -4478,6 +4486,12 @@ enum EMonsterModelType : int
     MONSTER_MODEL_CRYPOS = 214,
     MONSTER_MODEL_CONDRA = 215,
     MONSTER_MODEL_NACONDRA = 216,
+    MONSTER_MODEL_EMINENCE_PAPAI_NOEL = 217, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_LILITH = 218, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_DRAGON_RED = 219, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_EVIL_KUNDUM = 220, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_DARKNESS = 221, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_ARCANE_GOLEM = 222, // Eminence: boss novo
     MONSTER_MODEL_COUNT,            // keep last: number of monster models
 };
 

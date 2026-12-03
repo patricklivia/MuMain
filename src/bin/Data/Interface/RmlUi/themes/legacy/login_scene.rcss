@@ -15,7 +15,7 @@ body {
 }
 
 /* RenderColorBitmap() at (320 - 102.4, 25), 204.8 x 102.4. */
-#logo { position: absolute; left: 34%; top: 5.2083%; width: 32%; height: 21.3333%; pointer-events: none; }
+#logo { position: absolute; left: 27%; top: 2.5%; width: 46%; height: 30.6667%; pointer-events: none; }
 #logo-glow {
 	position: absolute;
 	left: 0;

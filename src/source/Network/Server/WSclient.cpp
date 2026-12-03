@@ -118,6 +118,8 @@ using namespace mu::ui::window;
 #include "MUHelper/MuHelper.h"
 #include "Network/Server/ServerListManager.h"
 #include "Network/Server/ServerMessageTexts.h"
+#include "Eminence/JewelBank.h"
+#include "Eminence/Traje.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "Data/GameData/ItemData/ItemModelSlots.h"
 
@@ -2051,6 +2053,18 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
     wchar_t Text[256]{};
     CMultiLanguage::ConvertFromUtf8(Text, Data->Notice);
 
+    // Eminence: saldo do banco de joias para a janela J (nao aparece no chat).
+    if (Eminence::JewelBank::TryHandleServerMessage(Text))
+    {
+        return;
+    }
+
+    // Eminence: dados do traje (inventario visual), tambem escondidos.
+    if (Eminence::Traje::TryHandleServerMessage(Text))
+    {
+        return;
+    }
+
     if (Data->Result == 0)
     {
         UI::Notices::Create(Text, 0);
@@ -2078,8 +2092,13 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
     {
         if (Data->Notice[0] != '\0')
         {
-            UI::Hud::AddSlideNotice(Data->Count, Data->Delay, Text, Data->Result - 10, Data->Speed / 10.0f,
-                                    Data->Color);
+            // Eminence: avisos de eventos/invasoes em letras douradas no centro (e no chat),
+            // em vez da faixa que passa rapido no topo da tela.
+            UI::Notices::Create(Text, 0);
+            if (CHARACTER_SCENE != SceneFlag)
+            {
+                UI::Chat::PostSystem(Text, mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
         }
     }
 
@@ -2581,21 +2600,15 @@ void ReceiveChangePlayer(std::span<const BYTE> ReceiveBuffer)
                 break;
             case ITEM_HORN_OF_FENRIR:
                 c->Helper.ExcellentFlags = Data->ExcellentFlags;
-                if (Data->ExcellentFlags == 0x01)
                 {
-                    CreateMount(MODEL_FENRIR_BLACK, o->Position, o);
-                }
-                else if (Data->ExcellentFlags == 0x02)
-                {
-                    CreateMount(MODEL_FENRIR_BLUE, o->Position, o);
-                }
-                else if (Data->ExcellentFlags == 0x04)
-                {
-                    CreateMount(MODEL_FENRIR_GOLD, o->Position, o);
-                }
-                else
-                {
-                    CreateMount(MODEL_FENRIR_RED, o->Position, o);
+                    int fenrirModel = MODEL_FENRIR_RED;
+                    if (Data->ExcellentFlags == 0x01)
+                        fenrirModel = MODEL_FENRIR_BLACK;
+                    else if (Data->ExcellentFlags == 0x02)
+                        fenrirModel = MODEL_FENRIR_BLUE;
+                    else if (Data->ExcellentFlags == 0x04)
+                        fenrirModel = MODEL_FENRIR_GOLD;
+                    CreateMount(EminenceMountModel(fenrirModel, Data->ItemLevel), o->Position, o);
                 }
                 break;
             case ITEM_DEMON:
@@ -2617,6 +2630,12 @@ void ReceiveChangePlayer(std::span<const BYTE> ReceiveBuffer)
                 break;
             case ITEM_PET_SKELETON:
                 ThePetProcess().CreatePet(Type, c->Helper.Type, o->Position, c);
+                break;
+            default:
+                if (Type >= ITEM_HELPER + 200 && Type <= ITEM_HELPER + 208)
+                {
+                    ThePetProcess().CreatePet(Type, c->Helper.Type, o->Position, c);
+                }
                 break;
             }
         }

@@ -1,6 +1,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Eminence/PesteEminence.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
 #include "Core/Utilities/Random.h"
@@ -926,6 +927,20 @@ void Draw_RenderObject(const OBJECT* o, bool Translate, int Select, int ExtraMon
                         EnableAlphaTest();
 
                         b->RenderBodyShadow(-1, -1, 8, 9);
+                    }
+                }
+            }
+            else if (IsEminenceMountModel(o->Type))
+            {
+                Vector(1.f, 1.f, 1.f, b->BodyLight);
+                b->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU,
+                              look.blendMeshV, look.hiddenMesh);
+                if (gMapManager.WorldActive != WD_10HEAVEN && gMapManager.InHellas() == FALSE)
+                {
+                    if (!g_Direction.m_CKanturu.IsMayaScene())
+                    {
+                        EnableAlphaTest();
+                        b->RenderBodyShadow();
                     }
                 }
             }
@@ -7395,6 +7410,8 @@ void ForEachNextGradeObject(const CHARACTER* c,
 
         if (k == 0) continue;
         if (Level < 15 || w->Type == -1) continue;
+        // Eminence: o set Peste Eminence e fosco, sem as faiscas azuis do +15.
+        if (Eminence::Peste::IsCustomModel(w->Type)) continue;
 
         switch (k)
         {
@@ -7663,6 +7680,11 @@ void RenderPartObjectEffect(const OBJECT* o, int Type, const vec3_t Light, float
     }
 
     Level = Render::Items::Glow::GetLevel(Type, Level);
+    // Eminence: itens novos sempre foscos (sem cromado/dourado de nivel em nenhum +).
+    if (Eminence::Peste::IsCustomModel(Type))
+    {
+        Level = 0;
+    }
 
     if (renderLevel < 4)
     {
@@ -7865,7 +7887,8 @@ void RenderPartObjectEffect(const OBJECT* o, int Type, const vec3_t Light, float
             && !g_isCharacterBuff(o, eDeBuff_CursedTempleRestraint)
             )
         {
-            if ((ExcellentFlags & 63) > 0 && Render::Items::Glow::HasExcellentGlow(o->Type))
+            if ((ExcellentFlags & 63) > 0 && Render::Items::Glow::HasExcellentGlow(o->Type) &&
+                !Eminence::Peste::IsCustomModel(Type)) // Eminence: itens novos foscos
             {
                 Luminosity = sinf(WorldTime * 0.002f) * 0.5f + 0.5f;
                 Vector(Luminosity, Luminosity * 0.3f, 1.f - Luminosity, b->BodyLight);

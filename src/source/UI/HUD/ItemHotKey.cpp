@@ -1,5 +1,8 @@
 #include "stdafx.h"
 #include "UI/HUD/ItemHotKey.h"
+#include "Core/Input/KeyState.h"
+#include "UI/HUD/ChatLogWindow.h"
+#include "Network/Server/WSclient.h"
 #include <algorithm>
 #include "I18N/All.h"
 
@@ -62,9 +65,42 @@ mu::ui::window::CItemHotKey::~CItemHotKey()
 {
 }
 
+namespace
+{
+// Eminence: Auto Pot (Shift+Q liga/desliga): usa a pocao do slot Q sem parar, o mais rapido que o servidor aceita.
+bool g_autoPot = false;
+DWORD g_autoPotUltimo = 0;
+} // namespace
+
 bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
 {
     int iIndex = -1;
+
+    if (mu::ui::window::IsPress('Q') == true && Core::Input::IsKeyDown(VK_SHIFT))
+    {
+        g_autoPot = !g_autoPot;
+        if (g_pChatListBox != nullptr)
+        {
+            g_pChatListBox->AddText(L"", g_autoPot ? L"[AUTO POT] LIGADO (pocao do Q sem limite, velocidade maxima)" : L"[AUTO POT] DESLIGADO",
+                                    mu::ui::window::TYPE_SYSTEM_MESSAGE);
+        }
+        return false;
+    }
+
+    const int64_t vida = CharacterAttribute != nullptr ? static_cast<int64_t>(CharacterAttribute->Life) : 0;
+    if (g_autoPot && Hero != nullptr && Hero->Object.Live && vida > 0)
+    {
+        const DWORD agora = GetTickCount();
+        if (agora - g_autoPotUltimo >= 110) // servidor aceita 1 pocao a cada 100 ms
+        {
+            const int idx = GetHotKeyItemIndex(HOTKEY_Q);
+            if (idx != -1)
+            {
+                g_autoPotUltimo = agora;
+                SendRequestUse(idx, 0);
+            }
+        }
+    }
 
     if (mu::ui::window::IsPress('Q') == true)
     {

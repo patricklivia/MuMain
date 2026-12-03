@@ -547,6 +547,12 @@ void DefaultCamera::CalculateCameraPosition()
         CCameraMove::GetInstancePtr()->GetCurrentCameraPos(Position);
         m_State.ViewFar = TOUR_VIEWFAR_PER_LEVEL * CCameraMove::GetInstancePtr()->GetCurrentCameraDistanceLevel();
 
+        // Eminence: voo da tela inicial sobre a Lorencia - acompanha a altura do chao
+        if (SceneFlag == LOG_IN_SCENE && gMapManager.WorldActive == WD_0LORENCIA)
+        {
+            Position[2] = RequestTerrainHeight(Position[0], Position[1]) + 700.f;
+        }
+
         // Tour mode handles camera completely - set position and return
         VectorAdd(Position, TransformPosition, m_State.Position);
         return;
@@ -648,6 +654,10 @@ void DefaultCamera::SetCameraAngle()
         {
             m_State.Angle[0] += g_LoginSceneAnglePitch;
             m_State.Angle[2] += g_LoginSceneAngleYaw;
+        }
+        else if (gMapManager.WorldActive == WD_0LORENCIA)
+        {
+            m_State.Angle[0] += 45.f; // Eminence: olhando de cima para a cidade
         }
     }
     else if (SceneFlag == CHARACTER_SCENE)

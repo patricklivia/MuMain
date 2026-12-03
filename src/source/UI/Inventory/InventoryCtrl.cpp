@@ -1,5 +1,8 @@
 ﻿
 #include "stdafx.h"
+#include "Eminence/JewelBank.h"
+#include "Core/Input/KeyState.h"
+#include "UI/Inventory/MyInventory.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/InventoryCtrl.h"
 #include "UI/RmlBridge/RmlElementBox.h"
@@ -944,6 +947,17 @@ bool mu::ui::window::CInventoryCtrl::UpdateMouseEvent()
     {
         m_EventState = EVENT_PICKING;
         ITEM* pItem = this->FindItem(m_iPointedSquareIndex);
+        // Eminence: Alt+clique numa joia da bolsa guarda no banco de joias.
+        if (pItem && Core::Input::IsKeyDown(VK_MENU) && g_pMyInventory != nullptr &&
+            this == g_pMyInventory->GetInventoryCtrl())
+        {
+            if (const auto* entry = Eminence::JewelBank::FindByItemType(pItem->Type))
+            {
+                Eminence::JewelBank::Deposit(*entry);
+                m_EventState = EVENT_HOVER;
+                return false;
+            }
+        }
         if (pItem)
         {
             if (CreatePickedItem(this, pItem, true))
@@ -1018,7 +1032,8 @@ int StackCount(const ITEM* pItem)
         || GameLogic::Items::IsElitePotionType(type) || type == ITEM_MEDIUM_ELITE_HEALING_POTION
         || GameLogic::Items::IsElixirType(type)
         || (type >= ITEM_CHERRY_BLOSSOM_WINE && type <= ITEM_GOLDEN_CHERRY_BLOSSOM_BRANCH)
-        || type == ITEM_ELITE_SD_POTION;
+        || type == ITEM_ELITE_SD_POTION
+        || Eminence::JewelBank::IsSpecialJewelType(type); // Eminence: joias especiais empilham (14/200 a 14/206)
     if (stack && pItem->Durability > 1)
         return pItem->Durability;
     if (COMGEM::isCompiledGem(pItem))
@@ -1047,6 +1062,14 @@ bool mu::ui::window::CInventoryCtrl::DropActsOn(ITEM* pPickItem, ITEM* pTargetIt
     bool bSuccess = false;
     const int iType = pTargetItem->Type;
     const int iDurability = pTargetItem->Durability;
+
+    // Eminence: joias especiais (14/200 a 14/206) ficam verdes em cima de qualquer item que nao seja joia;
+    // o servidor confere se servem.
+    if (Eminence::JewelBank::IsSpecialJewelType(pPickItem->Type))
+    {
+        return pTargetItem != pPickItem && Eminence::JewelBank::FindByItemType(pTargetItem->Type) == nullptr &&
+               !(iType >= ITEM_POTION && iType < ITEM_POTION + MAX_ITEM_INDEX);
+    }
 
     if ((pPickItem->Type == ITEM_JEWEL_OF_BLESS) || (pPickItem->Type == ITEM_JEWEL_OF_SOUL))
     {

@@ -4,6 +4,8 @@
 //
 //////////////////////////////////////////////////////////////////////////
 #include "stdafx.h"
+#include "Eminence/PesteEminence.h"
+#include "Engine/Object/ZzzOpenData.h"
 #include "Core/Utilities/Random.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -112,7 +114,17 @@ bool CreateMountSub(int Type, vec3_t Position, OBJECT* Owner, OBJECT* o, int Sub
         case MODEL_FENRIR_BLUE:
         case MODEL_FENRIR_RED:
         case MODEL_FENRIR_GOLD:
-            o->Scale = 0.9f;
+        case MODEL_EMINENCE_MOUNT1:
+        case MODEL_EMINENCE_MOUNT2:
+        case MODEL_EMINENCE_MOUNT3:
+        case MODEL_EMINENCE_MOUNT4:
+        case MODEL_EMINENCE_MOUNT5:
+        case MODEL_EMINENCE_MOUNT6:
+        case MODEL_EMINENCE_MOUNT7:
+            // Eminence: tamanho de cada montaria nova (Data\Eminence\eminence-ajustes.txt)
+            o->Scale = IsEminenceMountModel(o->Type)
+                           ? Eminence::Ajustes::GetMontaria(o->Type - MODEL_EMINENCE_MOUNT1 + 1).escala
+                           : 0.9f;
             break;
         case MODEL_DARK_HORSE:
             o->Scale = 1.f;
@@ -194,6 +206,13 @@ bool MoveMount(OBJECT* o, bool bForceRender)
         case MODEL_FENRIR_BLUE:
         case MODEL_FENRIR_RED:
         case MODEL_FENRIR_GOLD:
+        case MODEL_EMINENCE_MOUNT1:
+        case MODEL_EMINENCE_MOUNT2:
+        case MODEL_EMINENCE_MOUNT3:
+        case MODEL_EMINENCE_MOUNT4:
+        case MODEL_EMINENCE_MOUNT5:
+        case MODEL_EMINENCE_MOUNT6:
+        case MODEL_EMINENCE_MOUNT7:
             if ((TerrainWall[TERRAIN_INDEX_REPEAT((int)(o->Owner->Position[0] / TERRAIN_SCALE), (int)(o->Owner->Position[1] / TERRAIN_SCALE))] & TW_SAFEZONE) == TW_SAFEZONE && bForceRender == FALSE)
             {
                 o->Alpha = 0.f;
@@ -216,6 +235,22 @@ bool MoveMount(OBJECT* o, bool bForceRender)
             VectorCopy(o->Owner->HeadAngle, o->HeadAngle);
             VectorCopy(o->Owner->Position, o->Position);
             VectorCopy(o->Owner->Angle, o->Angle);
+            if (IsEminenceMountModel(o->Type))
+            {
+                // Eminence: encaixe da montaria nova embaixo do personagem
+                const auto& aj = Eminence::Ajustes::GetMontaria(o->Type - MODEL_EMINENCE_MOUNT1 + 1);
+                if (aj.frente != 0.f || aj.altura != 0.f)
+                {
+                    float Matrix[3][4];
+                    AngleMatrix(o->Angle, Matrix);
+                    vec3_t p, d;
+                    Vector(0.f, -aj.frente, 0.f, p);
+                    VectorRotate(p, Matrix, d);
+                    o->Position[0] += d[0];
+                    o->Position[1] += d[1];
+                    o->Position[2] += aj.altura;
+                }
+            }
 
             if ((o->Owner->CurrentAction >= PLAYER_FENRIR_ATTACK && o->Owner->CurrentAction <= PLAYER_FENRIR_ATTACK_BOW)
                 || IsAliceRideAction_Fenrir(o->Owner->CurrentAction) == true
@@ -288,7 +323,7 @@ bool MoveMount(OBJECT* o, bool bForceRender)
                 }
 
                 Vector(1.f, 1.f, 1.f, Light);
-                if (gMapManager.WorldActive == WD_10HEAVEN)
+                if (gMapManager.WorldActive == WD_10HEAVEN && b->NumBones > 44)
                 {
                     bool   bWave = false;
                     vec3_t p = { 120.f, 0.f, 32.f };
@@ -714,8 +749,7 @@ void CullMounts()
 
         if (SceneFlag == CHARACTER_SCENE)
             o->Scale = 1.2f;
-        else if (o->Type != MODEL_FENRIR_BLACK && o->Type != MODEL_FENRIR_BLUE && o->Type != MODEL_FENRIR_RED &&
-                 o->Type != MODEL_FENRIR_GOLD)
+        else if (!IsFenrirMountModel(o->Type))
             o->Scale = 1.0f;
         o->DrawnFrame = s_mountCullFrame;
     }

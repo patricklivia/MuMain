@@ -1,8 +1,9 @@
-// NewUIInventoryActionController.cpp
+﻿// NewUIInventoryActionController.cpp
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
 #include "UI/Inventory/InventoryActionController.h"
+#include "Eminence/JewelBank.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Inventory/InventoryCtrl.h"
 #include "UI/Core/WindowSystem.h"
@@ -526,6 +527,23 @@ bool CInventoryActionController::ApplyJewels(CInventoryCtrl* targetControl, CPic
                               pPickItem->Type == ITEM_JEWEL_OF_LIFE || pPickItem->Type == ITEM_JEWEL_OF_HARMONY ||
                               GameLogic::Items::IsRefineStone(pPickItem) || pPickItem->Type == ITEM_POTION + 160 ||
                               pPickItem->Type == ITEM_POTION + 161;
+
+    // Eminence: joias novas (14/200 a 14/205). O servidor confere se servem no item.
+    if (Eminence::JewelBank::IsSpecialJewelType(pPickItem->Type))
+    {
+        ITEM* pTarget = targetControl->FindItem(iTargetIndex);
+        if (pTarget == nullptr || pTarget == pPickItem || Eminence::JewelBank::FindByItemType(pTarget->Type) != nullptr)
+        {
+            return false;
+        }
+
+        SendRequestUse(iSourceIndex, targetControl->GetIndexByItem(pTarget));
+        // Eminence: a joia volta para o lugar dela na hora. Assim, se a pilha tinha mais de uma, o servidor
+        // so diminui a quantidade (antes ela sumia da tela, porque ficava "presa" no mouse).
+        CInventoryCtrl::BackupPickedItem();
+        PlayBuffer(SOUND_GET_ITEM01);
+        return true;
+    }
 
     if (!bIsJewelType)
     {

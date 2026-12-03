@@ -195,3 +195,20 @@
 /* The grid's clicks are native (CInventoryCtrl), so the placed panel takes no pointer events; its
    controls take their own. */
 #panel.slot-placed { pointer-events: none; }
+.inventory-visual-arrow {
+	position: absolute;
+	left: 8px;
+	top: 6px;
+	width: 40px;
+	height: 16px;
+	line-height: 16px;
+	background-color: #1e1a17;
+	border: 1px solid #8b6b43;
+	color: #f2d5ad;
+	font-size: 10px;
+	text-align: center;
+	pointer-events: auto;
+	z-index: 3;
+}
+.inventory-visual-arrow:hover { background-color: #51392b; }
+.inventory-visual-arrow.traje-on { background-color: #7a1e12; border-color: #e0a050; color: #ffe8b0; }

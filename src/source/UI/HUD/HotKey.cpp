@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Eminence/JewelBank.h"
 #include "GameLogic/Commands/ChatCommandCatalog.h"
 #include "I18N/All.h"
 
@@ -265,12 +266,14 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
     }
     else if (mu::ui::window::IsPress('J') == true)
     {
-        // Only servers which offer their chat commands have something to show.
-        if (GameLogic::Commands::Catalog().IsAvailable())
+        // Eminence: J abre o banco de joias (os comandos ficam no botao "Comandos" da mesma janela).
+        if (!g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_COMMAND_LIST))
         {
-            g_pNewUISystem->Toggle(mu::ui::window::INTERFACE_COMMAND_LIST);
-            PlayBuffer(SOUND_CLICK01);
+            Eminence::JewelBank::SetWindowShowsBank(true);
+            Eminence::JewelBank::RequestData();
         }
+        g_pNewUISystem->Toggle(mu::ui::window::INTERFACE_COMMAND_LIST);
+        PlayBuffer(SOUND_CLICK01);
 
         return false;
     }

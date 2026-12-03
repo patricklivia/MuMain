@@ -256,9 +256,22 @@ void MoveCamera()
 void CreateLogInScene()
 {
     EnableMainRender = true;
-    gMapManager.WorldActive = WD_73NEW_LOGIN_SCENE;
+    // Eminence: a tela inicial e um voo sobre a Lorencia (em dezembro, a Lorencia de Natal)
+    gMapManager.WorldActive = WD_0LORENCIA;
 
     gMapManager.LoadWorld(gMapManager.WorldActive);
+
+    {
+        // volta em torno da cidade (centro ~132,128); a camera da a volta e repete
+        static const int kVoo[][2] = {{132, 104}, {150, 110}, {160, 126}, {154, 144}, {136, 154},
+                                      {116, 150}, {104, 134}, {108, 114}, {120, 104}};
+        CCameraMove* voo = CCameraMove::GetInstancePtr();
+        voo->UnLoadCameraWalkScript();
+        for (const auto& p : kVoo)
+        {
+            voo->AddWayPoint(p[0], p[1], 14.f, 9.f, 0);
+        }
+    }
 
     OpenLogoSceneData();
 
@@ -412,17 +425,9 @@ static void RenderLoginSceneLinesNative(bool tourMode, const wchar_t* version)
     SIZE Size;
     wchar_t Text[100];
 
-    wcscpy_s(Text, 100, I18N::Game::CCopyright2001Webzen);
-    Size = g_pRenderText->MeasureText(Text, lstrlen(Text));
-    g_pRenderText->RenderText(335 - Size.cx, REFERENCE_HEIGHT - Size.cy - 1, Text);
-
-    wcscpy_s(Text, 100, I18N::Game::AllRightsReserved);
-
-    Size = g_pRenderText->MeasureText(Text, lstrlen(Text));
-    g_pRenderText->RenderText(335, REFERENCE_HEIGHT - Size.cy - 1, Text);
-
-    Size = g_pRenderText->MeasureText(version, lstrlen(version));
-    g_pRenderText->RenderText(0, REFERENCE_HEIGHT - Size.cy - 1, version);
+    (void)Size;
+    (void)Text;
+    (void)version; // Eminence: rodape sem copyright e sem versao
 }
 
 bool NewRenderLogInScene(HDC hDC)
@@ -493,8 +498,9 @@ bool NewRenderLogInScene(HDC hDC)
     swprintf_s(version, 100, I18N::Game::VerS, m_ExeVersion);
 
     // The logo and the bottom lines in RmlUi (login_scene.rml); natively without RmlUi.
-    if (!Scenes::LoginOverlay::Render(tourMode, g_fMULogoAlpha, I18N::Game::CCopyright2001Webzen,
-                                      I18N::Game::AllRightsReserved, version))
+    // Eminence: sem o texto de copyright e sem a versao no rodape
+    version[0] = L'\0';
+    if (!Scenes::LoginOverlay::Render(tourMode, g_fMULogoAlpha, L"", L"", version))
     {
         RenderLoginSceneLinesNative(tourMode, version);
     }

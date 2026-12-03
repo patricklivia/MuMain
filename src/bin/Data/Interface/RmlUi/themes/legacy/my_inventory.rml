@@ -63,6 +63,7 @@
 		      data-class-gold-ten-million="gold_tier == 'ten-million'"
 		      data-style-font-size="text_px + 'px'">{{gold_text}}</span>
 
+		<button id="btn_traje" class="inventory-visual-arrow" data-event-click="my_inventory_visual_click">Traje</button>
 		<div id="btn_exit" class="inv-btn inv-btn-exit" data-event-click="my_inventory_exit_click" data-attr-data-hint="exit_tooltip"></div>
 
 		<div id="btn_repair" class="inv-btn inv-btn-repair" data-class-hidden="!repair_visible"

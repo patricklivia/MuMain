@@ -1,5 +1,8 @@
 ﻿
 #include "stdafx.h"
+#include "Eminence/Traje.h"
+#include "Data/GameData/ItemData/ItemModelSlots.h"
+#include "Engine/Object/ZzzOpenData.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Core/WindowSystem.h"
 #include "I18N/All.h"
@@ -217,6 +220,9 @@ void CMyInventory::BindRmlModel(Rml::DataModelConstructor& c, MyInventoryRmlMode
         });
     c.BindEventCallback("my_inventory_expand_click",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { g_pNewUISystem->Toggle(INTERFACE_INVENTORY_EXT); });
+    // Eminence: botao Traje (inventario visual)
+    c.BindEventCallback("my_inventory_visual_click",
+        [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { Eminence::Traje::AlternarModo(); });
 }
 
 // #title is the drag handle (MakeDraggable). The paperdoll and grid follow their drawn boxes, so
@@ -892,7 +898,17 @@ void CMyInventory::SyncRmlModel()
         syncText(field, boundName, StringUtils::WideToNarrow(text));
     };
 
-    syncWide(&MyInventoryRmlModel::title, "title", I18N::Game::Inventory);
+    syncWide(&MyInventoryRmlModel::title, "title", Eminence::Traje::ModoTraje() ? L"Traje (visual)" : I18N::Game::Inventory);
+    // Eminence: botao Traje aceso no modo traje (direto no elemento, sem variavel nova no rml)
+    if (Rml::Element* botaoTraje = m_RmlView.Document()->GetElementById("btn_traje"))
+    {
+        const bool modo = Eminence::Traje::ModoTraje();
+        if (botaoTraje->IsClassSet("traje-on") != modo)
+        {
+            botaoTraje->SetClass("traje-on", modo);
+            botaoTraje->SetInnerRML(modo ? "Equip." : "Traje");
+        }
+    }
 
     const DWORD dwZen = CharacterMachine->Gold;
     wchar_t goldBuf[256] = { 0, };
@@ -1022,6 +1038,21 @@ void CMyInventory::Render3D()
         m_pNewInventoryCtrl->Render3D();
     Rml::Element* panel = m_RmlView.Document() != nullptr ? m_RmlView.Document()->GetElementById("panel") : nullptr;
     const float scale = panel != nullptr ? UI::RmlBridge::DrawnScale(*panel) : 1.f;
+    // Eminence: modo traje -- os espacos 0..7 mostram as pecas do traje; os outros ficam vazios
+    if (Eminence::Traje::ModoTraje())
+    {
+        for (int i = 0; i < EQUIPMENT_HELPER; i++)
+        {
+            int type = -1, level = 0;
+            if (!Eminence::Traje::PecaNoEspaco(i, type, level))
+                continue;
+            const float y = i == EQUIPMENT_ARMOR ? m_EquipmentSlots[i].itemY - 10.f * scale : m_EquipmentSlots[i].itemY;
+            RenderItem3D(m_EquipmentSlots[i].itemX, y, m_EquipmentSlots[i].itemWidth, m_EquipmentSlots[i].itemHeight,
+                         type, level, 0, 0, false);
+        }
+        return;
+    }
+
     for (int i = 0; i < MAX_EQUIPMENT_INDEX; i++)
     {
         const ITEM* pEquippedItem = &CharacterMachine->Equipment[i];
@@ -1095,6 +1126,7 @@ void CMyInventory::OpenningProcess()
 
 void CMyInventory::ClosingProcess()
 {
+    Eminence::Traje::SairModo();
     m_pNewInventoryCtrl->BackupPickedItem();
     RepairEnable = 0;
     SetRepairMode(false);
@@ -1245,21 +1277,15 @@ void CMyInventory::CreateEquippingEffect(ITEM* pItem)
             break;
         case ITEM_HORN_OF_FENRIR:
             Hero->Helper.ExcellentFlags = pItem->ExcellentFlags;
-            if (pItem->ExcellentFlags == 0x01)
             {
-                CreateMount(MODEL_FENRIR_BLACK, pHeroObject->Position, pHeroObject);
-            }
-            else if (pItem->ExcellentFlags == 0x02)
-            {
-                CreateMount(MODEL_FENRIR_BLUE, pHeroObject->Position, pHeroObject);
-            }
-            else if (pItem->ExcellentFlags == 0x04)
-            {
-                CreateMount(MODEL_FENRIR_GOLD, pHeroObject->Position, pHeroObject);
-            }
-            else
-            {
-                CreateMount(MODEL_FENRIR_RED, pHeroObject->Position, pHeroObject);
+                int fenrirModel = MODEL_FENRIR_RED;
+                if (pItem->ExcellentFlags == 0x01)
+                    fenrirModel = MODEL_FENRIR_BLACK;
+                else if (pItem->ExcellentFlags == 0x02)
+                    fenrirModel = MODEL_FENRIR_BLUE;
+                else if (pItem->ExcellentFlags == 0x04)
+                    fenrirModel = MODEL_FENRIR_GOLD;
+                CreateMount(EminenceMountModel(fenrirModel, pItem->Level), pHeroObject->Position, pHeroObject);
             }
 
             if (!Hero->SafeZone)
@@ -1284,6 +1310,12 @@ void CMyInventory::CreateEquippingEffect(ITEM* pItem)
             break;
         case ITEM_PET_SKELETON:
             ThePetProcess().CreatePet(pItem->Type, MODEL_PET_SKELETON, pHeroObject->Position, Hero);
+            break;
+        default:
+            if (pItem->Type >= ITEM_HELPER + 200 && pItem->Type <= ITEM_HELPER + 208)
+            {
+                ThePetProcess().CreatePet(pItem->Type, Data::Items::ToModelSlot(pItem->Type), pHeroObject->Position, Hero);
+            }
             break;
         }
     }
@@ -1425,8 +1457,11 @@ void CMyInventory::SyncSlotStates()
                 state = "unequipable";
         }
 
+        if (Eminence::Traje::ModoTraje())
+            state = i < EQUIPMENT_HELPER ? "" : "no-art";
+
         Rml::String value = state;
-        if (i == m_iPointedSlot && CInventoryCtrl::GetPickedItem())
+        if (i == m_iPointedSlot && CInventoryCtrl::GetPickedItem() && !Eminence::Traje::ModoTraje())
         {
             ITEM* pItemObj = CInventoryCtrl::GetPickedItem()->GetItem();
             const ITEM* pEquipmentItemSlot = &CharacterMachine->Equipment[i];
@@ -1453,6 +1488,48 @@ void CMyInventory::SyncSlotStates()
 
 bool CMyInventory::EquipmentWindowProcess()
 {
+    // Eminence: modo traje -- soltar um item de traje num espaco veste o traje; clicar (ou botao direito)
+    // numa peca do traje tira ela. O servidor confere tudo e devolve os dados novos.
+    if (Eminence::Traje::ModoTraje())
+    {
+        if (m_iPointedSlot == -1)
+            return false;
+        if (IsRelease(VK_LBUTTON))
+        {
+            if (CPickedItem* pPickedItem = CInventoryCtrl::GetPickedItem())
+            {
+                const bool daBolsa = pPickedItem->GetSourceStorageType() == STORAGE_TYPE::INVENTORY
+                    && pPickedItem->GetItem() != nullptr && pPickedItem->GetItem()->ex_src_type != ITEM_EX_SRC_EQUIPMENT;
+                const int origem = pPickedItem->GetSourceLinealPos();
+                CInventoryCtrl::BackupPickedItem();
+                if (daBolsa && m_iPointedSlot < EQUIPMENT_HELPER)
+                    Eminence::Traje::Vestir(origem, m_iPointedSlot);
+                ResetMouseLButton();
+                return true;
+            }
+
+            int type = -1, level = 0;
+            if (Eminence::Traje::PecaNoEspaco(m_iPointedSlot, type, level))
+            {
+                Eminence::Traje::Tirar(m_iPointedSlot);
+                ResetMouseLButton();
+                return true;
+            }
+            return false;
+        }
+        if (IsRelease(VK_RBUTTON) && CInventoryCtrl::GetPickedItem() == nullptr)
+        {
+            int type = -1, level = 0;
+            if (Eminence::Traje::PecaNoEspaco(m_iPointedSlot, type, level))
+            {
+                Eminence::Traje::Tirar(m_iPointedSlot);
+                ResetMouseRButton();
+                return true;
+            }
+        }
+        return false;
+    }
+
     if (m_iPointedSlot != -1 && IsRelease(VK_LBUTTON))
     {
         if (CPickedItem* pPickedItem = CInventoryCtrl::GetPickedItem())
@@ -1627,6 +1704,25 @@ bool CMyInventory::WindowProcess()
 
 void CMyInventory::RenderItemToolTip(int iSlotIndex) const
 {
+    // Eminence: no modo traje mostra a peca do traje (so aparencia)
+    if (Eminence::Traje::ModoTraje())
+    {
+        int type = -1, level = 0;
+        if (m_iPointedSlot != -1 && Eminence::Traje::PecaNoEspaco(iSlotIndex, type, level))
+        {
+            static ITEM peca;
+            peca = ITEM{};
+            peca.Type = type;
+            peca.Level = level;
+            peca.Durability = 255;
+            peca.Number = -1;
+            const float targetX = m_EquipmentSlots[iSlotIndex].x + m_EquipmentSlots[iSlotIndex].width / 2.f;
+            const float targetY = m_EquipmentSlots[iSlotIndex].y + m_EquipmentSlots[iSlotIndex].height / 2.f;
+            RenderItemInfoAtPx(targetX, targetY, &peca, false);
+        }
+        return;
+    }
+
     if (m_iPointedSlot != -1)
     {
         const ITEM* pEquipmentItemSlot = &CharacterMachine->Equipment[iSlotIndex];

@@ -341,7 +341,7 @@
     <value>I,V: Inventário</value>
   </data>
   <data name="P : Party Window" xml:space="preserve">
-    <value>P: Janela da Festa</value>
+    <value>P: Janela da Party</value>
   </data>
   <data name="G : Guild Window" xml:space="preserve">
     <value>G: Janela da Guilda</value>
@@ -524,7 +524,7 @@
     <value>Deixar</value>
   </data>
   <data name="Party" xml:space="preserve">
-    <value>Festa</value>
+    <value>Party</value>
   </data>
   <data name="Type /party with the mouse cursor on" xml:space="preserve">
     <value>Digite /party com o cursor do mouse</value>
@@ -533,13 +533,13 @@
     <value>o jogador que você gostaria</value>
   </data>
   <data name="to create a party with" xml:space="preserve">
-    <value>para criar uma festa com</value>
+    <value>para criar uma party com</value>
   </data>
   <data name="and you can create" xml:space="preserve">
     <value>e você pode criar</value>
   </data>
   <data name="a party with them." xml:space="preserve">
-    <value>uma festa com eles.</value>
+    <value>uma party com eles.</value>
   </data>
   <data name="You can share more Exp with" xml:space="preserve">
     <value>Você pode compartilhar mais Exp com</value>
@@ -614,7 +614,7 @@
     <value>Fechar janela da guilda (G)</value>
   </data>
   <data name="Close Party Window (P)" xml:space="preserve">
-    <value>Fechar janela da festa (P)</value>
+    <value>Fechar janela da party (P)</value>
   </data>
   <data name="Close Character Info Window (C)" xml:space="preserve">
     <value>Fechar janela de informações do personagem (C)</value>
@@ -716,10 +716,10 @@
     <value>Você já está em uma guilda</value>
   </data>
   <data name="Party256" xml:space="preserve">
-    <value>/festa</value>
+    <value>/party</value>
   </data>
   <data name="You are already in a party" xml:space="preserve">
-    <value>Você já está em uma festa</value>
+    <value>Você já está em uma party</value>
   </data>
   <data name="/exchange" xml:space="preserve">
     <value>/intercâmbio</value>
@@ -929,7 +929,7 @@
     <value>Uso AG: %d</value>
   </data>
   <data name="Party (P)" xml:space="preserve">
-    <value>Festa (P)</value>
+    <value>Party (P)</value>
   </data>
   <data name="Character (C)" xml:space="preserve">
     <value>Personagem (C)</value>
@@ -1139,7 +1139,7 @@
     <value>Você não pode negociar mais de 50 milhões de Zen de uma só vez</value>
   </data>
   <data name="Someone requests you to join their a party" xml:space="preserve">
-    <value>Alguém pede que você participe de uma festa</value>
+    <value>Alguém pede que você participe de uma party</value>
   </data>
   <data name="Please draw your guild emblem" xml:space="preserve">
     <value>Por favor, desenhe o emblema da sua guilda</value>
@@ -1346,7 +1346,7 @@
     <value>Seu pedido foi negado.</value>
   </data>
   <data name="Party is full." xml:space="preserve">
-    <value>A festa está cheia.</value>
+    <value>A party está cheia.</value>
   </data>
   <data name="The user has left the game." xml:space="preserve">
     <value>O usuário saiu do jogo.</value>
@@ -1355,7 +1355,7 @@
     <value>O usuário já está em outro grupo.</value>
   </data>
   <data name="You have just left the party." xml:space="preserve">
-    <value>Você acabou de sair da festa.</value>
+    <value>Você acabou de sair da party.</value>
   </data>
   <data name="Guild master has refused your request to join the guild." xml:space="preserve">
     <value>O mestre da guilda recusou seu pedido para ingressar na guilda.</value>
@@ -2501,7 +2501,7 @@
     <value>Min. Nível</value>
   </data>
   <data name="You must be in a party" xml:space="preserve">
-    <value>Você deve estar em uma festa</value>
+    <value>Você deve estar em uma party</value>
   </data>
   <data name="Command Window" xml:space="preserve">
     <value>Janela de comando</value>
@@ -4496,7 +4496,7 @@
     <value>Bate-papo normal</value>
   </data>
   <data name="Party chat" xml:space="preserve">
-    <value>Bate-papo de festa</value>
+    <value>Bate-papo de party</value>
   </data>
   <data name="Guilt chat" xml:space="preserve">
     <value>Bate-papo de culpa</value>
@@ -6470,7 +6470,7 @@
     <value>Este item não pode ser usado junto com um item que já esteja em uso.</value>
   </data>
   <data name="Santa's village" xml:space="preserve">
-    <value>Aldeia do Papai Noel</value>
+    <value>Vila Naruto</value>
   </data>
   <data name="Not applicable to Master level." xml:space="preserve">
     <value>Não aplicável ao nível Master.</value>
@@ -8894,7 +8894,7 @@
     <value>Você pode presenteá-lo depois de um tempo.</value>
   </data>
   <data name="Level: %u | Resets: %u" xml:space="preserve">
-    <value>Nível: %u | Redefinições: %u</value>
+    <value>Nível: %u | Reset: %u</value>
   </data>
   <data name="Font" xml:space="preserve">
     <value>Fonte</value>

@@ -6,6 +6,9 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Eminence/PesteEminence.h"
+#include "Eminence/Traje.h"
+#include "Eminence/Monstros.h"
 #include "Core/Utilities/Random.h"
 #include <execution>
 #include <algorithm>
@@ -3996,6 +3999,9 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
     }
 
     AnimationCharacter(c, o, b);
+
+    // Eminence: fumaca negra do set Peste Eminence.
+    Eminence::Peste::SpawnSmoke(c, o);
 
     if (c->Dead > 0)
     {
@@ -12988,6 +12994,9 @@ void SetCharacterClass(CHARACTER* c)
         c->BodyPart[BODYPART_BOOTS].AncientDiscriminator = p[EQUIPMENT_BOOTS].AncientDiscriminator;
     }
 
+    // Eminence: traje (inventario visual) por cima do equipamento do proprio personagem
+    Eminence::Traje::AplicarNoHeroi(c);
+
     ChangeChaosCastleUnit(c);
 
     SetCharacterScale(c);
@@ -13151,6 +13160,14 @@ void MakeElfHelper(CHARACTER* c)
 static int GetViewportWingModel(const BYTE* Equipment)
 {
     const int code = Equipment[8] & 0x07;
+    // Eminence: asas novas (grupo 12, numero 200 em diante). Codigo = numero - 199, enviado como
+    // 1 a 15 nos bits 1-4 do byte 16 mais (codigo - 1) / 15 nos bits 0-2 do byte 8.
+    const int eminenceWing = (Equipment[16] >> 1) & 0x0F;
+    if (eminenceWing != 0)
+    {
+        const int codigo = (Equipment[8] & 0x07) * 15 + eminenceWing;
+        return Data::Items::ToModelSlot(ITEM_WINGS_OF_ELF + 199 + codigo);
+    }
     switch ((Equipment[4] >> 2) & 3)
     {
     case 1: // first wings
@@ -13279,6 +13296,16 @@ void ChangeCharacterExt(int Key, BYTE* Equipment, CHARACTER* pCharacter, OBJECT*
             else
                 CreateMountSub(MODEL_PEGASUS, o->Position, o, pHelper);
         }
+        else if ((Equipment[11] & 0x04) == 0 && (Equipment[15] & 0xE0) == 0 && ((Equipment[15] >> 2) & 0x07) != 0)
+        {
+            // Eminence: pet novo (13/200 em diante), numero nos bits 2-4 do byte 15
+            const int petType = ITEM_HELPER + 199 + ((Equipment[15] >> 2) & 0x07);
+            c->Helper.Type = Data::Items::ToModelSlot(petType);
+            c->Helper.ExcellentFlags = 0;
+            c->Helper.AncientDiscriminator = 0;
+            if (pHelper == NULL)
+                ThePetProcess().CreatePet(petType, c->Helper.Type, o->Position, c);
+        }
         else
         {
             c->Helper.Type = -1;
@@ -13353,34 +13380,18 @@ void ChangeCharacterExt(int Key, BYTE* Equipment, CHARACTER* pCharacter, OBJECT*
         }
 
         c->Helper.ExcellentFlags = Type;
+        int fenrirModel = MODEL_FENRIR_RED;
         if (Type == 0x01)
-        {
-            if (pHelper == NULL)
-                CreateMount(MODEL_FENRIR_BLACK, o->Position, o);
-            else
-                CreateMountSub(MODEL_FENRIR_BLACK, o->Position, o, pHelper);
-        }
+            fenrirModel = MODEL_FENRIR_BLACK;
         else if (Type == 0x02)
-        {
-            if (pHelper == NULL)
-                CreateMount(MODEL_FENRIR_BLUE, o->Position, o);
-            else
-                CreateMountSub(MODEL_FENRIR_BLUE, o->Position, o, pHelper);
-        }
+            fenrirModel = MODEL_FENRIR_BLUE;
         else if (Type == 0x04)
-        {
-            if (pHelper == NULL)
-                CreateMount(MODEL_FENRIR_GOLD, o->Position, o);
-            else
-                CreateMountSub(MODEL_FENRIR_GOLD, o->Position, o, pHelper);
-        }
+            fenrirModel = MODEL_FENRIR_GOLD;
+        fenrirModel = EminenceMountModel(fenrirModel, (Equipment[15] >> 2) & 0x07);
+        if (pHelper == NULL)
+            CreateMount(fenrirModel, o->Position, o);
         else
-        {
-            if (pHelper == NULL)
-                CreateMount(MODEL_FENRIR_RED, o->Position, o);
-            else
-                CreateMountSub(MODEL_FENRIR_RED, o->Position, o, pHelper);
-        }
+            CreateMountSub(fenrirModel, o->Position, o, pHelper);
     }
 
     DeleteParts(c);
@@ -13843,6 +13854,14 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     }
 
     c = TheMapProcess().CreateMonster(Type, PositionX, PositionY, Key);
+    if (c != NULL)
+    {
+        Setting_Monster(c, Type, PositionX, PositionY);
+        return c;
+    }
+
+    // Eminence: bosses novos (700 a 705)
+    c = Eminence::Monstros::Criar(static_cast<int>(Type), PositionX, PositionY, Key);
     if (c != NULL)
     {
         Setting_Monster(c, Type, PositionX, PositionY);
