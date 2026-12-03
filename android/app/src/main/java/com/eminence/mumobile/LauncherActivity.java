@@ -71,6 +71,17 @@ public class LauncherActivity extends Activity {
     private EditText portField;
     private Button playButton;
     private volatile boolean busy;
+    private int graphics;
+    private final Button[] graphicsButtons = new Button[3];
+
+    private void paintGraphics() {
+        for (int i = 0; i < graphicsButtons.length; i++) {
+            if (graphicsButtons[i] != null) {
+                graphicsButtons[i].setTextColor(i == graphics ? Color.rgb(255, 210, 120) : Color.GRAY);
+                graphicsButtons[i].setAlpha(i == graphics ? 1f : 0.6f);
+            }
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -132,9 +143,7 @@ public class LauncherActivity extends Activity {
 
     private boolean dataInstalled() {
         File dir = gameDir();
-        return new File(dir, DATA_MARKER).exists()
-                && new File(dir, "Data/World1").isDirectory()
-                && new File(dir, "Data/Player").isDirectory();
+        return new File(dir, DATA_MARKER).exists() && new File(dir, "fonts").isDirectory();
     }
 
     private void buildScreen() {
@@ -170,6 +179,32 @@ public class LauncherActivity extends Activity {
         row.addView(hostField, new LinearLayout.LayoutParams(dp(260), ViewGroup.LayoutParams.WRAP_CONTENT));
         row.addView(portField, new LinearLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(row);
+
+        // Graphics: Alto (all effects, 60 FPS), Médio (lighter, 45 FPS), Leve (weak phones / battery, 30 FPS).
+        LinearLayout quality = new LinearLayout(this);
+        quality.setOrientation(LinearLayout.HORIZONTAL);
+        quality.setGravity(Gravity.CENTER);
+        TextView label = new TextView(this);
+        label.setText("Gráfico: ");
+        label.setTextColor(Color.rgb(200, 190, 170));
+        quality.addView(label);
+        String[] names = {"ALTO", "MÉDIO", "LEVE"};
+        graphics = prefs.getInt("graphics", 0);
+        for (int i = 0; i < names.length; i++) {
+            final int level = i;
+            Button option = new Button(this);
+            option.setText(names[i]);
+            option.setAllCaps(false);
+            option.setOnClickListener(v -> {
+                graphics = level;
+                getSharedPreferences("eminence", MODE_PRIVATE).edit().putInt("graphics", level).apply();
+                paintGraphics();
+            });
+            graphicsButtons[i] = option;
+            quality.addView(option, new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        root.addView(quality);
+        paintGraphics();
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(1000);
@@ -218,7 +253,7 @@ public class LauncherActivity extends Activity {
             progress.setProgress(1000);
         } else {
             playButton.setText("BAIXAR ARQUIVOS E JOGAR");
-            status.setText("Na primeira vez o jogo baixa os arquivos (~500 MB). Use Wi-Fi.");
+            status.setText("Na primeira vez o jogo baixa os arquivos (~800 MB). Use Wi-Fi.");
         }
     }
 
@@ -424,6 +459,25 @@ public class LauncherActivity extends Activity {
                 }
             }
         }
+
+        String[][] presets = {
+                // Alto
+                {"60", "8", "1", "1", "1", "0", "0", "0"},
+                // Médio
+                {"45", "4", "1", "1", "0", "1", "0", "0"},
+                // Leve
+                {"30", "0", "0", "0", "0", "1", "1", "1"},
+        };
+        String[] preset = presets[Math.max(0, Math.min(2, graphics))];
+        setValue(lines, "Render", "FpsCap", preset[0]);
+        setValue(lines, "Render", "Anisotropy", preset[1]);
+        setValue(lines, "Render", "EnhancedLighting", preset[2]);
+        setValue(lines, "Render", "DynamicLights", preset[3]);
+        setValue(lines, "Render", "PostProcessing", preset[4]);
+        setValue(lines, "Render", "DisableBoids", preset[5]);
+        setValue(lines, "Render", "DisableWingShadow", preset[6]);
+        setValue(lines, "Render", "DisableBodyShadows", preset[7]);
+        setValue(lines, "Render", "Antialiasing", "0"); // MSAA crashed Mali GPUs
 
         setValue(lines, "CONNECTION SETTINGS", "ServerIP", host);
         setValue(lines, "CONNECTION SETTINGS", "ServerPort", port);

@@ -11,8 +11,8 @@ android {
         // SDL_GPU renders through Vulkan, available on every device from Android 9 on.
         minSdkVersion 28
         targetSdkVersion 35
-        versionCode 11
-        versionName "0.11-eminence"
+        versionCode 12
+        versionName "1.0-eminence"
         ndk {
             abiFilters 'arm64-v8a'
         }
@@ -35,11 +35,20 @@ android {
             keyAlias 'eminence'
             keyPassword 'eminence-teste'
         }
+        // The real key: only on the build machine, from the GitHub secrets (never in the repository).
+        if (System.getenv('EMINENCE_KEYSTORE_FILE')) {
+            eminenceOficial {
+                storeFile file(System.getenv('EMINENCE_KEYSTORE_FILE'))
+                storePassword System.getenv('EMINENCE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('EMINENCE_KEY_ALIAS') ?: 'eminence'
+                keyPassword System.getenv('EMINENCE_KEYSTORE_PASSWORD')
+            }
+        }
     }
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.eminenceTeste
+            signingConfig System.getenv('EMINENCE_KEYSTORE_FILE') ? signingConfigs.eminenceOficial : signingConfigs.eminenceTeste
         }
     }
     lint {

@@ -100,6 +100,10 @@ jobs:
 
       - name: Montar o APK
         id: apk
+        env:
+          EMINENCE_KEYSTORE_BASE64: ${{ secrets.EMINENCE_KEYSTORE_BASE64 }}
+          EMINENCE_KEYSTORE_PASSWORD: ${{ secrets.EMINENCE_KEYSTORE_PASSWORD }}
+          EMINENCE_KEY_ALIAS: ${{ secrets.EMINENCE_KEY_ALIAS }}
         run: |
           set -o pipefail
           exec > >(tee ci-logs/apk.log) 2>&1
@@ -121,6 +125,14 @@ jobs:
           ls -la "$libs" | tee ci-logs/libs.txt
           # Enter do teclado do celular: o "\n" que o SDL descartava vira um Enter de verdade.
           python3 android/tools/patch_sdl_enter.py
+          # Chave oficial (segredos do GitHub); sem ela, o APK sai com a chave de teste.
+          if [ -n "$EMINENCE_KEYSTORE_BASE64" ]; then
+            echo "$EMINENCE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/eminence-release.keystore"
+            export EMINENCE_KEYSTORE_FILE="$RUNNER_TEMP/eminence-release.keystore"
+            echo "assinatura: chave oficial"
+          else
+            echo "assinatura: chave de TESTE (segredos não configurados)"
+          fi
           cd android
           gradle --version
           gradle assembleRelease --no-daemon 2>&1 | tee ../ci-logs/gradle.log
@@ -152,16 +164,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # a versão é o hash do src/bin no git (Data com a Lorencia original, fonts, config.ini.template)
-          version=$(git rev-parse HEAD:src/bin)
-          current=$(gh release view android-dados --json body --jq .body 2>/dev/null | grep -o 'versao=[0-9a-f]*' | cut -d= -f2 || true)
+          # Base pequena: só fonts, config.ini.template e os arquivos do src/bin/Data que faltam no
+          # pacote do Eminence (release eminence-dados), que o celular instala por cima dela.
+          eminence_size=$(gh release view eminence-dados --json assets --jq '.assets[] | select(.name=="Data.zip") | .size' 2>/dev/null || echo 0)
+          version="$(git rev-parse HEAD:src/bin)-$(git hash-object android/tools/make_base_package.py)-$eminence_size"
+          current=$(gh release view android-dados --json body --jq .body 2>/dev/null | grep -o 'versao=[0-9a-f-]*' | cut -d= -f2 || true)
           if [ "$current" = "$version" ]; then
-            echo "arquivos do jogo já publicados ($version)"
+            echo "arquivos base já publicados ($version)"
             exit 0
           fi
-          cd src/bin
-          zip -r -q ../../MU-Eminence-Data.zip Data fonts config.ini.template -x '*.dll' '*/Thumbs.db'
-          cd ../..
+          python3 android/tools/make_base_package.py "${{ github.repository }}" eminence-dados Data.zip src/bin MU-Eminence-Data.zip
           ls -la MU-Eminence-Data.zip
           gh release delete android-dados --yes --cleanup-tag || true
           gh release create android-dados MU-Eminence-Data.zip \
