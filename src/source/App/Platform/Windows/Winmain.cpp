@@ -25,6 +25,7 @@
 #include <filesystem>
 #include <optional>
 #include <utility>
+#include <fstream>
 #include <vector>
 #include "Core/Platform/WinIni.h" // private-profile (.ini) API
 #include "Data/DataHandler/ItemData/ItemDataHandler.h"
@@ -2203,8 +2204,35 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     {
         g_ErrorReport.Write(L"SDL_gpu renderer init failed.\r\n");
         ShutdownRendererWindow();
+#ifdef __ANDROID__
+        {
+            // On a phone there is no easy way to open MuError.log, so show its last lines.
+            std::wstring details(static_cast<const wchar_t*>(I18N::Game::InstallTheLatestGraphicsCardDriver));
+            std::ifstream log("MuError.log");
+            std::vector<std::string> lines;
+            for (std::string line; std::getline(log, line);)
+            {
+                if (line.find("render") != std::string::npos || line.find("SDL") != std::string::npos)
+                    lines.push_back(line);
+            }
+            const size_t first = lines.size() > 6 ? lines.size() - 6 : 0;
+            details += L"\n";
+            for (size_t i = first; i < lines.size(); ++i)
+            {
+                const std::string& line = lines[i];
+                const size_t cut = line.find("] ", line.find("] ") + 2);
+                const std::string text = (cut != std::string::npos ? line.substr(cut + 2) : line).substr(0, 160);
+                details += L"\n" + std::wstring(text.begin(), text.end());
+            }
+            details += L"\n\nSDL: ";
+            const std::string sdlError = SDL_GetError();
+            details += std::wstring(sdlError.begin(), sdlError.end());
+            MessageBox(nullptr, details.c_str(), L"SDL_gpu Renderer Error.", MB_OK | MB_ICONEXCLAMATION);
+        }
+#else
         MessageBox(nullptr, I18N::Game::InstallTheLatestGraphicsCardDriver, L"SDL_gpu Renderer Error.",
                    MB_OK | MB_ICONEXCLAMATION);
+#endif
         return FALSE;
     }
 
