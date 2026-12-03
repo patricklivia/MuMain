@@ -59,6 +59,8 @@ public class GameActivity extends SDLActivity {
     private static native float[] nativeAim();
     private static native void nativeSetAttack(int mode);
     private static native void nativeAttackOnce(int mode);
+    private static native void nativeToggleSkillList();
+    private static native void nativeAssignSkill(int slot);
 
     private static int attackMode() {
         return pvpMode ? 2 : 1;
@@ -263,6 +265,15 @@ public class GameActivity extends SDLActivity {
         // Bottom right: ATK with the five skills around it.
         TextView atk = skillButton("ATK", 0, 78);
         game.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 16, 24, 78, 78));
+        TextView skills = pill("SKILLS", 62, 34, Color.argb(110, 40, 34, 26));
+        skills.setOnClickListener(v -> {
+            try {
+                nativeToggleSkillList();
+            } catch (Throwable ignored) {
+                // game library not ready
+            }
+        });
+        game.addView(skills, at(Gravity.BOTTOM | Gravity.END, 0, 0, 20, 176, 62, 34));
         int[][] spots = { // right, bottom margins (dp) for skills 1..5
                 {104, 20}, {94, 92}, {24, 112}, {172, 28}, {160, 100}};
         for (int i = 0; i < 5; i++) {
@@ -423,7 +434,11 @@ public class GameActivity extends SDLActivity {
                     } else {
                         longPress[0] = () -> {
                             longPress[0] = null;
-                            tapKeys(new int[]{KeyEvent.KEYCODE_CTRL_LEFT, KeyEvent.KEYCODE_0 + slot});
+                            try {
+                                nativeAssignSkill(slot); // the skill selected now goes on this number
+                            } catch (Throwable ignored) {
+                                // game library not ready
+                            }
                             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                             Toast.makeText(this, "Skill colocada no botão " + slot, Toast.LENGTH_SHORT).show();
                         };

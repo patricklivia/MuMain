@@ -13,6 +13,12 @@
 #include "GameLogic/Automation/Skill.h"
 #include "GameLogic/Combat/SkillExecution.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "GameLogic/Items/ItemCategories.h"
+#include "UI/HUD/ItemHotKey.h"
+#include "UI/HUD/MainFrameWindow.h"
+#include "UI/HUD/SkillList.h"
+#include "UI/Inventory/InventoryCtrl.h"
+#include "UI/Inventory/MyInventory.h"
 #include "Scenes/SceneCore.h"
 #include "UI/Core/WindowSystem.h"
 
@@ -40,6 +46,72 @@ std::atomic<int> g_attackHeldFrames{0};
 std::atomic<int> g_attackOnceFrames{0};
 std::atomic<int> g_attackOnceMode{1};
 constexpr int kHuntingDistance = 8;
+
+// Requests from the touch layer, done on the game thread.
+std::atomic<bool> g_toggleSkillList{false};
+std::atomic<int> g_assignSlot{-1}; // put the current skill on this number (1-5)
+int g_setupCountdown = 0;
+
+// New characters start with empty 1-5 and Q W E R. On a phone there is no mouse to drag into them,
+// so fill the empty ones: learned skills on 1-5 (in the order the character learned them), and the
+// potions in the inventory on Q (healing), W (mana), E (antidote), R (shield/SD). Slots the player
+// filled are never changed.
+void AutoSetupHotKeys()
+{
+    if (CharacterAttribute == nullptr || g_pSkillList == nullptr || g_pMainFrame == nullptr)
+        return;
+
+    // Skills: hotkey numbers 1..5 are SetHotKey indices 1..5.
+    for (int slot = 1; slot <= 5; ++slot)
+    {
+        if (g_pSkillList->GetHotKey(slot) != -1)
+            continue;
+        for (int index = 0; index < MAX_MAGIC; ++index)
+        {
+            if (CharacterAttribute->Skill[index] == AT_SKILL_UNDEFINED)
+                continue;
+            bool bound = false;
+            for (int key = 0; key < 10 && !bound; ++key)
+                bound = g_pSkillList->GetHotKey(key) == index;
+            if (bound)
+                continue;
+            g_pSkillList->SetHotKey(slot, index);
+            break;
+        }
+    }
+
+    // Potions.
+    if (g_pMyInventory == nullptr || g_pMyInventory->GetInventoryCtrl() == nullptr)
+        return;
+    auto* inventory = g_pMyInventory->GetInventoryCtrl();
+    auto findItem = [inventory](auto matches) -> ITEM* {
+        for (size_t i = 0; i < inventory->GetNumberOfItems(); ++i)
+        {
+            ITEM* item = inventory->GetItem(static_cast<int>(i));
+            if (item != nullptr && matches(item->Type))
+                return item;
+        }
+        return nullptr;
+    };
+    using namespace GameLogic::Items;
+    const struct
+    {
+        int hotKey;
+        bool (*matches)(int);
+    } potions[] = {
+        {mu::ui::window::HOTKEY_Q, [](int t) { return IsHealingPotionType(t); }},
+        {mu::ui::window::HOTKEY_W, [](int t) { return IsManaPotionType(t); }},
+        {mu::ui::window::HOTKEY_E, [](int t) { return t == ITEM_ANTIDOTE; }},
+        {mu::ui::window::HOTKEY_R, [](int t) { return IsShieldPotionType(t); }},
+    };
+    for (const auto& potion : potions)
+    {
+        if (g_pMainFrame->GetItemHotKey(potion.hotKey) != -1)
+            continue;
+        if (ITEM* item = findItem(potion.matches))
+            g_pMainFrame->SetItemHotKey(potion.hotKey, item->Type, item->Level);
+    }
+}
 
 // Windows that fill a side of the screen: the touch buttons step aside while one is open.
 bool AnyBigWindowOpen()
@@ -84,6 +156,17 @@ void AndroidBridgeFrame()
     }
 
     g_bigWindowOpen.store(AnyBigWindowOpen());
+
+    if (g_toggleSkillList.exchange(false) && g_pSkillList != nullptr)
+        g_pSkillList->OnCurrentSkillClick();
+    const int assign = g_assignSlot.exchange(-1);
+    if (assign >= 1 && assign <= 9 && g_pSkillList != nullptr)
+        g_pSkillList->SetHotKey(assign, Hero->CurrentSkill);
+    if (--g_setupCountdown <= 0)
+    {
+        g_setupCountdown = 60; // about once a second
+        AutoSetupHotKeys();
+    }
 
     const OBJECT& hero = Hero->Object;
     vec3_t heroPos;
@@ -245,6 +328,18 @@ JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeAttackOnce(
 {
     g_attackOnceMode.store(mode);
     g_attackOnceFrames.store(45);
+}
+
+// SKILLS button: open or close the skill list (the click on the current-skill icon on the PC).
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeToggleSkillList(JNIEnv*, jclass)
+{
+    g_toggleSkillList.store(true);
+}
+
+// Long press on 1-5: put the skill that is selected now on that number.
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeAssignSkill(JNIEnv*, jclass, jint slot)
+{
+    g_assignSlot.store(slot);
 }
 
 } // extern "C"
