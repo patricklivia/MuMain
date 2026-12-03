@@ -216,6 +216,10 @@ file(GLOB_RECURSE MU_CLIENT_SOURCES
 # the library.
 list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]Platform[/\\][^/\\]+[/\\][Ww]in[Mm]ain\\.[Cc]pp$")
 list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]Platform[/\\][^/\\]+[/\\]main\\.(cpp|mm)$")
+# Android-only sources (JNI bridge for the touch layer) stay out of the other builds.
+if(NOT ANDROID)
+  list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]App[/\\]Platform[/\\]Android[/\\]")
+endif()
 
 # The in-game shop uses one libcurl transport on every platform. Keep the
 # legacy WinINet implementation out of the build.
@@ -445,7 +449,6 @@ elseif (ANDROID)
   # through SDL_GPU (Vulkan on Android), the same path as the desktop builds.
   set(MU_APP_ENTRY
     "source/App/Platform/Android/main.cpp"
-    "source/App/Platform/Android/AndroidBridge.cpp"
     "source/App/Platform/Windows/Winmain.cpp")
 elseif (UNIX)
   # Linux entry (main.cpp) plus the shared bootstrap/game-loop from Winmain.cpp,
