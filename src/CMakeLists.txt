@@ -628,6 +628,14 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
   )
 endif()
 
+if (ANDROID)
+  # libjpeg-turbo comes from vcpkg (arm64-android triplet, static).
+  find_library(TURBOJPEG_LIBRARY NAMES turbojpeg REQUIRED)
+  target_link_libraries(MuClient PUBLIC
+    ${TURBOJPEG_LIBRARY}
+  )
+endif()
+
 if (APPLE)
   find_library(TURBOJPEG_LIBRARY NAMES turbojpeg
     PATHS
