@@ -51,6 +51,52 @@ public class GameActivity extends SDLActivity {
     private boolean helperOn;
     private boolean autoPotOn;
 
+    /** Game state read from libmain.so (App/Platform/Android/AndroidBridge.cpp). */
+    private static native int nativeScene();
+    private static native boolean nativeBigWindowOpen();
+    private static native float[] nativeAim();
+
+    private static final int MAIN_SCENE = 5;
+    private View gameControls;
+    private View menuControls;
+    private final Runnable poll = new Runnable() {
+        @Override
+        public void run() {
+            int scene = -1;
+            boolean big = false;
+            try {
+                scene = nativeScene();
+                big = nativeBigWindowOpen();
+            } catch (Throwable ignored) {
+                // game library not ready yet
+            }
+            boolean playing = scene == MAIN_SCENE && !big;
+            if (gameControls != null) {
+                gameControls.setVisibility(playing ? View.VISIBLE : View.GONE);
+            }
+            if (menuControls != null) {
+                menuControls.setVisibility(playing ? View.GONE : View.VISIBLE);
+            }
+            UI.postDelayed(this, 250);
+        }
+    };
+
+    /** Where skills go: the nearest monster, else the hero (self skills), else the last touch. */
+    private static float[] aimPoint() {
+        try {
+            float[] aim = nativeAim();
+            if (aim != null && aim[0] >= 0) {
+                return new float[]{aim[0], aim[1]};
+            }
+            if (aim != null && aim[2] >= 0) {
+                return new float[]{aim[2], aim[3]};
+            }
+        } catch (Throwable ignored) {
+            // fall back to the last touch
+        }
+        return lastX >= 0 ? new float[]{lastX, lastY} : null;
+    }
+
     /** Presses a key for a moment. Called from the game (JNI) for the phone keyboard's Enter. */
     public static void pressKey(int keyCode) {
         UI.post(() -> {
@@ -70,7 +116,14 @@ public class GameActivity extends SDLActivity {
         if (mLayout != null) {
             mLayout.addView(buildOverlay(), new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            UI.postDelayed(poll, 500);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        UI.removeCallbacks(poll);
+        super.onDestroy();
     }
 
     private int dp(float value) {
@@ -83,6 +136,36 @@ public class GameActivity extends SDLActivity {
         FrameLayout overlay = new FrameLayout(this);
         overlay.setClickable(false);
 
+        // Outside the game world (login, character choice) or with a big window open (inventory,
+        // MU Helper...): only Tab / Enter / Esc, small, on the left, out of the way.
+        LinearLayout menu = new LinearLayout(this);
+        menu.setOrientation(LinearLayout.VERTICAL);
+        menu.addView(keyButton("TAB", KeyEvent.KEYCODE_TAB, 58, 38));
+        menu.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 58, 38));
+        menu.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 58, 38));
+        overlay.addView(menu, at(Gravity.CENTER_VERTICAL | Gravity.START, 6, 0, 0, 0));
+        menuControls = menu;
+        menu.setVisibility(View.GONE);
+
+        FrameLayout game = new FrameLayout(this);
+        overlay.addView(game, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        gameControls = game;
+        game.setVisibility(View.GONE);
+
+        // Invisible joystick: anywhere on the lower left; it appears under the thumb.
+        Joystick stick = new Joystick(this);
+        FrameLayout.LayoutParams zone = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        game.addView(stick, zone);
+        stick.post(() -> {
+            View root = (View) stick.getParent();
+            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(
+                    Math.round(root.getWidth() * 0.38f), Math.round(root.getHeight() * 0.66f),
+                    Gravity.BOTTOM | Gravity.START);
+            stick.setLayoutParams(p);
+        });
+
         // Top right: windows and menus.
         LinearLayout menus = row();
         menus.addView(keyButton("C", KeyEvent.KEYCODE_C, 40, 40));
@@ -91,48 +174,45 @@ public class GameActivity extends SDLActivity {
         menus.addView(keyButton("MAPA", KeyEvent.KEYCODE_TAB, 54, 40));
         menus.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 60, 40));
         menus.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 46, 40));
-        overlay.addView(menus, at(Gravity.TOP | Gravity.END, 0, 4, 6, 0));
+        game.addView(menus, at(Gravity.TOP | Gravity.END, 0, 4, 6, 0));
 
-        // Under it: automation, big and coloured by state.
+        // Under it: automation, coloured by state.
         LinearLayout auto = row();
-        TextView helper = pill("HELPER\nOFF", 86, 46, Color.argb(170, 40, 34, 26));
-        helper.setOnClickListener(v -> {
-            tapKeys(new int[]{KeyEvent.KEYCODE_MOVE_HOME});
-            helperOn = !helperOn;
-            paintToggle((TextView) v, "HELPER", helperOn);
-        });
-        TextView config = pill("CONFIG\nHELPER", 74, 46, Color.argb(150, 20, 16, 12));
-        config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
-        TextView pot = pill("AUTO POT\nOFF", 86, 46, Color.argb(170, 40, 34, 26));
+        TextView pot = pill("AUTO POT\nOFF", 80, 42, Color.argb(110, 40, 34, 26));
         pot.setOnClickListener(v -> {
             tapKeys(new int[]{KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_Q});
             autoPotOn = !autoPotOn;
             paintToggle((TextView) v, "AUTO POT", autoPotOn);
         });
+        TextView config = pill("CONFIG\nHELPER", 70, 42, Color.argb(100, 20, 16, 12));
+        config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
+        TextView helper = pill("HELPER\nOFF", 80, 42, Color.argb(110, 40, 34, 26));
+        helper.setOnClickListener(v -> {
+            tapKeys(new int[]{KeyEvent.KEYCODE_MOVE_HOME});
+            helperOn = !helperOn;
+            paintToggle((TextView) v, "HELPER", helperOn);
+        });
         auto.addView(pot);
         auto.addView(config);
         auto.addView(helper);
-        overlay.addView(auto, at(Gravity.TOP | Gravity.END, 0, 52, 6, 0));
+        game.addView(auto, at(Gravity.TOP | Gravity.END, 0, 50, 6, 0));
 
-        // Left: potions above the joystick.
+        // Potions, under the automation row (right thumb).
         LinearLayout potions = row();
-        potions.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 46, 46));
-        potions.addView(keyButton("W", KeyEvent.KEYCODE_W, 46, 46));
-        potions.addView(keyButton("E", KeyEvent.KEYCODE_E, 46, 46));
-        potions.addView(keyButton("R", KeyEvent.KEYCODE_R, 46, 46));
-        overlay.addView(potions, at(Gravity.BOTTOM | Gravity.START, 10, 0, 0, 178));
+        potions.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 42, 42));
+        potions.addView(keyButton("W", KeyEvent.KEYCODE_W, 42, 42));
+        potions.addView(keyButton("E", KeyEvent.KEYCODE_E, 42, 42));
+        potions.addView(keyButton("R", KeyEvent.KEYCODE_R, 42, 42));
+        game.addView(potions, at(Gravity.TOP | Gravity.END, 0, 98, 6, 0));
 
-        Joystick stick = new Joystick(this);
-        overlay.addView(stick, at(Gravity.BOTTOM | Gravity.START, 18, 0, 0, 14, 160, 160));
-
-        // Right: ATK with the five skills around it.
-        TextView atk = skillButton("ATK", 0, 80);
-        overlay.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 16, 26, 80, 80));
+        // Bottom right: ATK with the five skills around it.
+        TextView atk = skillButton("ATK", 0, 78);
+        game.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 16, 24, 78, 78));
         int[][] spots = { // right, bottom margins (dp) for skills 1..5
-                {106, 22}, {96, 96}, {24, 116}, {176, 30}, {164, 104}};
+                {104, 20}, {94, 92}, {24, 112}, {172, 28}, {160, 100}};
         for (int i = 0; i < 5; i++) {
-            TextView skill = skillButton(String.valueOf(i + 1), i + 1, 56);
-            overlay.addView(skill, at(Gravity.BOTTOM | Gravity.END, 0, 0, spots[i][0], spots[i][1], 56, 56));
+            TextView skill = skillButton(String.valueOf(i + 1), i + 1, 54);
+            game.addView(skill, at(Gravity.BOTTOM | Gravity.END, 0, 0, spots[i][0], spots[i][1], 54, 54));
         }
         return overlay;
     }
@@ -165,7 +245,7 @@ public class GameActivity extends SDLActivity {
         view.setShadowLayer(3f, 0f, 1f, Color.BLACK);
         GradientDrawable background = new GradientDrawable();
         background.setColor(fill);
-        background.setStroke(dp(1.5f), Color.argb(200, 210, 170, 90));
+        background.setStroke(dp(1.5f), Color.argb(150, 210, 170, 90));
         background.setCornerRadius(dp(Math.min(widthDp, heightDp) / 2f));
         view.setBackground(background);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(widthDp), dp(heightDp));
@@ -177,7 +257,7 @@ public class GameActivity extends SDLActivity {
     private void paintToggle(TextView view, String name, boolean on) {
         view.setText(name + (on ? "\nLIGADO" : "\nOFF"));
         ((GradientDrawable) view.getBackground()).setColor(
-                on ? Color.argb(220, 30, 120, 40) : Color.argb(170, 40, 34, 26));
+                on ? Color.argb(200, 30, 120, 40) : Color.argb(110, 40, 34, 26));
         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
     }
 
@@ -197,7 +277,7 @@ public class GameActivity extends SDLActivity {
     }
 
     private TextView keyButton(String text, int keyCode, int widthDp, int heightDp) {
-        TextView view = pill(text, widthDp, heightDp, Color.argb(120, 20, 16, 12));
+        TextView view = pill(text, widthDp, heightDp, Color.argb(80, 20, 16, 12));
         view.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
@@ -217,19 +297,36 @@ public class GameActivity extends SDLActivity {
         return view;
     }
 
+    private static float aimX = -1f;
+    private static float aimY = -1f;
+
     private static void rightDown() {
-        if (lastX < 0) {
+        float[] aim = aimPoint();
+        if (aim == null) {
             return;
         }
-        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_MOVE, lastX, lastY, false);
-        SDLActivity.onNativeMouse(MotionEvent.BUTTON_SECONDARY, MotionEvent.ACTION_DOWN, lastX, lastY, false);
+        aimX = aim[0];
+        aimY = aim[1];
+        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_MOVE, aimX, aimY, false);
+        SDLActivity.onNativeMouse(MotionEvent.BUTTON_SECONDARY, MotionEvent.ACTION_DOWN, aimX, aimY, false);
+    }
+
+    /** While ATK is held, keep the cursor on the nearest monster as it moves or dies. */
+    private static void rightFollow() {
+        float[] aim = aimPoint();
+        if (aim == null) {
+            return;
+        }
+        aimX = aim[0];
+        aimY = aim[1];
+        SDLActivity.onNativeMouse(MotionEvent.BUTTON_SECONDARY, MotionEvent.ACTION_MOVE, aimX, aimY, false);
     }
 
     private static void rightUp() {
-        if (lastX < 0) {
+        if (aimX < 0) {
             return;
         }
-        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_UP, lastX, lastY, false);
+        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_UP, aimX, aimY, false);
     }
 
     /**
@@ -238,11 +335,12 @@ public class GameActivity extends SDLActivity {
      */
     private TextView skillButton(String text, int slot, int sizeDp) {
         TextView view = pill(text, sizeDp, sizeDp,
-                slot == 0 ? Color.argb(190, 140, 30, 20) : Color.argb(170, 90, 22, 14));
+                slot == 0 ? Color.argb(120, 140, 30, 20) : Color.argb(100, 90, 22, 14));
         if (slot == 0) {
             view.setTextSize(17);
         }
         final Runnable[] longPress = {null};
+        final Runnable[] follow = {null};
         view.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
@@ -250,6 +348,14 @@ public class GameActivity extends SDLActivity {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     if (slot == 0) {
                         rightDown();
+                        follow[0] = new Runnable() {
+                            @Override
+                            public void run() {
+                                rightFollow();
+                                UI.postDelayed(this, 150);
+                            }
+                        };
+                        UI.postDelayed(follow[0], 150);
                     } else {
                         longPress[0] = () -> {
                             longPress[0] = null;
@@ -264,6 +370,10 @@ public class GameActivity extends SDLActivity {
                 case MotionEvent.ACTION_CANCEL:
                     v.setAlpha(1f);
                     if (slot == 0) {
+                        if (follow[0] != null) {
+                            UI.removeCallbacks(follow[0]);
+                            follow[0] = null;
+                        }
                         UI.postDelayed(GameActivity::rightUp, 120);
                     } else if (longPress[0] != null) {
                         // short tap: choose the skill, then cast it on the last target
@@ -313,19 +423,24 @@ public class GameActivity extends SDLActivity {
             }
         }
 
+        private float ox;
+        private float oy;
+
         @Override
         protected void onDraw(Canvas canvas) {
-            float cx = getWidth() / 2f;
-            float cy = getHeight() / 2f;
-            float r = Math.min(cx, cy);
-            paint.setAlpha(held ? 235 : 170);
+            if (!held) {
+                return; // invisible until the thumb touches the lower left of the screen
+            }
+            float r = dp(68);
+            paint.setAlpha(150);
             if (base != null) {
-                rect.set(cx - r, cy - r, cx + r, cy + r);
+                rect.set(ox - r, oy - r, ox + r, oy + r);
                 canvas.drawBitmap(base, null, rect, paint);
             }
             float kr = r * 0.62f;
-            float kx = cx + dx * r * 0.55f;
-            float ky = cy + dy * r * 0.55f;
+            float kx = ox + dx * r * 0.55f;
+            float ky = oy + dy * r * 0.55f;
+            paint.setAlpha(190);
             if (knob != null) {
                 rect.set(kx - kr, ky - kr, kx + kr, ky + kr);
                 canvas.drawBitmap(knob, null, rect, paint);
@@ -334,15 +449,19 @@ public class GameActivity extends SDLActivity {
 
         @Override
         public boolean onTouchEvent(MotionEvent event) {
-            float cx = getWidth() / 2f;
-            float cy = getHeight() / 2f;
-            float r = Math.min(cx, cy);
+            float r = dp(68);
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                case MotionEvent.ACTION_MOVE: {
+                    ox = event.getX();
+                    oy = event.getY();
                     held = true;
-                    float x = (event.getX() - cx) / r;
-                    float y = (event.getY() - cy) / r;
+                    dx = 0;
+                    dy = 0;
+                    invalidate();
+                    return true;
+                case MotionEvent.ACTION_MOVE: {
+                    float x = (event.getX() - ox) / r;
+                    float y = (event.getY() - oy) / r;
                     float len = (float) Math.hypot(x, y);
                     if (len > 1f) {
                         x /= len;
@@ -351,7 +470,7 @@ public class GameActivity extends SDLActivity {
                     }
                     dx = x;
                     dy = y;
-                    if (len > 0.25f) {
+                    if (len > 0.2f) {
                         walk(x / len, y / len);
                     } else {
                         stop();
@@ -379,10 +498,20 @@ public class GameActivity extends SDLActivity {
             }
             float w = game.getWidth();
             float h = game.getHeight();
-            // the hero stands a little above the middle of the screen
-            float reach = h * 0.30f;
-            tx = w * 0.5f + ux * reach * 1.25f;
-            ty = h * 0.46f + uy * reach;
+            float cx = w * 0.5f;
+            float cy = h * 0.46f;
+            try {
+                float[] aim = nativeAim();
+                if (aim != null && aim[2] >= 0) {
+                    cx = aim[2]; // the hero's real place on screen
+                    cy = aim[3];
+                }
+            } catch (Throwable ignored) {
+                // keep the middle of the screen
+            }
+            float reach = h * 0.28f;
+            tx = cx + ux * reach * 1.25f;
+            ty = cy + uy * reach;
             if (!walking) {
                 SDLActivity.onNativeMouse(0, MotionEvent.ACTION_MOVE, tx, ty, false);
                 SDLActivity.onNativeMouse(MotionEvent.BUTTON_PRIMARY, MotionEvent.ACTION_DOWN, tx, ty, false);

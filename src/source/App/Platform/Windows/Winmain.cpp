@@ -24,6 +24,7 @@
 #include <cstring>
 #ifdef __ANDROID__
 static void AndroidPressEnter(); // defined before WinMain
+void AndroidBridgeFrame();       // App/Platform/Android/AndroidBridge.cpp
 #endif
 #include <filesystem>
 #include <optional>
@@ -1612,6 +1613,9 @@ MSG MainLoop()
         // Process server packets handed over from the network thread. Replaces
         // the old WM_RECEIVE_BUFFER message round-trip; runs on the main thread.
         Network::IncomingPacketQueue::Instance().DrainTo(ProcessPacketCallback);
+#ifdef __ANDROID__
+        AndroidBridgeFrame(); // touch layer: scene, open windows, where to aim skills
+#endif
 
         // Run a pending reconnect teardown between frames (self-guards on its
         // pending flag). Replaces the old WM_START_RECONNECT round-trip.

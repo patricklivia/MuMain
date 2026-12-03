@@ -403,7 +403,15 @@ float UI::Scaling::GetWindowContentScale()
 
 void UI::Scaling::SetWindowContentScale(float contentScale)
 {
+#ifdef __ANDROID__
+    // Phones report their pixel density (about 2.75) as the content scale, which made the text far
+    // larger than the windows it belongs to (login box). The game is laid out from the window size
+    // anyway, as on a PC monitor, so use the PC's 100%.
+    (void)contentScale;
+    g_windowContentScale = 1.0f;
+#else
     g_windowContentScale = std::isfinite(contentScale) && contentScale > 0.0f ? contentScale : 1.0f;
+#endif
 }
 
 UI::Scaling::Transform UI::Scaling::GetActiveTransform()

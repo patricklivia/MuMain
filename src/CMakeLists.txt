@@ -445,6 +445,7 @@ elseif (ANDROID)
   # through SDL_GPU (Vulkan on Android), the same path as the desktop builds.
   set(MU_APP_ENTRY
     "source/App/Platform/Android/main.cpp"
+    "source/App/Platform/Android/AndroidBridge.cpp"
     "source/App/Platform/Windows/Winmain.cpp")
 elseif (UNIX)
   # Linux entry (main.cpp) plus the shared bootstrap/game-loop from Winmain.cpp,
