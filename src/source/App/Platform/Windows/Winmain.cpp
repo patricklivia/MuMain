@@ -25,6 +25,7 @@
 #include <filesystem>
 #include <optional>
 #include <utility>
+#include <fstream>
 #include <vector>
 #include "Core/Platform/WinIni.h" // private-profile (.ini) API
 #include "Data/DataHandler/ItemData/ItemDataHandler.h"

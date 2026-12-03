@@ -9,6 +9,9 @@
 
 #include <spdlog/sinks/dist_sink.h>
 #include <spdlog/sinks/rotating_file_sink.h>
+#ifdef __ANDROID__
+#include <spdlog/sinks/android_sink.h>
+#endif
 
 namespace mu::log
 {
@@ -47,6 +50,9 @@ void ConfigureSinks(LoggerState& state, const std::filesystem::path& directory)
     std::vector<spdlog::sink_ptr> sinks;
     sinks.push_back(std::make_shared<spdlog::sinks::rotating_file_sink_mt>((directory / "MuError.log").string(),
                                                                            5 * 1024 * 1024, 3));
+#ifdef __ANDROID__
+    sinks.push_back(std::make_shared<spdlog::sinks::android_sink_mt>("MUEminence"));
+#endif
     state.sink->flush();
     state.sink->set_sinks(std::move(sinks));
     state.sinksInitialized = true;

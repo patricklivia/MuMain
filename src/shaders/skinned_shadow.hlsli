@@ -36,7 +36,9 @@ struct VSOutput
     float2 uv : TEXCOORD0;
     float4 color : TEXCOORD1;
     float fogFactor : TEXCOORD2;
+#ifndef MU_NO_CLIP_DISTANCE // mobile GPUs without shaderClipDistance (Android build)
     float clipDist : SV_ClipDistance0;
+#endif
 };
 
 // Render::TerrainHeightGrid: 256 * 256 heights, then one TW_HEIGHT bit per cell.
@@ -195,7 +197,9 @@ VSOutput main(VSInput input)
     output.pos = clipPosition(position);
     output.uv = float2(0.0, 0.0);
     output.color = input.color;
+#ifndef MU_NO_CLIP_DISTANCE // mobile GPUs without shaderClipDistance (Android build)
     output.clipDist = output.pos.w - 1.0;
+#endif
     const float range = fogParameters.y - fogParameters.x;
     output.fogFactor = range > 0.001
         ? saturate((fogParameters.y - abs(output.pos.w)) / range)

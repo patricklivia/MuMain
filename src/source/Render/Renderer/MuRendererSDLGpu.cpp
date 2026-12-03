@@ -192,6 +192,11 @@ static_assert(offsetof(FogUniform, fogPadding) == 24, "FogUniform HLSL cbuffer l
 static_assert(offsetof(FogUniform, fogColor) == 32, "FogUniform HLSL float4 register alignment");
 static_assert(sizeof(FogUniform) == 48, "FogUniform must be 48 bytes (HLSL cbuffer)");
 
+// Android: set when the GPU lacks the optional Vulkan features the desktop pipelines use
+// (shaderClipDistance / depthClamp, missing on Mali). The device is then created without them,
+// vertex shaders come from the ".noclip" blobs and pipelines clip depth normally.
+static bool s_mobileFeatureFallback = false;
+
 // ---------------------------------------------------------------------------
 // Returns the absolute path to a compiled shader blob given GPU driver name,
 // shader stage, and shader base name. Uses MU_SHADER_DIR (CMake compile def).
@@ -217,6 +222,21 @@ static_assert(sizeof(FogUniform) == 48, "FogUniform must be 48 bytes (HLSL cbuff
     // Primary: cmake build-output path (works for local dev builds).
     // Fallback: shaders/ next to the executable (works for CI artifacts and installs).
     std::string filename = std::string(name) + "." + stage + "." + ext;
+    if (s_mobileFeatureFallback && std::string(ext) == "spv")
+    {
+        const std::string noclip = std::string(name) + "." + stage + ".noclip.spv";
+        const char* noclipBase = SDL_GetBasePath();
+        const std::filesystem::path candidate =
+            (noclipBase != nullptr ? std::filesystem::path(noclipBase) : std::filesystem::path()) / "shaders" / noclip;
+        if (std::filesystem::exists(candidate))
+        {
+            return candidate.string();
+        }
+        if (std::filesystem::exists(std::filesystem::path("shaders") / noclip))
+        {
+            return (std::filesystem::path("shaders") / noclip).string();
+        }
+    }
     std::filesystem::path cmakePath = std::filesystem::path(MU_SHADER_DIR) / filename;
     if (!cmakePath.empty() && std::filesystem::exists(cmakePath))
     {
@@ -1902,6 +1922,33 @@ public:
                 SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL,
                 Render::kGpuValidationEnabled, nullptr);
         }
+
+#ifdef __ANDROID__
+        if (!s_device)
+        {
+            // Mobile GPUs (Mali in particular) often lack shaderClipDistance, depthClamp and
+            // drawIndirectFirstInstance, which SDL requests by default. Retry without them.
+            mu::log::Get("render")->warn("SDL_gpu -- device creation failed ({}), retrying without clip "
+                                         "distance / depth clamp for this mobile GPU", SDL_GetError());
+            SDL_PropertiesID props = SDL_CreateProperties();
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, Render::kGpuValidationEnabled);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN, false);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN, false);
+            SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN,
+                                   false);
+            s_device = SDL_CreateGPUDeviceWithProperties(props);
+            if (!s_device)
+            {
+                mu::log::Get("render")->warn("SDL_gpu -- still failing ({}), retrying without anisotropy too",
+                                             SDL_GetError());
+                SDL_SetBooleanProperty(props, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN, false);
+                s_device = SDL_CreateGPUDeviceWithProperties(props);
+            }
+            SDL_DestroyProperties(props);
+            s_mobileFeatureFallback = s_device != nullptr;
+        }
+#endif
 
         if (!s_device)
         {
@@ -6145,6 +6192,8 @@ private:
         rasterState.fill_mode = SDL_GPU_FILLMODE_FILL;
         rasterState.cull_mode = description.cullFaceEnabled ? SDL_GPU_CULLMODE_BACK : SDL_GPU_CULLMODE_NONE;
         rasterState.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE;
+        // Without depthClamp (mobile fallback) the GPU must clip depth itself.
+        rasterState.enable_depth_clip = s_mobileFeatureFallback;
 
         SDL_GPUGraphicsPipelineCreateInfo pipelineInfo{};
         pipelineInfo.vertex_shader =
