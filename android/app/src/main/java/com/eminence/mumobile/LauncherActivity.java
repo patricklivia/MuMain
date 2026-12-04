@@ -63,6 +63,10 @@ public class LauncherActivity extends Activity {
     private static final String EMINENCE_URL =
             "https://github.com/patricklivia/MuMain/releases/download/eminence-dados/Data.zip";
     private static final String EMINENCE_MARKER = "eminence-pc-data.ok";
+    /** Sounds and music (Data/Sound, Data/Music), a separate package so the big data zip stays as is. */
+    private static final String SOUNDS_URL =
+            "https://github.com/patricklivia/MuMain/releases/download/eminence-sons/Sons.zip";
+    private static final String SOUNDS_MARKER = "eminence-sons.ok";
     private static final String DEFAULT_PC = "192.168.15.90";
     private static final String DEFAULT_HOST = "179.199.147.193";
     private static final String DEFAULT_PORT = "44406";
@@ -168,6 +172,13 @@ public class LauncherActivity extends Activity {
     private boolean eminenceInstalled() {
         return new File(gameDir(), EMINENCE_MARKER).exists();
     }
+
+    private boolean soundsInstalled() {
+        // a failed try (package not published yet) does not block the game; it tries again next start
+        return new File(gameDir(), SOUNDS_MARKER).exists() || soundsTriedThisRun;
+    }
+
+    private boolean soundsTriedThisRun;
 
     private boolean dataInstalled() {
         File dir = gameDir();
@@ -351,7 +362,7 @@ public class LauncherActivity extends Activity {
         }
         getSharedPreferences("eminence", MODE_PRIVATE).edit().putString("host", host).putString("port", port).apply();
 
-        if (dataInstalled() && eminenceInstalled()) {
+        if (dataInstalled() && eminenceInstalled() && soundsInstalled()) {
             startGame(host, port);
             return;
         }
@@ -369,6 +380,18 @@ public class LauncherActivity extends Activity {
                 }
                 if (!eminenceInstalled()) {
                     installEminencePackage();
+                }
+                if (!soundsInstalled()) {
+                    try {
+                        File zip = download(SOUNDS_URL, "Sons.zip", "Baixando sons e músicas");
+                        install(zip, "Data/", "Instalando sons");
+                        writeMarker(SOUNDS_MARKER, zip.length());
+                        //noinspection ResultOfMethodCallIgnored
+                        zip.delete();
+                    } catch (IOException noSounds) {
+                        // sounds are optional: play without them, try again next time
+                        soundsTriedThisRun = true;
+                    }
                 }
                 ui.post(() -> {
                     busy = false;

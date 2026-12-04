@@ -194,6 +194,27 @@ jobs:
             --title "MU Eminence Android - arquivos do jogo" \
             --notes "Arquivos do jogo baixados pelo app na primeira abertura. versao=$version"
 
+      - name: Publicar os sons (Releases -> eminence-sons), só quando mudam
+        if: steps.apk.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Data/Sound e Data/Music do cliente do PC (WAV em ADPCM), guardados em partes no ramo
+          # eminence-sons-arquivos; o app baixa Sons.zip uma vez e instala em Data/.
+          sons=$(git ls-remote origin refs/heads/eminence-sons-arquivos | cut -f1)
+          if [ -z "$sons" ]; then echo "sem ramo de sons"; exit 0; fi
+          current=$(gh release view eminence-sons --json body --jq .body 2>/dev/null | grep -o 'versao=[0-9a-f]*' | cut -d= -f2 || true)
+          if [ "$current" = "$sons" ]; then echo "sons já publicados ($sons)"; exit 0; fi
+          git fetch -q --depth 1 origin eminence-sons-arquivos
+          mkdir -p sons && git archive FETCH_HEAD | tar -x -C sons
+          cat sons/Sons.zip.part* > Sons.zip
+          ls -la Sons.zip
+          gh release delete eminence-sons --yes --cleanup-tag || true
+          gh release create eminence-sons Sons.zip \
+            --target "${{ github.sha }}" --prerelease \
+            --title "MU Eminence - sons e músicas" \
+            --notes "Sons e músicas do jogo (Data/Sound e Data/Music). versao=$sons"
+
       - name: Gravar os logs no ramo eminence-android-logs
         if: always()
         run: |
