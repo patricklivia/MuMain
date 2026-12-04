@@ -360,7 +360,7 @@ void AndroidBridgeFrame()
                     continue;
                 const float dx = (c->Object.Position[0] - Hero->Object.Position[0]) / TERRAIN_SCALE;
                 const float dy = (c->Object.Position[1] - Hero->Object.Position[1]) / TERRAIN_SCALE;
-                aimed = std::sqrt(dx * dx + dy * dy) <= distance + 0.5f;
+                aimed = std::sqrt(dx * dx + dy * dy) <= distance - 1.0f; // safely inside: no step needed
                 break;
             }
         }
@@ -375,7 +375,8 @@ void AndroidBridgeFrame()
     }
     if (!castTried && targetKey >= 0 && !Hero->Movement)
     {
-        const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, kHuntingDistance);
+        // with a skill selected the normal attack only hits what is next to the hero (no walking)
+        const auto basic = GameLogic::Automation::AttackObject(targetKey, pvp, skill > AT_SKILL_UNDEFINED ? 1 : kHuntingDistance);
         done = basic == GameLogic::Automation::AttackResult::Attacked;
     }
     if (once && done)
