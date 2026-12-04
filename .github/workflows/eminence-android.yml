@@ -127,9 +127,13 @@ jobs:
           python3 android/tools/patch_sdl_enter.py
           # Chave oficial (segredos do GitHub); sem ela, o APK sai com a chave de teste.
           if [ -n "$EMINENCE_KEYSTORE_BASE64" ]; then
-            echo "$EMINENCE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/eminence-release.keystore"
+            # tolera espaços e quebras de linha coladas junto com os segredos
+            printf '%s' "$EMINENCE_KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/eminence-release.keystore"
+            export EMINENCE_KEYSTORE_PASSWORD="$(printf '%s' "$EMINENCE_KEYSTORE_PASSWORD" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+            export EMINENCE_KEY_ALIAS="$(printf '%s' "${EMINENCE_KEY_ALIAS:-eminence}" | tr -d ' \r\n\t')"
             export EMINENCE_KEYSTORE_FILE="$RUNNER_TEMP/eminence-release.keystore"
-            echo "assinatura: chave oficial"
+            # só dados que não revelam nada: impressão do arquivo e tamanhos (para conferir a colagem)
+            echo "assinatura: chave oficial (arquivo $(sha256sum "$EMINENCE_KEYSTORE_FILE" | cut -c1-16), senha com ${#EMINENCE_KEYSTORE_PASSWORD} caracteres, alias com ${#EMINENCE_KEY_ALIAS})"
           else
             echo "assinatura: chave de TESTE (segredos não configurados)"
           fi
