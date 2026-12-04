@@ -347,15 +347,31 @@ void AndroidBridgeFrame()
     {
         using GameLogic::Automation::SkillResult;
         const float distance = gSkillManager.GetSkillDistance(skill, Hero);
-        if (targetKey < 0 || GameLogic::Combat::CanExecuteSkill(Hero, skill, distance))
+        // Like the PC: a skill never walks after a monster. A target inside the skill's reach is aimed
+        // at; otherwise the skill goes off right where the hero stands (Twisting Slash, Evil Spirit,
+        // Inferno...), so holding ATK keeps casting it.
+        bool aimed = false;
+        if (targetKey >= 0)
         {
-            castTried = true;
-            const SkillResult result =
-                GameLogic::Automation::CastSkill(skill, targetKey >= 0, targetKey, pvp, kHuntingDistance);
-            done = result == SkillResult::Cast;
-            if (result == SkillResult::Refused || result == SkillResult::NotAttackable)
-                castTried = false;
+            for (int i = 0; i < MAX_CHARACTERS_CLIENT; ++i)
+            {
+                const CHARACTER* c = &CharactersClient[i];
+                if (c->Key != targetKey || !c->Object.Live)
+                    continue;
+                const float dx = (c->Object.Position[0] - Hero->Object.Position[0]) / TERRAIN_SCALE;
+                const float dy = (c->Object.Position[1] - Hero->Object.Position[1]) / TERRAIN_SCALE;
+                aimed = std::sqrt(dx * dx + dy * dy) <= distance + 0.5f;
+                break;
+            }
         }
+        castTried = true;
+        SkillResult result = GameLogic::Automation::CastSkill(skill, aimed, aimed ? targetKey : -1, pvp, 0);
+        if (aimed && (result == SkillResult::Blocked || result == SkillResult::NoPath || result == SkillResult::NotInView
+                      || result == SkillResult::NotAttackable || result == SkillResult::Approaching))
+            result = GameLogic::Automation::CastSkill(skill, false, -1, pvp, 0);
+        done = result == SkillResult::Cast;
+        if (result == SkillResult::Refused)
+            castTried = false; // no mana / not usable now: the normal attack instead
     }
     if (!castTried && targetKey >= 0 && !Hero->Movement)
     {
