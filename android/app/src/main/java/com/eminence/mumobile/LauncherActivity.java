@@ -100,6 +100,99 @@ public class LauncherActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildScreen();
         refreshButton();
+        status.setText("Procurando atualização...");
+        playButton.setVisibility(View.INVISIBLE);
+        graphicsRow.setVisibility(View.GONE);
+        // Like the PC launcher: first the app itself, then the game files.
+        new Thread(() -> {
+            int remote = remoteVersion();
+            ui.post(() -> {
+                if (remote > localVersion()) {
+                    offerAppUpdate(remote);
+                } else {
+                    playButton.setVisibility(View.VISIBLE);
+                    graphicsRow.setVisibility(View.VISIBLE);
+                    refreshButton();
+                    continueStart();
+                }
+            });
+        }, "eminence-app-update").start();
+    }
+
+    private static final String APP_VERSION_URL =
+            "https://github.com/patricklivia/MuMain/releases/download/android/versao.txt";
+    private static final String APP_APK_URL =
+            "https://github.com/patricklivia/MuMain/releases/download/android/MU-Eminence-Android.apk";
+
+    private int localVersion() {
+        try {
+            return (int) getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
+        } catch (Exception e) {
+            return Integer.MAX_VALUE;
+        }
+    }
+
+    /** The versionCode published with the newest APK, or 0 when offline / not published. */
+    private int remoteVersion() {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(APP_VERSION_URL).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(4000);
+            c.setReadTimeout(4000);
+            if (c.getResponseCode() != 200) {
+                return 0;
+            }
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
+                String line = r.readLine();
+                return line == null ? 0 : Integer.parseInt(line.trim());
+            }
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private void offerAppUpdate(int remote) {
+        status.setText("Nova versão do app disponível. Toque para atualizar (o jogo e a conta continuam iguais).");
+        playButton.setText("ATUALIZAR O APP");
+        playButton.setEnabled(true);
+        playButton.setVisibility(View.VISIBLE);
+        playButton.setOnClickListener(v -> {
+            playButton.setEnabled(false);
+            new Thread(() -> {
+                try {
+                    File apk = UpdateProvider.updateFile(this);
+                    //noinspection ResultOfMethodCallIgnored
+                    apk.delete();
+                    File got = download(APP_APK_URL, UpdateProvider.FILE_NAME, "Baixando a atualização");
+                    ui.post(() -> installUpdate(got));
+                } catch (Exception e) {
+                    ui.post(() -> {
+                        status.setText("Falha ao baixar a atualização: " + e.getMessage());
+                        playButton.setEnabled(true);
+                    });
+                }
+            }, "eminence-app-download").start();
+        });
+    }
+
+    private void installUpdate(File apk) {
+        if (android.os.Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            status.setText("Permita instalar atualizações do MU Eminence e volte aqui.");
+            startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    android.net.Uri.parse("package:" + getPackageName())));
+            playButton.setEnabled(true);
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(android.net.Uri.parse("content://" + UpdateProvider.AUTHORITY + "/" + UpdateProvider.FILE_NAME),
+                "application/vnd.android.package-archive");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        status.setText("Confirme a instalação. Depois abra o jogo de novo.");
+        playButton.setEnabled(true);
+    }
+
+    private void continueStart() {
         if (dataInstalled() && eminenceInstalled()) {
             // Already installed: no launcher screen, straight into the game (quality and interface
             // size are changed inside the game, MENU > OPÇÕES). The screen only stays when the

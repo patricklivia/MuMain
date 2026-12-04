@@ -164,8 +164,11 @@ jobs:
           echo "https://github.com/${{ github.repository }}/releases/download/android-teste/MU-Eminence-Android.apk" > ci-logs/apk-url.txt
           # Assinado com a chave oficial: também vira a versão para os jogadores (link fixo do site).
           if [ -n "${{ secrets.EMINENCE_KEYSTORE_BASE64 }}" ]; then
+            # versao.txt: o app compara com a versao instalada e oferece a atualizacao sozinho
+            grep -oP 'versionCode\s+\K[0-9]+' android/app/build.gradle | head -1 > versao.txt
+            echo "versao para o app: $(cat versao.txt)"
             gh release delete android --yes --cleanup-tag || true
-            gh release create android MU-Eminence-Android.apk \
+            gh release create android MU-Eminence-Android.apk versao.txt \
               --target "${{ github.sha }}" --latest \
               --title "MU Eminence Mobile (Android)" \
               --notes "Versão para jogadores. Baixe o MU-Eminence-Android.apk, instale e abra. O jogo baixa os arquivos na primeira vez (~800 MB, use Wi-Fi)."
