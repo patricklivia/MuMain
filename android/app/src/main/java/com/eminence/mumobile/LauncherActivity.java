@@ -112,6 +112,7 @@ public class LauncherActivity extends Activity {
             return;
         }
         new Thread(() -> {
+            boolean updating = false;
             try {
                 HttpURLConnection connection = (HttpURLConnection) new URL(EMINENCE_URL).openConnection();
                 connection.setRequestMethod("HEAD");
@@ -120,30 +121,28 @@ public class LauncherActivity extends Activity {
                 connection.setReadTimeout(4000);
                 long remote = connection.getResponseCode() == 200 ? connection.getContentLengthLong() : -1;
                 connection.disconnect();
-                if (remote <= 0) {
-                    return;
-                }
-                File marker = new File(gameDir(), EMINENCE_MARKER);
-                String text;
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(marker), StandardCharsets.UTF_8))) {
-                    text = reader.readLine();
-                }
-                if (text != null && !text.trim().equals("size=" + remote)) {
-                    //noinspection ResultOfMethodCallIgnored
-                    marker.delete();
-                    ui.post(() -> {
-                        refreshButton();
-                        playButton.setEnabled(true);
-                        playButton.setText("ATUALIZAR ARQUIVOS E JOGAR");
-                        status.setText("Tem atualização dos arquivos do Eminence (itens, mapas...).");
-                    });
-                }
-                    return;
+                if (remote > 0) {
+                    File marker = new File(gameDir(), EMINENCE_MARKER);
+                    String text;
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(marker), StandardCharsets.UTF_8))) {
+                        text = reader.readLine();
+                    }
+                    if (text != null && !text.trim().equals("size=" + remote)) {
+                        //noinspection ResultOfMethodCallIgnored
+                        marker.delete();
+                        updating = true;
+                        ui.post(() -> {
+                            refreshButton();
+                            playButton.setEnabled(true);
+                            playButton.setText("ATUALIZAR ARQUIVOS E JOGAR");
+                            status.setText("Tem atualização dos arquivos do Eminence (itens, mapas...).");
+                        });
+                    }
                 }
             } catch (Exception ignored) {
                 // offline: keep what is installed
             }
-            if (thenPlay) {
+            if (thenPlay && !updating) {
                 ui.post(() -> {
                     playButton.setEnabled(true);
                     onPlay();
