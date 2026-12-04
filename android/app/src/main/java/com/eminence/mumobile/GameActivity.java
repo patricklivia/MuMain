@@ -64,6 +64,8 @@ public class GameActivity extends SDLActivity {
     private static native void nativeToggleSkillList();
     private static native void nativeAssignSkill(int slot);
     private static native boolean nativeSkillGridOpen();
+    private static native boolean nativeHelperActive();
+    private TextView helperPill;
 
     private static int attackMode() {
         return pvpMode ? 2 : 1;
@@ -96,6 +98,11 @@ public class GameActivity extends SDLActivity {
             try {
                 scene = nativeScene();
                 big = nativeBigWindowOpen();
+                boolean on = nativeHelperActive();
+                if (helperPill != null && on != helperOn) {
+                    helperOn = on;
+                    paintToggle(helperPill, "HELPER", helperOn);
+                }
             } catch (Throwable ignored) {
                 // game library not ready yet
             }
@@ -233,10 +240,10 @@ public class GameActivity extends SDLActivity {
             paintToggle((TextView) v, "AUTO POT", autoPotOn);
         });
         TextView helper = pill("HELPER\nOFF", 64, 38, FILL_OFF);
+        helperPill = helper;
         helper.setOnClickListener(v -> {
+            // the poll paints ON/OFF from the game's real helper state
             tapKeys(new int[]{KeyEvent.KEYCODE_MOVE_HOME});
-            helperOn = !helperOn;
-            paintToggle((TextView) v, "HELPER", helperOn);
         });
         TextView menuButton = pill("MENU", 54, 38, FILL_OFF);
         top.addView(items);

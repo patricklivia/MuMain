@@ -13,6 +13,7 @@
 #include "GameLogic/Automation/Skill.h"
 #include "GameLogic/Combat/SkillExecution.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "MUHelper/MuHelper.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "UI/HUD/ItemHotKey.h"
 #include "UI/HUD/MainFrameWindow.h"
@@ -263,6 +264,10 @@ void AndroidBridgeFrame()
     }
     if (mode == 0)
         return;
+    // With the MU Helper on, the helper is the one attacking (as on the PC). Casting from here at the
+    // same time made both cancel each other and the hero stood still (seen with the Dark Lord).
+    if (MUHelper::g_MuHelper.IsActive())
+        return;
 
     const bool pvp = mode == 2;
     const int targetKey = pvp ? playerKey : monsterKey;
@@ -304,6 +309,12 @@ extern "C" {
 JNIEXPORT jint JNICALL Java_com_eminence_mumobile_GameActivity_nativeScene(JNIEnv*, jclass)
 {
     return g_scene.load();
+}
+
+// Whether the MU Helper is really running (the HELPER button shows this, not its own guess).
+JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeHelperActive(JNIEnv*, jclass)
+{
+    return MUHelper::g_MuHelper.IsActive() ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeBigWindowOpen(JNIEnv*, jclass)

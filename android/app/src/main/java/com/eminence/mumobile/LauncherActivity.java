@@ -13,6 +13,7 @@ import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -163,7 +164,7 @@ public class LauncherActivity extends Activity {
         root.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Season 6 - versão mobile (teste)");
+        subtitle.setText("Season 6 - versão mobile");
         subtitle.setTextColor(Color.rgb(170, 160, 140));
         subtitle.setGravity(Gravity.CENTER);
         subtitle.setPadding(0, 0, 0, dp(16));
@@ -178,6 +179,13 @@ public class LauncherActivity extends Activity {
         portField = field("Porta", prefs.getString("port", DEFAULT_PORT), InputType.TYPE_CLASS_NUMBER);
         row.addView(hostField, new LinearLayout.LayoutParams(dp(260), ViewGroup.LayoutParams.WRAP_CONTENT));
         row.addView(portField, new LinearLayout.LayoutParams(dp(110), ViewGroup.LayoutParams.WRAP_CONTENT));
+        // The server is fixed (the Eminence VPS); the address row stays hidden. Holding the title for a
+        // few seconds shows it again, for tests on another server.
+        row.setVisibility(View.GONE);
+        title.setOnLongClickListener(v -> {
+            row.setVisibility(row.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            return true;
+        });
         root.addView(row);
 
         // Graphics: Alto (all effects, 60 FPS), Médio (lighter, 45 FPS), Leve (weak phones / battery, 30 FPS).
