@@ -73,6 +73,7 @@ public class LauncherActivity extends Activity {
     private Button playButton;
     private volatile boolean busy;
     private int graphics;
+    private boolean graphicsPicked;
     private final Button[] graphicsButtons = new Button[3];
 
     private void paintGraphics() {
@@ -90,14 +91,23 @@ public class LauncherActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildScreen();
         refreshButton();
-        checkForUpdate();
+        if (dataInstalled() && eminenceInstalled()) {
+            // Already installed: no launcher screen, straight into the game (quality and interface
+            // size are changed inside the game, MENU > OPÇÕES). The screen only stays when the
+            // Eminence files changed and need downloading.
+            status.setText("Carregando...");
+            playButton.setEnabled(false);
+            checkForUpdate(true);
+        } else {
+            checkForUpdate(false);
+        }
     }
 
     /**
      * When the Eminence files on GitHub change (new items, maps...), their size changes too: forget
      * the installed copy so the button downloads the new one. Without internet nothing changes.
      */
-    private void checkForUpdate() {
+    private void checkForUpdate(boolean thenPlay) {
         if (!eminenceInstalled()) {
             return;
         }
@@ -106,8 +116,8 @@ public class LauncherActivity extends Activity {
                 HttpURLConnection connection = (HttpURLConnection) new URL(EMINENCE_URL).openConnection();
                 connection.setRequestMethod("HEAD");
                 connection.setInstanceFollowRedirects(true);
-                connection.setConnectTimeout(8000);
-                connection.setReadTimeout(8000);
+                connection.setConnectTimeout(4000);
+                connection.setReadTimeout(4000);
                 long remote = connection.getResponseCode() == 200 ? connection.getContentLengthLong() : -1;
                 connection.disconnect();
                 if (remote <= 0) {
@@ -123,12 +133,21 @@ public class LauncherActivity extends Activity {
                     marker.delete();
                     ui.post(() -> {
                         refreshButton();
+                        playButton.setEnabled(true);
                         playButton.setText("ATUALIZAR ARQUIVOS E JOGAR");
                         status.setText("Tem atualização dos arquivos do Eminence (itens, mapas...).");
                     });
                 }
+                    return;
+                }
             } catch (Exception ignored) {
                 // offline: keep what is installed
+            }
+            if (thenPlay) {
+                ui.post(() -> {
+                    playButton.setEnabled(true);
+                    onPlay();
+                });
             }
         }, "eminence-update-check").start();
     }
@@ -205,6 +224,7 @@ public class LauncherActivity extends Activity {
             option.setAllCaps(false);
             option.setOnClickListener(v -> {
                 graphics = level;
+                graphicsPicked = true;
                 getSharedPreferences("eminence", MODE_PRIVATE).edit().putInt("graphics", level).apply();
                 paintGraphics();
             });
@@ -476,19 +496,29 @@ public class LauncherActivity extends Activity {
                 // Leve
                 {"30", "0", "0", "0", "0", "1", "1", "1"},
         };
-        String[] preset = presets[Math.max(0, Math.min(2, graphics))];
-        setValue(lines, "Render", "FpsCap", preset[0]);
-        setValue(lines, "Render", "Anisotropy", preset[1]);
-        setValue(lines, "Render", "EnhancedLighting", preset[2]);
-        setValue(lines, "Render", "DynamicLights", preset[3]);
-        setValue(lines, "Render", "PostProcessing", preset[4]);
-        setValue(lines, "Render", "DisableBoids", preset[5]);
-        setValue(lines, "Render", "DisableWingShadow", preset[6]);
-        setValue(lines, "Render", "DisableBodyShadows", preset[7]);
+        // The presets only go in on the first install or when picked on this screen; after that the
+        // game's own options window (MENU > OPÇÕES) owns these values and they are kept.
+        if (fresh || graphicsPicked) {
+            String[] preset = presets[Math.max(0, Math.min(2, graphics))];
+            setValue(lines, "Render", "FpsCap", preset[0]);
+            setValue(lines, "Render", "Anisotropy", preset[1]);
+            setValue(lines, "Render", "EnhancedLighting", preset[2]);
+            setValue(lines, "Render", "DynamicLights", preset[3]);
+            setValue(lines, "Render", "PostProcessing", preset[4]);
+            setValue(lines, "Render", "DisableBoids", preset[5]);
+            setValue(lines, "Render", "DisableWingShadow", preset[6]);
+            setValue(lines, "Render", "DisableBodyShadows", preset[7]);
+        }
         setValue(lines, "Render", "Antialiasing", "0"); // MSAA crashed Mali GPUs
 
         setValue(lines, "CONNECTION SETTINGS", "ServerIP", host);
         setValue(lines, "CONNECTION SETTINGS", "ServerPort", port);
+        android.content.SharedPreferences prefs = getSharedPreferences("eminence", MODE_PRIVATE);
+        if (fresh || !prefs.getBoolean("uiScale125", false)) {
+            // Phone screens are small: the game's own interface (bars, EXP, inventory) a size up.
+            setValue(lines, "UI", "UIScalePercent", "125");
+            prefs.edit().putBoolean("uiScale125", true).apply();
+        }
         if (fresh) {
             // Phone defaults: full screen, and no MSAA (it crashed Mali GPUs in the earlier test build).
             setValue(lines, "Window", "Windowed", "0");

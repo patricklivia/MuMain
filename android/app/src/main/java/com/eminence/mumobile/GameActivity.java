@@ -65,6 +65,7 @@ public class GameActivity extends SDLActivity {
     private static native void nativeAssignSkill(int slot);
     private static native boolean nativeSkillGridOpen();
     private static native boolean nativeHelperActive();
+    private static native void nativeOpenOptions();
     private View helperIcon;
     private TextView helperLabel;
     private static final float ICON_ON = 0.95f;
@@ -283,8 +284,17 @@ public class GameActivity extends SDLActivity {
         });
         TextView config = pill("CONFIG\nHELPER", 70, 38, FILL_OFF);
         config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
+        TextView options = pill("OPÇÕES\nGRÁFICO", 70, 38, FILL_OFF);
+        options.setOnClickListener(v -> {
+            try {
+                nativeOpenOptions(); // the game's own window: quality, FPS, interface size
+            } catch (Throwable ignored) {
+                // game library not ready
+            }
+        });
         extra.addView(pvp);
         extra.addView(config);
+        extra.addView(options);
         extra.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 38, 38));
         extra.addView(keyButton("W", KeyEvent.KEYCODE_W, 38, 38));
         extra.addView(keyButton("E", KeyEvent.KEYCODE_E, 38, 38));

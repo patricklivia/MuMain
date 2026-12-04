@@ -14,6 +14,7 @@
 #include "GameLogic/Combat/SkillExecution.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "MUHelper/MuHelper.h"
+#include "UI/Core/WindowSystem.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "UI/HUD/ItemHotKey.h"
 #include "UI/HUD/MainFrameWindow.h"
@@ -50,6 +51,7 @@ constexpr int kHuntingDistance = 8;
 
 // Requests from the touch layer, done on the game thread.
 std::atomic<bool> g_toggleSkillList{false};
+std::atomic<bool> g_openOptions{false};
 std::atomic<bool> g_skillGridOpen{false};
 std::atomic<int> g_assignSlot{-1}; // put the current skill on this number (1-5)
 int g_setupCountdown = 0;
@@ -159,6 +161,14 @@ void AndroidBridgeFrame()
 
     g_bigWindowOpen.store(AnyBigWindowOpen());
 
+    // OPÇÕES button: the game's own options window (graphics, FPS, interface size), as on the PC.
+    if (g_openOptions.exchange(false))
+    {
+        if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_OPTION))
+            g_pNewUISystem->Hide(mu::ui::window::INTERFACE_OPTION);
+        else
+            g_pNewUISystem->Show(mu::ui::window::INTERFACE_OPTION);
+    }
     if (g_toggleSkillList.exchange(false) && g_pSkillList != nullptr)
         g_pSkillList->OnCurrentSkillClick();
     const int assign = g_assignSlot.exchange(-1);
@@ -357,6 +367,11 @@ JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeSkillGr
 JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeToggleSkillList(JNIEnv*, jclass)
 {
     g_toggleSkillList.store(true);
+}
+
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeOpenOptions(JNIEnv*, jclass)
+{
+    g_openOptions.store(true);
 }
 
 // Long press on 1-5: put the skill that is selected now on that number.
