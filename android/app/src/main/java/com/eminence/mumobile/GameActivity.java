@@ -68,7 +68,7 @@ public class GameActivity extends SDLActivity {
     private View helperIcon;
     private TextView helperLabel;
     private static final float ICON_ON = 0.95f;
-    private static final float ICON_OFF = 0.6f;
+    private static final float ICON_OFF = 0.7f;
 
     private static int attackMode() {
         return pvpMode ? 2 : 1;
@@ -293,7 +293,7 @@ public class GameActivity extends SDLActivity {
         panel.addView(extra);
         panel.setGravity(Gravity.END);
         panel.setVisibility(View.GONE);
-        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 66, 6, 0));
+        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 92, 6, 0));
         menuButton.setOnClickListener(v -> {
             boolean open = panel.getVisibility() != View.VISIBLE;
             panel.setVisibility(open ? View.VISIBLE : View.GONE);
@@ -322,8 +322,23 @@ public class GameActivity extends SDLActivity {
         int[][] spots = { // right, bottom margins (dp) for skills 1..5
                 {104, 20}, {94, 92}, {24, 112}, {172, 28}, {160, 100}};
         for (int i = 0; i < 5; i++) {
-            TextView skill = skillButton(String.valueOf(i + 1), i + 1, 54);
+            TextView skill = skillButton("", i + 1, 54);
             game.addView(skill, at(Gravity.BOTTOM | Gravity.END, 0, 0, spots[i][0], spots[i][1], 54, 54));
+            // number tag: same spot on every slot (bottom centre), small and sharp, HUD gold
+            TextView tag = new TextView(this);
+            tag.setText(String.valueOf(i + 1));
+            tag.setGravity(Gravity.CENTER);
+            tag.setTextSize(11);
+            tag.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            tag.setTextColor(Color.rgb(246, 222, 160));
+            GradientDrawable tagBg = new GradientDrawable();
+            tagBg.setShape(GradientDrawable.OVAL);
+            tagBg.setColor(Color.argb(230, 40, 10, 8));
+            tagBg.setStroke(dp(1.2f), Color.rgb(214, 168, 74));
+            tag.setBackground(tagBg);
+            tag.setClickable(false);
+            game.addView(tag, at(Gravity.BOTTOM | Gravity.END, 0, 0,
+                    spots[i][0] + 18, spots[i][1] - 8, 18, 18));
         }
         return overlay;
     }
@@ -383,10 +398,12 @@ public class GameActivity extends SDLActivity {
         if (art != null) {
             icon.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), art));
         }
-        box.addView(icon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        box.addView(icon, new LinearLayout.LayoutParams(dp(52), dp(52)));
         TextView status = new TextView(this);
-        status.setText(name.equals("MENU") ? "MENU" : name + " OFF");
-        status.setTextSize(8.5f);
+        status.setText(name.equals("MENU") ? "MENU" : name + "\nOFF");
+        status.setTextSize(10f);
+        status.setLineSpacing(0f, 0.9f);
+        status.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         status.setGravity(Gravity.CENTER);
         status.setTextColor(Color.argb(220, 240, 214, 150));
         status.setShadowLayer(3f, 0f, 1f, Color.BLACK);
@@ -399,7 +416,7 @@ public class GameActivity extends SDLActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.topMargin = dp(1);
         box.addView(status, sp);
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(62), ViewGroup.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(70), ViewGroup.LayoutParams.WRAP_CONTENT);
         bp.setMargins(dp(1), dp(3), dp(1), 0);
         box.setLayoutParams(bp);
         box.setAlpha(ICON_OFF);
@@ -410,7 +427,7 @@ public class GameActivity extends SDLActivity {
     /** On: full icon and a green LIGADO chip; off: dimmed icon. */
     private void paintIcon(View box, TextView status, String name, boolean on) {
         box.setAlpha(on ? ICON_ON : ICON_OFF);
-        status.setText(name + (on ? " LIGADO" : " OFF"));
+        status.setText(name + (on ? "\nLIGADO" : "\nOFF"));
         ((GradientDrawable) status.getBackground()).setColor(
                 on ? Color.argb(190, 30, 120, 40) : Color.argb(120, 10, 8, 6));
         box.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -511,13 +528,13 @@ public class GameActivity extends SDLActivity {
             view.setTextSize(17);
         } else {
             // gold ring like the HUD art; the number stays sharp because it is drawn as text
+            // light ring of the same family as ATK: thin gold edge, clear centre (room for the
+            // real skill icon later)
             GradientDrawable ring = (GradientDrawable) view.getBackground();
-            ring.setStroke(dp(2f), Color.argb(200, 214, 168, 74));
+            ring.setStroke(dp(1.6f), Color.argb(210, 214, 168, 74));
             ring.setGradientType(GradientDrawable.RADIAL_GRADIENT);
             ring.setGradientRadius(dp(sizeDp / 2f));
-            ring.setColors(new int[]{Color.argb(140, 150, 30, 20), Color.argb(150, 50, 8, 6)});
-            view.setTextColor(Color.rgb(246, 222, 160));
-            view.setTextSize(18);
+            ring.setColors(new int[]{Color.argb(40, 150, 30, 20), Color.argb(110, 60, 10, 8)});
         }
         final float restAlpha = slot == 0 ? 0.9f : 1f;
         final Runnable[] longPress = {null};
