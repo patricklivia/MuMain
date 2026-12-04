@@ -179,7 +179,7 @@ public class GameActivity extends SDLActivity {
         reportSent = true;
         final java.io.File dir = getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getFilesDir();
         final String model = android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL;
-        final String android = android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")";
+        final String osVersion = android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")";
         String version = "?";
         try {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -191,7 +191,7 @@ public class GameActivity extends SDLActivity {
             try {
                 StringBuilder sb = new StringBuilder();
                 sb.append("Motivo: ").append(reason).append('\n');
-                sb.append("Celular: ").append(model).append(" | Android ").append(android).append('\n');
+                sb.append("Celular: ").append(model).append(" | Android ").append(osVersion).append('\n');
                 sb.append("App: ").append(appVersion).append('\n');
                 java.io.File config = new java.io.File(dir, "config.ini");
                 if (config.exists()) {
