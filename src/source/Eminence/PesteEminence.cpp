@@ -259,7 +259,8 @@ void PontoNoCorpo(const OBJECT* o, float zMin, float zMax, float spread, vec3_t 
     out[2] += zMin + static_cast<float>(Random::Rand() % std::max(1, static_cast<int>(zMax - zMin)));
 }
 
-// efeitos extras por set (alem da fumaca): raios, bolhas, neve, fogo, faiscas
+// efeitos extras por set (alem da fumaca): raios, veneno, neve, fogo, brilho dourado
+// (versao final aprovada no PC, pacotes 105 a 107)
 void EfeitosExtras(const OBJECT* o, int armadura, int pecas, bool andando)
 {
     if (pecas < 3)
@@ -267,66 +268,139 @@ void EfeitosExtras(const OBJECT* o, int armadura, int pecas, bool andando)
         return; // so com 3 ou mais pecas do mesmo set
     }
 
-    vec3_t a, b, luz;
+    vec3_t a, b, luz, peito;
     vec3_t angle;
     VectorCopy(o->Angle, angle);
-    const int ritmo = std::max(1, 7 - pecas); // set completo = mais efeito
+    VectorCopy(o->Position, peito);
+    peito[2] += 120.f;
+    const bool completo = pecas >= 5;
+    auto* dono = const_cast<OBJECT*>(o);
 
     if (armadura >= 265 && armadura <= 270)
     {
-        // Ancestral: raios azuis estalando em volta da armadura
-        if (rand_fps_check(ritmo + 2))
+        // Ancestral: aura azul + relampagos de verdade (raio em zigue-zague, igual a skill Lightning)
+        Vector(0.35f, 0.5f, 1.f, luz);
+        CreateSprite(BITMAP_FLARE_BLUE, peito, 1.6f, luz, dono);
+        if (rand_fps_check(completo ? 14 : 22))
         {
-            PontoNoCorpo(o, 60.f, 180.f, 45.f, a);
-            PontoNoCorpo(o, 60.f, 180.f, 45.f, b);
-            CreateJoint(BITMAP_JOINT_THUNDER, a, b, angle, 14, const_cast<OBJECT*>(o), 25.f);
+            // relampago caindo do ceu no personagem
+            VectorCopy(o->Position, a);
+            a[0] += static_cast<float>(Random::Rand() % 160 - 80);
+            a[1] += static_cast<float>(Random::Rand() % 160 - 80);
+            a[2] += 450.f;
+            CreateJoint(BITMAP_JOINT_THUNDER, a, peito, angle, 0, nullptr, 50.f);
+            CreateJoint(BITMAP_JOINT_THUNDER, a, peito, angle, 0, nullptr, 10.f);
+            Vector(0.5f, 0.6f, 1.f, b);
+            CreateParticle(BITMAP_SHINY, peito, angle, b, 4, 1.2f);
+        }
+        if (rand_fps_check(completo ? 6 : 9))
+        {
+            // arco eletrico saindo do corpo para o lado
+            PontoNoCorpo(o, 60.f, 170.f, 20.f, a);
+            VectorCopy(a, b);
+            const float ang = static_cast<float>(Random::Rand() % 360) * 3.14159f / 180.f;
+            b[0] += std::cos(ang) * 130.f;
+            b[1] += std::sin(ang) * 130.f;
+            b[2] += static_cast<float>(Random::Rand() % 80 - 60);
+            CreateJoint(BITMAP_JOINT_THUNDER, a, b, angle, 0, nullptr, 30.f);
+            CreateJoint(BITMAP_JOINT_THUNDER, a, b, angle, 0, nullptr, 8.f);
         }
     }
     else if (armadura >= 259 && armadura <= 264)
     {
-        // Poison: bolhas verdes subindo
-        if (rand_fps_check(ritmo))
+        // Poison: nevoa toxica verde brilhante + bolhas verdes
+        Vector(0.15f, 0.9f, 0.2f, luz);
+        if (rand_fps_check(completo ? 3 : 5))
         {
-            Vector(0.35f, 1.f, 0.35f, luz);
-            PontoNoCorpo(o, 20.f, 150.f, 35.f, a);
-            CreateParticle(BITMAP_BUBBLE, a, angle, luz, 1);
+            PontoNoCorpo(o, 30.f, 160.f, 40.f, a);
+            CreateParticle(BITMAP_CLUD64, a, angle, luz, 3, 0.9f);
         }
+        if (rand_fps_check(completo ? 2 : 3))
+        {
+            Vector(0.2f, 1.f, 0.1f, b);
+            PontoNoCorpo(o, 10.f, 150.f, 40.f, a);
+            CreateParticle(BITMAP_BUBBLE, a, angle, b, 1);
+        }
+        Vector(0.1f, 0.6f, 0.1f, b);
+        CreateSprite(BITMAP_LIGHT, peito, 2.5f, b, dono);
     }
     else if (armadura >= 256 && armadura <= 258)
     {
-        // Black Xmas / Christmas Black: flocos de neve caindo em volta
-        if (rand_fps_check(ritmo))
+        // Black Xmas / Christmas Black: nevando em cima do personagem + leve brilho frio
+        Vector(0.9f, 0.95f, 1.f, luz);
+        const int flocos = completo ? 2 : 1;
+        for (int i = 0; i < flocos; ++i)
         {
-            Vector(1.f, 1.f, 1.f, luz);
-            PontoNoCorpo(o, 180.f, 260.f, 70.f, a);
-            CreateParticle(BITMAP_SNOW_EFFECT_1, a, angle, luz, 0, 0.5f);
+            if (rand_fps_check(2))
+            {
+                PontoNoCorpo(o, 260.f, 330.f, 90.f, a);
+                CreateParticle(Random::Rand() % 2 ? BITMAP_SNOW_EFFECT_1 : BITMAP_SNOW_EFFECT_2, a, angle, luz, 7, 0.2f);
+            }
         }
+        if (rand_fps_check(8))
+        {
+            Vector(0.6f, 0.8f, 1.f, luz);
+            PontoNoCorpo(o, 30.f, 200.f, 55.f, a);
+            CreateParticle(BITMAP_SHINY, a, angle, luz, 4, 0.6f);
+        }
+        if (completo && rand_fps_check(14))
+        {
+            Vector(0.35f, 0.45f, 0.6f, luz);
+            PontoNoCorpo(o, 0.f, 20.f, 40.f, a);
+            CreateParticle(BITMAP_CLUD64, a, angle, luz, 3, 0.6f); // nevoa gelada nos pes
+        }
+        Vector(0.3f, 0.4f, 0.6f, luz);
+        CreateSprite(BITMAP_LIGHT, peito, 1.8f, luz, dono);
     }
     else if (armadura >= 129 && armadura <= 132)
     {
-        // Legacy / Smoke: fogo saindo das costas e dos ombros
-        if (rand_fps_check(andando ? ritmo : ritmo + 1))
+        // Legacy / Smoke: chamas espalhadas pelo corpo todo
+        const int chamas = completo ? 3 : 2;
+        Vector(1.f, 1.f, 1.f, luz);
+        for (int i = 0; i < chamas; ++i)
         {
-            Vector(1.f, 1.f, 1.f, luz);
-            PontoNoCorpo(o, 110.f, 170.f, 22.f, a);
-            CreateParticle(BITMAP_FIRE, a, angle, luz, Random::RangeInt(0, 3));
+            if (rand_fps_check(andando ? 2 : 3))
+            {
+                PontoNoCorpo(o, 30.f, 190.f, 45.f, a);
+                CreateParticle(BITMAP_FIRE, a, angle, luz, Random::RangeInt(0, 3));
+            }
         }
-        if (rand_fps_check(ritmo * 4))
+        if (rand_fps_check(4))
         {
             Vector(1.f, 0.6f, 0.3f, luz);
-            PontoNoCorpo(o, 110.f, 170.f, 22.f, a);
+            PontoNoCorpo(o, 40.f, 190.f, 45.f, a);
             CreateParticle(BITMAP_SPARK, a, angle, luz);
         }
+        Vector(0.9f, 0.4f, 0.1f, luz);
+        CreateSprite(BITMAP_LIGHT, peito, 2.5f, luz, dono);
     }
     else if (armadura == 100 || armadura == 101)
     {
-        // Celestial: faiscas douradas subindo
-        if (rand_fps_check(ritmo))
+        // Celestial: orbes dourados girando em volta do corpo + estrelas piscando
+        Vector(1.f, 0.8f, 0.3f, luz);
+        const int orbes = completo ? 4 : 3;
+        const float giro = static_cast<float>(std::fmod(WorldTime * 0.003, 6.28318));
+        for (int i = 0; i < orbes; ++i)
         {
-            Vector(1.f, 0.8f, 0.35f, luz);
-            PontoNoCorpo(o, 30.f, 170.f, 35.f, a);
-            CreateParticle(BITMAP_SPARK, a, angle, luz);
+            const float ang = giro + 6.28318f * static_cast<float>(i) / static_cast<float>(orbes);
+            VectorCopy(o->Position, a);
+            a[0] += std::cos(ang) * 70.f;
+            a[1] += std::sin(ang) * 70.f;
+            a[2] += 110.f + std::sin(giro * 2.f + static_cast<float>(i)) * 50.f;
+            CreateSprite(BITMAP_LIGHT, a, 1.3f, luz, dono);
+            CreateSprite(BITMAP_SHINY + 1, a, 0.7f, luz, dono, static_cast<float>(Random::Rand() % 360));
+            if (rand_fps_check(4))
+            {
+                CreateParticle(BITMAP_SPARK, a, angle, luz); // rastro do orbe
+            }
         }
+        if (rand_fps_check(completo ? 3 : 4))
+        {
+            PontoNoCorpo(o, 20.f, 210.f, 55.f, a);
+            CreateParticle(BITMAP_SHINY, a, angle, luz, 4, 1.1f);
+        }
+        Vector(0.7f, 0.55f, 0.2f, b);
+        CreateSprite(BITMAP_LIGHT, peito, 3.0f, b, dono);
     }
 }
 } // namespace

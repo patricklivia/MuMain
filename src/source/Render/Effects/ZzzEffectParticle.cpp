@@ -2806,6 +2806,12 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                 Vector((float)(Random::Rand() % 40 - 20) * 0.1f, (float)(Random::Rand() % 40 - 20) * 0.1f, 0.f, p);
                 VectorScale(p, 1.5f, p);
                 VectorRotate(p, Matrix, o->Velocity);
+                if (o->SubType == 7) // Eminence: neve caindo devagar de cima
+                {
+                    o->LifeTime = Random::Rand() % 20 + 55;
+                    o->Gravity = -(float)(Random::Rand() % 3 + 3);
+                    Vector((float)(Random::Rand() % 20 - 10) * 0.08f, (float)(Random::Rand() % 20 - 10) * 0.08f, 0.f, o->Velocity);
+                }
                 break;
 
             case BITMAP_DS_EFFECT:
@@ -7500,6 +7506,20 @@ void MoveParticles()
             break;
             case BITMAP_SNOW_EFFECT_1:
             case BITMAP_SNOW_EFFECT_2:
+                if (o->SubType == 7) // Eminence: neve caindo devagar, sem acelerar
+                {
+                    o->Rotation += (6.f) * FPS_ANIMATION_FACTOR;
+                    o->Position[2] += o->Gravity * 0.5f * FPS_ANIMATION_FACTOR;
+                    o->Position[0] += std::sin((float)o->LifeTime * 0.2f) * 0.8f * FPS_ANIMATION_FACTOR;
+                    VectorAddScaled(o->Position, o->Velocity, o->Position, FPS_ANIMATION_FACTOR);
+                    if (o->LifeTime < 12)
+                    {
+                        o->Light[0] *= powf(1.0f / (1.12f), FPS_ANIMATION_FACTOR);
+                        o->Light[1] *= powf(1.0f / (1.12f), FPS_ANIMATION_FACTOR);
+                        o->Light[2] *= powf(1.0f / (1.12f), FPS_ANIMATION_FACTOR);
+                    }
+                    break;
+                }
                 o->Rotation += (20.f) * FPS_ANIMATION_FACTOR;
                 o->Position[2] += ((o->Gravity * 0.5f)) * FPS_ANIMATION_FACTOR;
 
