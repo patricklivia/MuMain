@@ -1,4 +1,6 @@
 ﻿#include "stdafx.h"
+#include <cstdio>
+#include <set>
 #include "SocketSystem.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
@@ -91,9 +93,34 @@ BOOL CSocketItemMgr::IsSocketItem(int iItemType)
     case ITEM_HELM + 53: case ITEM_ARMOR + 53: case ITEM_PANTS + 53: case ITEM_GLOVES + 53: case ITEM_BOOTS + 53:
         return TRUE;
     default:
-        return FALSE;
+        break;
     }
-    // 	return (pItem->SocketCount > 0);
+
+    // Eminence: itens novos com furos (Data/Eminence/sockets.txt, uma linha "grupo numero" por item)
+    static const std::set<int> eminence = []
+    {
+        std::set<int> lista;
+#ifdef _WIN32
+        FILE* f = ::_wfopen(L"Data\\Eminence\\sockets.txt", L"r");
+#else
+        FILE* f = std::fopen("Data/Eminence/sockets.txt", "r");
+#endif
+        if (f != nullptr)
+        {
+            char linha[64];
+            while (std::fgets(linha, sizeof(linha), f) != nullptr)
+            {
+                int g = 0, n = 0;
+                if (std::sscanf(linha, "%d %d", &g, &n) == 2 && g >= 0 && g < MAX_ITEM_TYPE && n >= 0 && n < MAX_ITEM_INDEX)
+                {
+                    lista.insert(g * MAX_ITEM_INDEX + n);
+                }
+            }
+            std::fclose(f);
+        }
+        return lista;
+    }();
+    return eminence.contains(iItemType) ? TRUE : FALSE;
 }
 
 int CSocketItemMgr::GetSocketCategory(int iSeedID)

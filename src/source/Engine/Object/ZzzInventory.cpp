@@ -2103,9 +2103,8 @@ static ItemTooltipBuild BuildItemTooltipText(const ITEM* ip, bool Sell, int Inve
     //	}
     //#endif //PBG_MOD_NEWCHAR_MONK_WING
     //#endif //PBG_MOD_NEWCHAR_MONK_WING_2
-    if (g_SocketItemMgr.IsSocketItem(ip));
-    else
-        if (ip->Jewel_Of_Harmony_Option != 0)
+    // Eminence: item com socket tambem mostra a harmony (o formato de item novo separa os dois)
+    if (ip->Jewel_Of_Harmony_Option != 0)
         {
             StrengthenItem type = g_pUIJewelHarmonyinfo->GetItemType(static_cast<int>(ip->Type));
 

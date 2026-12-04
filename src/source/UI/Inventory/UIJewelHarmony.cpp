@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include <cstring>
 #include "Data/DataHandler/DataFileIO.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Render/Textures/ZzzTexture.h"
@@ -69,7 +70,42 @@ const wchar_t* JewelHarmonyInfo::OpenJewelHarmonyInfoFile(const std::wstring& fi
 
             // Read Name and convert to wchar_t
             char* name = reinterpret_cast<char*>(entry + sizeof(int));
-            CMultiLanguage::GetSingletonPtr()->ConvertFromUtf8(m_OptionData[type][option].Name, name, NAME_SIZE);
+            // Eminence: o arquivo em portugues esta em Latin-1 (nao UTF-8): "reducao" virava "redu??o"
+            {
+                const size_t len = strnlen(name, NAME_SIZE);
+                bool utf8 = true;
+                for (size_t k = 0; k < len && utf8;)
+                {
+                    const unsigned char c = static_cast<unsigned char>(name[k]);
+                    const size_t extra = c < 0x80 ? 0 : (c & 0xE0) == 0xC0 ? 1 : (c & 0xF0) == 0xE0 ? 2 : (c & 0xF8) == 0xF0 ? 3 : 9;
+                    if (extra == 9 || k + extra >= len)
+                    {
+                        utf8 = false;
+                        break;
+                    }
+                    for (size_t m = 1; m <= extra; ++m)
+                    {
+                        if ((static_cast<unsigned char>(name[k + m]) & 0xC0) != 0x80)
+                        {
+                            utf8 = false;
+                        }
+                    }
+                    k += extra + 1;
+                }
+                if (utf8)
+                {
+                    CMultiLanguage::GetSingletonPtr()->ConvertFromUtf8(m_OptionData[type][option].Name, name, NAME_SIZE);
+                }
+                else
+                {
+                    size_t n = 0;
+                    for (; n < len && n < 59; ++n)
+                    {
+                        m_OptionData[type][option].Name[n] = static_cast<wchar_t>(static_cast<unsigned char>(name[n]));
+                    }
+                    m_OptionData[type][option].Name[n] = L'\0';
+                }
+            }
 
             // Read Minlevel
             m_OptionData[type][option].Minlevel = *reinterpret_cast<int*>(entry + sizeof(int) + NAME_SIZE);

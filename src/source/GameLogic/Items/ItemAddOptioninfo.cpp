@@ -8,6 +8,8 @@
 
 #include "GameLogic/Items/ItemAddOptioninfo.h"
 
+#include <cstdio>
+
 
 #define ITEMADDOPTION_DATA_FILE L"Data\\Local\\ItemAddOption.bmd"
 
@@ -26,6 +28,33 @@ ItemAddOptioninfo::ItemAddOptioninfo()
         g_ErrorReport.Write(szMessage);
         ::MessageBox(g_hWnd, szMessage, NULL, MB_OK);
         ::PostMessage(g_hWnd, WM_DESTROY, 0, 0);
+    }
+
+    // Eminence: "add roxo" (opcao 380 turbinada) dos itens novos, por cima da tabela original.
+    // Cada linha: grupo numero tipo1 valor1 tipo2 valor2 (tipos iguais aos da tabela: 1 taxa de ataque,
+    // 2 dano adicional, 3 taxa de defesa, 4 defesa, 5 HP maximo, 6 SD maximo, 7 SD automatico, 8 recuperacao de SD).
+#ifdef _WIN32
+    FILE* f = ::_wfopen(L"Data\\Eminence\\add-roxo.txt", L"r");
+#else
+    FILE* f = std::fopen("Data/Eminence/add-roxo.txt", "r");
+#endif
+    if (f != nullptr)
+    {
+        char linha[128];
+        while (std::fgets(linha, sizeof(linha), f) != nullptr)
+        {
+            int g = 0, n = 0, t1 = 0, v1 = 0, t2 = 0, v2 = 0;
+            if (std::sscanf(linha, "%d %d %d %d %d %d", &g, &n, &t1, &v1, &t2, &v2) == 6 && g >= 0 && g < MAX_ITEM_TYPE && n >= 0
+                && n < MAX_ITEM_INDEX)
+            {
+                ITEM_ADD_OPTION& o = m_ItemAddOption[ITEMINDEX(g, n)];
+                o.m_byOption1 = static_cast<BYTE>(t1);
+                o.m_byValue1 = static_cast<WORD>(v1);
+                o.m_byOption2 = static_cast<BYTE>(t2);
+                o.m_byValue2 = static_cast<WORD>(v2);
+            }
+        }
+        std::fclose(f);
     }
 }
 
