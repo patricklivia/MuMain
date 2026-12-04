@@ -15,6 +15,9 @@
 #include "GameLogic/Skills/SkillManager.h"
 #include "MUHelper/MuHelper.h"
 #include "UI/Core/WindowSystem.h"
+#include "Network/Server/WSclient.h"
+#include <mutex>
+#include <string>
 #include "GameLogic/Items/ItemCategories.h"
 #include "UI/HUD/ItemHotKey.h"
 #include "UI/HUD/MainFrameWindow.h"
@@ -52,6 +55,8 @@ constexpr int kHuntingDistance = 8;
 // Requests from the touch layer, done on the game thread.
 std::atomic<bool> g_toggleSkillList{false};
 std::atomic<bool> g_openOptions{false};
+std::mutex g_commandLock;
+std::wstring g_pendingCommand; // a server chat command from the ATALHOS buttons (/banco, /reset...)
 std::atomic<bool> g_skillGridOpen{false};
 std::atomic<int> g_assignSlot{-1}; // put the current skill on this number (1-5)
 int g_setupCountdown = 0;
@@ -161,6 +166,15 @@ void AndroidBridgeFrame()
 
     g_bigWindowOpen.store(AnyBigWindowOpen());
 
+    {
+        std::wstring command;
+        {
+            std::lock_guard<std::mutex> lock(g_commandLock);
+            command.swap(g_pendingCommand);
+        }
+        if (!command.empty() && SocketClient != nullptr && Hero != nullptr)
+            SocketClient->ToGameServer()->SendPublicChatMessage(MU_C16(Hero->ID), MU_C16(command.c_str()));
+    }
     // OPÇÕES button: the game's own options window (graphics, FPS, interface size), as on the PC.
     if (g_openOptions.exchange(false))
     {
@@ -372,6 +386,20 @@ JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeToggleSkill
 JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeOpenOptions(JNIEnv*, jclass)
 {
     g_openOptions.store(true);
+}
+
+// ATALHOS buttons: send a server command as if typed in the chat (only plain ASCII commands).
+JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeChatCommand(JNIEnv* env, jclass, jstring text)
+{
+    if (text == nullptr)
+        return;
+    const char* utf = env->GetStringUTFChars(text, nullptr);
+    std::wstring command;
+    for (const char* c = utf; *c != 0 && command.size() < 60; ++c)
+        command.push_back(static_cast<wchar_t>(static_cast<unsigned char>(*c)));
+    env->ReleaseStringUTFChars(text, utf);
+    std::lock_guard<std::mutex> lock(g_commandLock);
+    g_pendingCommand = command;
 }
 
 // Long press on 1-5: put the skill that is selected now on that number.

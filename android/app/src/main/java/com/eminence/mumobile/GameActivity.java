@@ -66,6 +66,7 @@ public class GameActivity extends SDLActivity {
     private static native boolean nativeSkillGridOpen();
     private static native boolean nativeHelperActive();
     private static native void nativeOpenOptions();
+    private static native void nativeChatCommand(String command);
     private View helperIcon;
     private TextView helperLabel;
     private static final float ICON_ON = 0.95f;
@@ -163,7 +164,80 @@ public class GameActivity extends SDLActivity {
             mLayout.addView(buildOverlay(), new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             UI.postDelayed(poll, 500);
+            // After 2 minutes of play, send the game's log to the server (painel > Erros dos
+            // jogadores), as the PC launcher does: graphics mode, sounds, errors.
+            UI.postDelayed(() -> sendReport("relatorio automatico do celular (2 min de jogo)"), 120_000);
         }
+    }
+
+    private static boolean reportSent;
+
+    private void sendReport(String reason) {
+        if (reportSent) {
+            return;
+        }
+        reportSent = true;
+        final java.io.File dir = getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getFilesDir();
+        final String model = android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL;
+        final String android = android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")";
+        String version = "?";
+        try {
+            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+            // keep "?"
+        }
+        final String appVersion = version;
+        new Thread(() -> {
+            try {
+                StringBuilder sb = new StringBuilder();
+                sb.append("Motivo: ").append(reason).append('\n');
+                sb.append("Celular: ").append(model).append(" | Android ").append(android).append('\n');
+                sb.append("App: ").append(appVersion).append('\n');
+                java.io.File config = new java.io.File(dir, "config.ini");
+                if (config.exists()) {
+                    sb.append("\n---- config.ini ----\n");
+                    for (String line : java.nio.file.Files.readAllLines(config.toPath())) {
+                        if (!line.toLowerCase().contains("pass")) {
+                            sb.append(line).append('\n');
+                        }
+                    }
+                }
+                java.io.File log = new java.io.File(dir, "MuError.log");
+                sb.append("\n---- MuError.log ----\n");
+                if (log.exists()) {
+                    java.util.List<String> lines = java.nio.file.Files.readAllLines(log.toPath(),
+                            java.nio.charset.StandardCharsets.ISO_8859_1);
+                    int from = Math.max(0, lines.size() - 600);
+                    for (int i = from; i < lines.size(); i++) {
+                        sb.append(lines.get(i)).append('\n');
+                    }
+                } else {
+                    sb.append("(sem MuError.log)\n");
+                }
+                byte[] data = sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                for (String url : new String[]{"http://179.199.147.193:8097/api/erro-jogo",
+                        "https://www.mueminence.com.br/api/erro-jogo"}) {
+                    try {
+                        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                        c.setRequestMethod("POST");
+                        c.setDoOutput(true);
+                        c.setConnectTimeout(8000);
+                        c.setReadTimeout(8000);
+                        c.setRequestProperty("Content-Type", "text/plain; charset=utf-8");
+                        c.getOutputStream().write(data);
+                        int code = c.getResponseCode();
+                        c.disconnect();
+                        if (code >= 200 && code < 300) {
+                            return;
+                        }
+                    } catch (Exception ignored) {
+                        // try the next address
+                    }
+                }
+            } catch (Exception ignored) {
+                // reports are best effort
+            }
+        }, "eminence-report").start();
     }
 
     /**
@@ -299,8 +373,34 @@ public class GameActivity extends SDLActivity {
         extra.addView(keyButton("W", KeyEvent.KEYCODE_W, 38, 38));
         extra.addView(keyButton("E", KeyEvent.KEYCODE_E, 38, 38));
         extra.addView(keyButton("R", KeyEvent.KEYCODE_R, 38, 38));
+        // ATALHOS: the Eminence commands and windows people use all the time, one tap each.
+        LinearLayout shortcuts = row();
+        String[][] commands = {
+                {"BANCO\nJOIAS", "/banco"}, {"BAÚ", "/openware"}, {"RESET", "/reset"},
+                {"EVO", "/evo"}, {"TICKETS", "/tickets pegar"}, {"ARENA\nVIP", "/vip1"}};
+        for (String[] c : commands) {
+            TextView b = pill(c[0], 58, 38, FILL_OFF);
+            b.setOnClickListener(v -> {
+                try {
+                    nativeChatCommand(c[1]);
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                } catch (Throwable ignored) {
+                    // game library not ready
+                }
+            });
+            shortcuts.addView(b);
+        }
+        LinearLayout windows2 = row();
+        windows2.addView(keyButton("COMANDOS", KeyEvent.KEYCODE_J, 74, 38));
+        windows2.addView(keyButton("JANELAS", KeyEvent.KEYCODE_U, 66, 38));
+        windows2.addView(keyButton("MOVER", KeyEvent.KEYCODE_M, 56, 38));
+        windows2.addView(keyButton("PARTY", KeyEvent.KEYCODE_P, 56, 38));
+        windows2.addView(keyButton("GUILD", KeyEvent.KEYCODE_G, 56, 38));
+        windows2.addView(keyButton("AMIGOS", KeyEvent.KEYCODE_F, 62, 38));
         panel.addView(windows);
         panel.addView(extra);
+        panel.addView(shortcuts);
+        panel.addView(windows2);
         panel.setGravity(Gravity.END);
         panel.setVisibility(View.GONE);
         game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 92, 6, 0));
