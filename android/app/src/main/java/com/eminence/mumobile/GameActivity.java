@@ -65,7 +65,10 @@ public class GameActivity extends SDLActivity {
     private static native void nativeAssignSkill(int slot);
     private static native boolean nativeSkillGridOpen();
     private static native boolean nativeHelperActive();
-    private TextView helperPill;
+    private View helperIcon;
+    private TextView helperLabel;
+    private static final float ICON_ON = 0.95f;
+    private static final float ICON_OFF = 0.6f;
 
     private static int attackMode() {
         return pvpMode ? 2 : 1;
@@ -99,9 +102,9 @@ public class GameActivity extends SDLActivity {
                 scene = nativeScene();
                 big = nativeBigWindowOpen();
                 boolean on = nativeHelperActive();
-                if (helperPill != null && on != helperOn) {
+                if (helperIcon != null && on != helperOn) {
                     helperOn = on;
-                    paintToggle(helperPill, "HELPER", helperOn);
+                    paintIcon(helperIcon, helperLabel, "HELPER", helperOn);
                 }
             } catch (Throwable ignored) {
                 // game library not ready yet
@@ -227,25 +230,32 @@ public class GameActivity extends SDLActivity {
         // Top right, always: ITENS (names of what is on the ground, Alt), AUTO POT, HELPER and the
         // MENU button that opens everything else. Kept small and see-through.
         LinearLayout top = row();
-        TextView items = pill("ITENS\nOFF", 58, 38, FILL_OFF);
+        top.setGravity(Gravity.TOP);
+        TextView[] itemsStatus = {null};
+        View items = iconToggle("ui/hud_itens.png", "ITENS", itemsStatus);
         items.setOnClickListener(v -> {
             tapKeys(new int[]{KeyEvent.KEYCODE_ALT_LEFT});
             itemsOn = !itemsOn;
-            paintToggle((TextView) v, "ITENS", itemsOn);
+            paintIcon(v, itemsStatus[0], "ITENS", itemsOn);
         });
-        TextView pot = pill("AUTO POT\nOFF", 70, 38, FILL_OFF);
+        TextView[] potStatus = {null};
+        View pot = iconToggle("ui/hud_pocao.png", "AUTO POT", potStatus);
         pot.setOnClickListener(v -> {
             tapKeys(new int[]{KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_Q});
             autoPotOn = !autoPotOn;
-            paintToggle((TextView) v, "AUTO POT", autoPotOn);
+            paintIcon(v, potStatus[0], "AUTO POT", autoPotOn);
         });
-        TextView helper = pill("HELPER\nOFF", 64, 38, FILL_OFF);
-        helperPill = helper;
+        TextView[] helperStatus = {null};
+        View helper = iconToggle("ui/hud_helper.png", "HELPER", helperStatus);
+        helperIcon = helper;
+        helperLabel = helperStatus[0];
         helper.setOnClickListener(v -> {
             // the poll paints ON/OFF from the game's real helper state
             tapKeys(new int[]{KeyEvent.KEYCODE_MOVE_HOME});
         });
-        TextView menuButton = pill("MENU", 54, 38, FILL_OFF);
+        TextView[] menuStatus = {null};
+        View menuButton = iconToggle("ui/hud_menu.png", "MENU", menuStatus);
+        menuButton.setAlpha(ICON_ON);
         top.addView(items);
         top.addView(pot);
         top.addView(helper);
@@ -283,16 +293,23 @@ public class GameActivity extends SDLActivity {
         panel.addView(extra);
         panel.setGravity(Gravity.END);
         panel.setVisibility(View.GONE);
-        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 48, 6, 0));
+        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 66, 6, 0));
         menuButton.setOnClickListener(v -> {
             boolean open = panel.getVisibility() != View.VISIBLE;
             panel.setVisibility(open ? View.VISIBLE : View.GONE);
-            ((TextView) v).setText(open ? "FECHAR" : "MENU");
+            menuStatus[0].setText(open ? "FECHAR" : "MENU");
         });
 
         // Bottom right: ATK with the five skills around it.
-        TextView atk = skillButton("ATK", 0, 78);
-        game.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 16, 24, 78, 78));
+        TextView atk = skillButton("", 0, 88);
+        Bitmap atkArt = loadBitmap("ui/hud_atk.png");
+        if (atkArt != null) {
+            atk.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), atkArt));
+            atk.setAlpha(0.9f);
+        } else {
+            atk.setText("ATK");
+        }
+        game.addView(atk, at(Gravity.BOTTOM | Gravity.END, 0, 0, 12, 18, 88, 88));
         TextView skills = pill("SKILLS", 62, 34, FILL_OFF);
         skills.setOnClickListener(v -> {
             try {
@@ -346,6 +363,57 @@ public class GameActivity extends SDLActivity {
         p.setMargins(dp(3), dp(3), dp(3), dp(3));
         view.setLayoutParams(p);
         return view;
+    }
+
+    private Bitmap loadBitmap(String path) {
+        try (InputStream in = getAssets().open(path)) {
+            return BitmapFactory.decodeStream(in);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Round HUD icon (ChatGPT art) with a small status line under it. */
+    private View iconToggle(String asset, String name, TextView[] statusOut) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        View icon = new View(this);
+        Bitmap art = loadBitmap(asset);
+        if (art != null) {
+            icon.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), art));
+        }
+        box.addView(icon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        TextView status = new TextView(this);
+        status.setText(name.equals("MENU") ? "MENU" : name + " OFF");
+        status.setTextSize(8.5f);
+        status.setGravity(Gravity.CENTER);
+        status.setTextColor(Color.argb(220, 240, 214, 150));
+        status.setShadowLayer(3f, 0f, 1f, Color.BLACK);
+        status.setPadding(dp(4), 0, dp(4), 0);
+        GradientDrawable chip = new GradientDrawable();
+        chip.setColor(Color.argb(120, 10, 8, 6));
+        chip.setCornerRadius(dp(6));
+        status.setBackground(chip);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.topMargin = dp(1);
+        box.addView(status, sp);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(dp(62), ViewGroup.LayoutParams.WRAP_CONTENT);
+        bp.setMargins(dp(1), dp(3), dp(1), 0);
+        box.setLayoutParams(bp);
+        box.setAlpha(ICON_OFF);
+        statusOut[0] = status;
+        return box;
+    }
+
+    /** On: full icon and a green LIGADO chip; off: dimmed icon. */
+    private void paintIcon(View box, TextView status, String name, boolean on) {
+        box.setAlpha(on ? ICON_ON : ICON_OFF);
+        status.setText(name + (on ? " LIGADO" : " OFF"));
+        ((GradientDrawable) status.getBackground()).setColor(
+                on ? Color.argb(190, 30, 120, 40) : Color.argb(120, 10, 8, 6));
+        box.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
     }
 
     private void paintToggle(TextView view, String name, boolean on) {
@@ -438,10 +506,20 @@ public class GameActivity extends SDLActivity {
      */
     private TextView skillButton(String text, int slot, int sizeDp) {
         TextView view = pill(text, sizeDp, sizeDp,
-                slot == 0 ? Color.argb(70, 140, 30, 20) : Color.argb(55, 90, 22, 14));
+                slot == 0 ? Color.argb(70, 140, 30, 20) : Color.argb(120, 70, 12, 10));
         if (slot == 0) {
             view.setTextSize(17);
+        } else {
+            // gold ring like the HUD art; the number stays sharp because it is drawn as text
+            GradientDrawable ring = (GradientDrawable) view.getBackground();
+            ring.setStroke(dp(2f), Color.argb(200, 214, 168, 74));
+            ring.setGradientType(GradientDrawable.RADIAL_GRADIENT);
+            ring.setGradientRadius(dp(sizeDp / 2f));
+            ring.setColors(new int[]{Color.argb(140, 150, 30, 20), Color.argb(150, 50, 8, 6)});
+            view.setTextColor(Color.rgb(246, 222, 160));
+            view.setTextSize(18);
         }
+        final float restAlpha = slot == 0 ? 0.9f : 1f;
         final Runnable[] longPress = {null};
         final Runnable[] follow = {null};
         view.setOnTouchListener((v, event) -> {
@@ -475,7 +553,7 @@ public class GameActivity extends SDLActivity {
                     return true;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    v.setAlpha(1f);
+                    v.setAlpha(restAlpha);
                     if (slot == 0) {
                         if (follow[0] != null) {
                             UI.removeCallbacks(follow[0]);
