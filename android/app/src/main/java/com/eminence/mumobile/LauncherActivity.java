@@ -14,6 +14,8 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.view.View;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.FrameLayout;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -74,13 +76,16 @@ public class LauncherActivity extends Activity {
     private volatile boolean busy;
     private int graphics;
     private boolean graphicsPicked;
+    private View graphicsRow;
     private final Button[] graphicsButtons = new Button[3];
 
     private void paintGraphics() {
         for (int i = 0; i < graphicsButtons.length; i++) {
             if (graphicsButtons[i] != null) {
-                graphicsButtons[i].setTextColor(i == graphics ? Color.rgb(255, 210, 120) : Color.GRAY);
-                graphicsButtons[i].setAlpha(i == graphics ? 1f : 0.6f);
+                boolean on = i == graphics;
+                graphicsButtons[i].setTextColor(on ? Color.rgb(255, 226, 150) : Color.rgb(190, 175, 150));
+                graphicsButtons[i].setBackground(goldBox(on ? Color.argb(220, 130, 16, 14) : Color.argb(150, 20, 10, 8)));
+                graphicsButtons[i].setAlpha(on ? 1f : 0.8f);
             }
         }
     }
@@ -95,8 +100,10 @@ public class LauncherActivity extends Activity {
             // Already installed: no launcher screen, straight into the game (quality and interface
             // size are changed inside the game, MENU > OPÇÕES). The screen only stays when the
             // Eminence files changed and need downloading.
-            status.setText("Carregando...");
+            status.setText("Entrando no Eminence...");
             playButton.setEnabled(false);
+            playButton.setVisibility(View.INVISIBLE);
+            graphicsRow.setVisibility(View.GONE);
             checkForUpdate(true);
         } else {
             checkForUpdate(false);
@@ -133,6 +140,8 @@ public class LauncherActivity extends Activity {
                         updating = true;
                         ui.post(() -> {
                             refreshButton();
+                            playButton.setVisibility(View.VISIBLE);
+                            graphicsRow.setVisibility(View.VISIBLE);
                             playButton.setEnabled(true);
                             playButton.setText("ATUALIZAR ARQUIVOS E JOGAR");
                             status.setText("Tem atualização dos arquivos do Eminence (itens, mapas...).");
@@ -170,22 +179,41 @@ public class LauncherActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        root.setPadding(pad, pad, pad, pad);
-        root.setBackgroundColor(Color.rgb(12, 10, 8));
+        root.setPadding(pad, dp(10), pad, dp(14));
 
-        TextView title = new TextView(this);
-        title.setText("MU EMINENCE");
-        title.setTextColor(Color.rgb(226, 182, 92));
-        title.setTextSize(30);
-        title.setTypeface(Typeface.SERIF, Typeface.BOLD);
-        title.setGravity(Gravity.CENTER);
-        root.addView(title);
+        // Same art as the site: the Eminence fortress behind, the emblem on top, a dark fade at the
+        // bottom so the buttons read well.
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(Color.rgb(12, 10, 8));
+        android.widget.ImageView art = new android.widget.ImageView(this);
+        art.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        android.graphics.Bitmap bg = asset("ui/launcher_bg.jpg");
+        if (bg != null) {
+            art.setImageBitmap(bg);
+        }
+        frame.addView(art, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        View fade = new View(this);
+        fade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.argb(40, 0, 0, 0), Color.argb(120, 0, 0, 0), Color.argb(225, 8, 4, 4)}));
+        frame.addView(fade, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        frame.addView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        android.widget.ImageView title = new android.widget.ImageView(this);
+        android.graphics.Bitmap logo = asset("ui/launcher_logo.webp");
+        if (logo != null) {
+            title.setImageBitmap(logo);
+        }
+        title.setAdjustViewBounds(true);
+        root.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(130)));
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Season 6 - versão mobile");
-        subtitle.setTextColor(Color.rgb(170, 160, 140));
+        subtitle.setText("SEASON 6  •  MOBILE");
+        subtitle.setTextColor(Color.rgb(226, 182, 92));
+        subtitle.setTypeface(Typeface.SERIF, Typeface.BOLD);
+        subtitle.setLetterSpacing(0.15f);
+        subtitle.setShadowLayer(6f, 0f, 2f, Color.BLACK);
         subtitle.setGravity(Gravity.CENTER);
-        subtitle.setPadding(0, 0, 0, dp(16));
+        subtitle.setPadding(0, 0, 0, dp(10));
         root.addView(subtitle);
 
         SharedPreferences prefs = getSharedPreferences("eminence", MODE_PRIVATE);
@@ -212,7 +240,8 @@ public class LauncherActivity extends Activity {
         quality.setGravity(Gravity.CENTER);
         TextView label = new TextView(this);
         label.setText("Gráfico: ");
-        label.setTextColor(Color.rgb(200, 190, 170));
+        label.setTextColor(Color.rgb(226, 182, 92));
+        label.setShadowLayer(4f, 0f, 1f, Color.BLACK);
         quality.addView(label);
         String[] names = {"ALTO", "MÉDIO", "LEVE"};
         graphics = prefs.getInt("graphics", 0);
@@ -221,6 +250,8 @@ public class LauncherActivity extends Activity {
             Button option = new Button(this);
             option.setText(names[i]);
             option.setAllCaps(false);
+            option.setTextColor(Color.rgb(240, 214, 150));
+            option.setBackground(goldBox(Color.argb(150, 20, 10, 8)));
             option.setOnClickListener(v -> {
                 graphics = level;
                 graphicsPicked = true;
@@ -228,9 +259,12 @@ public class LauncherActivity extends Activity {
                 paintGraphics();
             });
             graphicsButtons[i] = option;
-            quality.addView(option, new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(dp(92), dp(40));
+            op.setMargins(dp(4), 0, dp(4), 0);
+            quality.addView(option, op);
         }
         root.addView(quality);
+        graphicsRow = quality;
         paintGraphics();
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -241,17 +275,38 @@ public class LauncherActivity extends Activity {
         root.addView(progress, barParams);
 
         status = new TextView(this);
-        status.setTextColor(Color.rgb(220, 220, 220));
+        status.setTextColor(Color.rgb(235, 225, 205));
+        status.setShadowLayer(4f, 0f, 1f, Color.BLACK);
         status.setGravity(Gravity.CENTER);
         status.setPadding(0, dp(8), 0, dp(8));
         root.addView(status);
 
         playButton = new Button(this);
-        playButton.setTextSize(18);
+        playButton.setTextSize(17);
+        playButton.setTextColor(Color.rgb(250, 226, 160));
+        playButton.setTypeface(Typeface.SERIF, Typeface.BOLD);
+        playButton.setBackground(goldBox(Color.argb(235, 130, 16, 14)));
         playButton.setOnClickListener(v -> onPlay());
-        root.addView(playButton, new LinearLayout.LayoutParams(dp(300), ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(playButton, new LinearLayout.LayoutParams(dp(320), dp(50)));
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(200, 30, 24)));
 
-        setContentView(root);
+        setContentView(frame);
+    }
+
+    private GradientDrawable goldBox(int fill) {
+        GradientDrawable box = new GradientDrawable();
+        box.setColor(fill);
+        box.setStroke(dp(1), Color.rgb(214, 168, 74));
+        box.setCornerRadius(dp(6));
+        return box;
+    }
+
+    private android.graphics.Bitmap asset(String path) {
+        try (InputStream in = getAssets().open(path)) {
+            return android.graphics.BitmapFactory.decodeStream(in);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private EditText field(String hint, String value, int inputType) {
