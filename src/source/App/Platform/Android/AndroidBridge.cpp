@@ -15,6 +15,7 @@
 #include "GameLogic/Skills/SkillManager.h"
 #include "MUHelper/MuHelper.h"
 #include "UI/Core/WindowSystem.h"
+#include "UI/HUD/Skills/SkillIconAtlas.h"
 #include "Network/Server/WSclient.h"
 #include <mutex>
 #include <string>
@@ -55,6 +56,37 @@ constexpr int kHuntingDistance = 8;
 // Requests from the touch layer, done on the game thread.
 std::atomic<bool> g_toggleSkillList{false};
 std::atomic<bool> g_openOptions{false};
+// Skill icon of hotkeys 1..5 for the touch buttons: atlas (SkillIconAtlas Atlas enum), column, row.
+std::atomic<int> g_slotIcon[5][3];
+
+void UpdateSlotIcons()
+{
+    if (CharacterAttribute == nullptr || g_pSkillList == nullptr)
+        return;
+    for (int slot = 1; slot <= 5; ++slot)
+    {
+        int atlas = 0, column = 0, row = 0;
+        const int index = g_pSkillList->GetHotKey(slot);
+        if (index >= 0 && index < MAX_MAGIC)
+        {
+            const auto skill = CharacterAttribute->Skill[index];
+            if (skill != 0)
+            {
+                const UI::Skills::Icon::SkillIcon icon = UI::Skills::Icon::ResolveSkillIcon(
+                    {.skillType = skill,
+                     .skillUseType = SkillAttribute[skill].SkillUseType,
+                     .magicIcon = SkillAttribute[skill].Magic_Icon,
+                     .usable = true});
+                atlas = static_cast<int>(icon.atlas);
+                column = icon.column;
+                row = icon.row;
+            }
+        }
+        g_slotIcon[slot - 1][0].store(atlas);
+        g_slotIcon[slot - 1][1].store(column);
+        g_slotIcon[slot - 1][2].store(row);
+    }
+}
 std::mutex g_commandLock;
 std::wstring g_pendingCommand; // a server chat command from the ATALHOS buttons (/banco, /reset...)
 std::atomic<bool> g_skillGridOpen{false};
@@ -174,6 +206,12 @@ void AndroidBridgeFrame()
         }
         if (!command.empty() && SocketClient != nullptr && Hero != nullptr)
             SocketClient->ToGameServer()->SendPublicChatMessage(MU_C16(Hero->ID), MU_C16(command.c_str()));
+    }
+    static int iconFrames = 0;
+    if (++iconFrames >= 30)
+    {
+        iconFrames = 0;
+        UpdateSlotIcons();
     }
     // OPÇÕES button: the game's own options window (graphics, FPS, interface size), as on the PC.
     if (g_openOptions.exchange(false))
@@ -381,6 +419,18 @@ JNIEXPORT jboolean JNICALL Java_com_eminence_mumobile_GameActivity_nativeSkillGr
 JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeToggleSkillList(JNIEnv*, jclass)
 {
     g_toggleSkillList.store(true);
+}
+
+// Icons of skill buttons 1..5: 15 ints, (atlas, column, row) per slot; atlas 0 = empty.
+JNIEXPORT jintArray JNICALL Java_com_eminence_mumobile_GameActivity_nativeSlotIcons(JNIEnv* env, jclass)
+{
+    jint values[15];
+    for (int i = 0; i < 5; ++i)
+        for (int k = 0; k < 3; ++k)
+            values[i * 3 + k] = g_slotIcon[i][k].load();
+    jintArray out = env->NewIntArray(15);
+    env->SetIntArrayRegion(out, 0, 15, values);
+    return out;
 }
 
 JNIEXPORT void JNICALL Java_com_eminence_mumobile_GameActivity_nativeOpenOptions(JNIEnv*, jclass)

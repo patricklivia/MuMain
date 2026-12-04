@@ -66,6 +66,10 @@ public class GameActivity extends SDLActivity {
     private static native boolean nativeSkillGridOpen();
     private static native boolean nativeHelperActive();
     private static native void nativeOpenOptions();
+    private static native int[] nativeSlotIcons();
+    private final TextView[] skillViews = new TextView[5];
+    private final String[] skillIconKeys = new String[5];
+    private final android.graphics.Bitmap[] atlases = new android.graphics.Bitmap[6];
     private static native void nativeChatCommand(String command);
     private View helperIcon;
     private TextView helperLabel;
@@ -103,6 +107,7 @@ public class GameActivity extends SDLActivity {
             try {
                 scene = nativeScene();
                 big = nativeBigWindowOpen();
+                refreshSkillIcons();
                 boolean on = nativeHelperActive();
                 if (helperIcon != null && on != helperOn) {
                     helperOn = on;
@@ -433,6 +438,7 @@ public class GameActivity extends SDLActivity {
                 {104, 20}, {94, 92}, {24, 112}, {172, 28}, {160, 100}};
         for (int i = 0; i < 5; i++) {
             TextView skill = skillButton("", i + 1, 54);
+            skillViews[i] = skill;
             game.addView(skill, at(Gravity.BOTTOM | Gravity.END, 0, 0, spots[i][0], spots[i][1], 54, 54));
             // number tag: same spot on every slot (bottom centre), small and sharp, HUD gold
             TextView tag = new TextView(this);
@@ -488,6 +494,74 @@ public class GameActivity extends SDLActivity {
         p.setMargins(dp(3), dp(3), dp(3), dp(3));
         view.setLayoutParams(p);
         return view;
+    }
+
+    /** Game icon atlas (Data/Interface/*.OZJ = JPEG after a 24-byte header), loaded once. */
+    private android.graphics.Bitmap atlas(int id) {
+        if (id <= 0 || id >= atlases.length) {
+            return null;
+        }
+        if (atlases[id] == null) {
+            String[] names = {null, "newui_skill", "newui_skill2", "newui_skill3", "newui_command", "new_Master_Icon"};
+            java.io.File dir = getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getFilesDir();
+            java.io.File file = new java.io.File(dir, "Data/Interface/" + names[id] + ".OZJ");
+            if (!file.exists()) {
+                file = new java.io.File(dir, "Data/Interface/" + names[id] + ".ozj");
+            }
+            try {
+                byte[] data = java.nio.file.Files.readAllBytes(file.toPath());
+                int skip = (data.length > 26 && (data[24] & 0xff) == 0xFF && (data[25] & 0xff) == 0xD8) ? 24 : 0;
+                atlases[id] = BitmapFactory.decodeByteArray(data, skip, data.length - skip);
+            } catch (Exception e) {
+                return null;
+            }
+        }
+        return atlases[id];
+    }
+
+    /** Puts the real skill icon (20x28 cell of the game's atlas) inside each gold ring 1..5. */
+    private void refreshSkillIcons() {
+        int[] icons = nativeSlotIcons();
+        for (int i = 0; i < 5 && icons != null && icons.length >= 15; i++) {
+            TextView view = skillViews[i];
+            if (view == null) {
+                continue;
+            }
+            String key = icons[i * 3] + ":" + icons[i * 3 + 1] + ":" + icons[i * 3 + 2];
+            if (key.equals(skillIconKeys[i])) {
+                continue;
+            }
+            skillIconKeys[i] = key;
+            android.graphics.Bitmap sheet = atlas(icons[i * 3]);
+            int size = dp(54);
+            android.graphics.Bitmap out = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(out);
+            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
+            float r = size / 2f;
+            paint.setColor(Color.argb(110, 60, 10, 8));
+            canvas.drawCircle(r, r, r - dp(1), paint);
+            if (sheet != null) {
+                int x = icons[i * 3 + 1] * 20;
+                int y = icons[i * 3 + 2] * 28;
+                if (x + 20 <= sheet.getWidth() && y + 28 <= sheet.getHeight()) {
+                    android.graphics.Path clip = new android.graphics.Path();
+                    clip.addCircle(r, r, r - dp(3), android.graphics.Path.Direction.CW);
+                    canvas.save();
+                    canvas.clipPath(clip);
+                    // 20x28 cell: scale to cover the circle
+                    float scale = (size - dp(4)) / 20f;
+                    float w = 20 * scale, h = 28 * scale;
+                    android.graphics.RectF dst = new android.graphics.RectF(r - w / 2, r - h / 2, r + w / 2, r + h / 2);
+                    canvas.drawBitmap(sheet, new android.graphics.Rect(x, y, x + 20, y + 28), dst, paint);
+                    canvas.restore();
+                }
+            }
+            paint.setStyle(android.graphics.Paint.Style.STROKE);
+            paint.setStrokeWidth(dp(1.6f));
+            paint.setColor(Color.argb(220, 214, 168, 74));
+            canvas.drawCircle(r, r, r - dp(1), paint);
+            view.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), out));
+        }
     }
 
     private Bitmap loadBitmap(String path) {
