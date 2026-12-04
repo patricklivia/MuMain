@@ -20,6 +20,7 @@
 #include "World/GameMaps/GMHellas.h"
 #include "World/GameMaps/GM_Kanturu_3rd.h"
 #include "Render/Text/CUIRenderText.h"
+#include "Eminence/Titulos.h"
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -255,6 +256,7 @@ void mu::ui::window::CNameWindow::RenderLabels()
     matchEvent::RenderMatchTimes();
     UI::Chat::RenderBooleans();
     RenderMonsterHealthBars();
+    Eminence::Titulos::Render();
     DrawPersonalShopTitleImp();
     DisableAlphaBlend();
 }
