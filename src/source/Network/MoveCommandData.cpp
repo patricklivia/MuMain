@@ -3,6 +3,7 @@
 #include "MoveCommandData.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
+#include "Eminence/Texto.h"
 
 using namespace SEASON3B;
 using namespace mu::ui::window;
@@ -62,10 +63,10 @@ bool CMoveCommandData::Create(const std::wstring& filename)
         pMoveInfoData->_ReqInfo.iReqLevel = moveReqInfo.iReqLevel;
         pMoveInfoData->_ReqInfo.iReqZen = moveReqInfo.iReqZen;
         pMoveInfoData->_ReqInfo.m_iReqMaxLevel = moveReqInfo.m_iReqMaxLevel;
-        CMultiLanguage::ConvertFromUtf8(pMoveInfoData->_ReqInfo.szMainMapName, moveReqInfo.szMainMapName,
-                                        sizeof moveReqInfo.szMainMapName);
-        CMultiLanguage::ConvertFromUtf8(pMoveInfoData->_ReqInfo.szSubMapName, moveReqInfo.szSubMapName,
-                                        sizeof moveReqInfo.szSubMapName);
+        Eminence::Texto::ConverterArquivo(pMoveInfoData->_ReqInfo.szMainMapName, moveReqInfo.szMainMapName,
+                                          sizeof moveReqInfo.szMainMapName);
+        Eminence::Texto::ConverterArquivo(pMoveInfoData->_ReqInfo.szSubMapName, moveReqInfo.szSubMapName,
+                                          sizeof moveReqInfo.szSubMapName);
 
         m_listMoveInfoData.push_back(pMoveInfoData);
     }

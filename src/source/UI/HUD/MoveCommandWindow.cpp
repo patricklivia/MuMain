@@ -459,7 +459,7 @@ void mu::ui::window::CMoveCommandWindow::BindRmlModel(Rml::DataModelConstructor&
         });
 
     model.titleText = StringUtils::WideToNarrow(I18N::Game::WarpCommandWindow);
-    model.headStrife = StringUtils::WideToNarrow(I18N::Game::BattleZone);
+    model.headStrife = "PvP"; // Eminence: "Area de Batalha" nao cabia na coluna
     model.headMap = StringUtils::WideToNarrow(I18N::Game::Map);
     model.headLevel = StringUtils::WideToNarrow(I18N::Game::MinLevel);
     model.headZen = StringUtils::WideToNarrow(I18N::Game::Cost);
@@ -512,7 +512,7 @@ void mu::ui::window::CMoveCommandWindow::RebuildRowModel()
 
     const int iLevel = CharacterAttribute->Level;
     const DWORD iZen = CharacterMachine->Gold;
-    const Rml::String strifeMark = StringUtils::WideToNarrow(I18N::Game::Battle2987);
+    const Rml::String strifeMark = "PvP"; // Eminence: "(Batalha)" cortava na coluna
 
     wchar_t szText[24];
     int index = 0;
