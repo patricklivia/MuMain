@@ -26,6 +26,10 @@
 #include "UI/Scaling/UITransform.h"
 #include "Render/Text/CUIRenderText.h"
 #include "Eminence/Saida.h"
+#include "UI/RmlBridge/RmlPointer.h"
+#include <map>
+
+extern bool MouseLButtonPush;
 
 extern int DeleteIndex;
 extern int AppointStatus;
@@ -120,6 +124,9 @@ void SyncProgressView(MessageBoxView& view, const type_vector_msgdata& messages,
     view.Sync(MessageLines(messages), {});
 }
 
+// Quando cada caixa de resultado de evento abriu (Eminence: fecha sozinha depois de um tempo).
+std::map<const CMessageBoxBase*, DWORD> abertaEm;
+
 // A click on the OK button RmlUi reported, sent as the box's OK event.
 bool TakeMatchResultOk(MessageBoxView& view, CMessageBoxBase* box)
 {
@@ -131,13 +138,32 @@ bool TakeMatchResultOk(MessageBoxView& view, CMessageBoxBase* box)
         matchEvent::CollectResult(results);
         if (results.empty())
         {
+            abertaEm.erase(box);
             g_MessageBox->SendEvent(box, MSGBOX_EVENT_DESTROY);
             return true;
         }
     }
-    if (!view.IsShown() || view.TakePressedButton() != 0)
+    // Eminence: o clique do OK as vezes nao chegava e a caixa prendia a tela. Agora tambem fecha com
+    // Enter/Esc, com um clique em qualquer parte da caixa e sozinha depois de 15 segundos.
+    const DWORD agora = timeGetTime();
+    auto it = abertaEm.find(box);
+    if (it == abertaEm.end())
+        it = abertaEm.emplace(box, agora).first;
+    const DWORD idade = agora - it->second;
+    bool fechar = false;
+    if (view.IsShown() && view.TakePressedButton() == 0)
+        fechar = true;
+    if (idade > 500 && (mu::ui::window::IsPress(VK_RETURN) || mu::ui::window::IsPress(VK_ESCAPE)))
+        fechar = true;
+    if (idade > 500 && MouseLButtonPush && UI::RmlBridge::IsPointerWithin(view.Panel()))
+        fechar = true;
+    if (idade > 15000)
+        fechar = true;
+    if (!fechar)
         return false;
-    g_MessageBox->SendEvent(box, MSGBOX_EVENT_USER_COMMON_OK);
+    abertaEm.erase(box);
+    PlayBuffer(SOUND_CLICK01);
+    g_MessageBox->SendEvent(box, MSGBOX_EVENT_DESTROY);
     return true;
 }
 } // namespace
@@ -510,6 +536,7 @@ bool mu::ui::window::CBloodCastleResultMsgBox::Create(float fPriority)
 
 void mu::ui::window::CBloodCastleResultMsgBox::Release()
 {
+    abertaEm.erase(this);
     m_View.Destroy();
     CMessageBoxBase::Release();
 }
@@ -574,6 +601,7 @@ bool mu::ui::window::CDevilSquareRankMsgBox::Create(float fPriority)
 
 void mu::ui::window::CDevilSquareRankMsgBox::Release()
 {
+    abertaEm.erase(this);
     m_View.Destroy();
     CMessageBoxBase::Release();
 }
@@ -638,6 +666,7 @@ bool mu::ui::window::CChaosCastleResultMsgBox::Create(float fPriority)
 
 void mu::ui::window::CChaosCastleResultMsgBox::Release()
 {
+    abertaEm.erase(this);
     m_View.Destroy();
     CMessageBoxBase::Release();
 }
