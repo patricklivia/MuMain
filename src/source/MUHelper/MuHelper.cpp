@@ -15,6 +15,7 @@
 #include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInterface.h"
+#include "Render/Textures/ZzzOpenglUtil.h"
 #include "Engine/Object/PlayerActionState.h"
 #include "UI/Core/WindowSystem.h"
 #include "Core/Utilities/Log/muConsoleDebug.h"
@@ -188,6 +189,28 @@ namespace MUHelper
             TriggerStop();
             return;
         }
+
+#ifdef __ANDROID__
+        // On the phone the helper holds the spot where it was turned on and only hits what comes into
+        // reach. Walking with the joystick (or a tap on the ground) moves that spot with the hero; the
+        // helper waits, drinking potions only, until the walk ends.
+        if (MouseLButton || (m_bPlayerWalking && Hero->Movement))
+        {
+            m_bPlayerWalking = true;
+            m_posOriginal = { Hero->PositionX, Hero->PositionY };
+            m_iSecondsAway = 0;
+            m_iCurrentTarget = -1;
+            m_iCurrentItem = MAX_ITEMS;
+            while (now >= m_nextSecondAt)
+            {
+                m_iSecondsElapsed++;
+                m_nextSecondAt += std::chrono::seconds(1);
+            }
+            ConsumePotion();
+            return;
+        }
+        m_bPlayerWalking = false;
+#endif
 
         // Helper seconds follow the clock; timer callbacks run late or not at all when frames are slow.
         const bool bAway = ComputeDistanceBetween({Hero->PositionX, Hero->PositionY}, m_posOriginal) > 1;
@@ -928,8 +951,10 @@ namespace MUHelper
         // heals on party members and on the hero itself. Only the plain attack
         // is monster-only, as it always was. A target that is not attackable is
         // still refused by the primitive when it is dead.
+        GameLogic::Automation::g_stayInPlace = StaysInPlace();
         const SkillResult result =
             GameLogic::Automation::CastSkill(iSkill, bTargetRequired, iTarget, true, m_iHuntingDistance);
+        GameLogic::Automation::g_stayInPlace = false;
 
         if (iTarget != -1 && GameLogic::Automation::ShouldForgetTarget(result))
         {
@@ -950,7 +975,9 @@ namespace MUHelper
             return 0;
         }
 
+        GameLogic::Automation::g_stayInPlace = StaysInPlace();
         const AttackResult result = GameLogic::Automation::AttackObject(iTarget, false, m_iHuntingDistance);
+        GameLogic::Automation::g_stayInPlace = false;
 
         if (GameLogic::Automation::ShouldForgetTarget(result))
         {

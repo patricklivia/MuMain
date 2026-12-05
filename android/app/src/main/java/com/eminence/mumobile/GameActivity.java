@@ -16,6 +16,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.content.SharedPreferences;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -342,28 +343,31 @@ public class GameActivity extends SDLActivity {
         top.addView(menuButton);
         game.addView(top, at(Gravity.TOP | Gravity.END, 0, 4, 6, 0));
 
-        // The MENU panel: windows, chat, PvP, helper settings. Closed by default.
+        // The MENU panel: one solid card with tabs, six big buttons per tab, instead of every
+        // button floating over the game at once. Closed by default; remembers the last tab.
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout windows = row();
-        windows.addView(keyButton("C", KeyEvent.KEYCODE_C, 40, 38));
-        windows.addView(keyButton("V", KeyEvent.KEYCODE_V, 40, 38));
-        windows.addView(keyButton("M", KeyEvent.KEYCODE_M, 40, 38));
-        windows.addView(keyButton("MAPA", KeyEvent.KEYCODE_TAB, 52, 38));
-        windows.addView(keyButton("ENTER", KeyEvent.KEYCODE_ENTER, 58, 38));
-        windows.addView(keyButton("ESC", KeyEvent.KEYCODE_ESCAPE, 46, 38));
-        LinearLayout extra = row();
-        TextView pvp = pill("PVP\nOFF", 58, 38, FILL_OFF);
+        panel.setPadding(dp(8), dp(6), dp(8), dp(8));
+        GradientDrawable card = new GradientDrawable();
+        card.setColor(Color.argb(232, 18, 11, 8));
+        card.setStroke(dp(1.5f), Color.argb(200, 214, 168, 74));
+        card.setCornerRadius(dp(12));
+        panel.setBackground(card);
+        panel.setClickable(true); // taps on the card never reach the game below
+
+        TextView pvp = menuCell("PVP\nOFF");
         pvp.setOnClickListener(v -> {
             pvpMode = !pvpMode;
-            paintToggle((TextView) v, "PVP", pvpMode);
+            ((TextView) v).setText(pvpMode ? "PVP\nLIGADO" : "PVP\nOFF");
+            ((GradientDrawable) v.getBackground()).setColor(pvpMode ? Color.argb(235, 30, 110, 40) : CELL_FILL);
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             Toast.makeText(this, pvpMode
                     ? "PVP: ATK e skills atacam o jogador mais perto"
                     : "PVP desligado: ATK e skills atacam monstros", Toast.LENGTH_SHORT).show();
         });
-        TextView config = pill("CONFIG\nHELPER", 70, 38, FILL_OFF);
+        TextView config = menuCell("CONFIG\nHELPER");
         config.setOnClickListener(v -> tapKeys(new int[]{KeyEvent.KEYCODE_Z}));
-        TextView options = pill("OPÇÕES\nGRÁFICO", 70, 38, FILL_OFF);
+        TextView options = menuCell("OPÇÕES\nGRÁFICO");
         options.setOnClickListener(v -> {
             try {
                 nativeOpenOptions(); // the game's own window: quality, FPS, interface size
@@ -371,44 +375,75 @@ public class GameActivity extends SDLActivity {
                 // game library not ready
             }
         });
-        extra.addView(pvp);
-        extra.addView(config);
-        extra.addView(options);
-        extra.addView(keyButton("Q", KeyEvent.KEYCODE_Q, 38, 38));
-        extra.addView(keyButton("W", KeyEvent.KEYCODE_W, 38, 38));
-        extra.addView(keyButton("E", KeyEvent.KEYCODE_E, 38, 38));
-        extra.addView(keyButton("R", KeyEvent.KEYCODE_R, 38, 38));
-        // ATALHOS: the Eminence commands and windows people use all the time, one tap each.
-        LinearLayout shortcuts = row();
-        String[][] commands = {
-                {"BANCO\nJOIAS", "/banco"}, {"BAÚ", "/openware"}, {"RESET", "/reset"},
-                {"EVO", "/evo"}, {"TICKETS", "/tickets pegar"}, {"ARENA\nVIP", "/vip1"}};
-        for (String[] c : commands) {
-            TextView b = pill(c[0], 58, 38, FILL_OFF);
-            b.setOnClickListener(v -> {
-                try {
-                    nativeChatCommand(c[1]);
-                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                } catch (Throwable ignored) {
-                    // game library not ready
+        View[][] tabs = {
+                {menuKey("PERSONAGEM", KeyEvent.KEYCODE_C), menuKey("INVENTÁRIO", KeyEvent.KEYCODE_V),
+                        menuKey("MAPA", KeyEvent.KEYCODE_TAB), options, config, pvp},
+                {menuCommand("BANCO\nJOIAS", "/banco"), menuCommand("BAÚ", "/openware"),
+                        menuCommand("RESET", "/reset"), menuCommand("EVOLUÇÃO", "/evo"),
+                        menuCommand("PEGAR\nTICKETS", "/tickets pegar"), menuCommand("ARENA\nVIP", "/vip1")},
+                {menuKey("MOVER", KeyEvent.KEYCODE_M), menuKey("PARTY", KeyEvent.KEYCODE_P),
+                        menuKey("GUILD", KeyEvent.KEYCODE_G), menuKey("AMIGOS", KeyEvent.KEYCODE_F),
+                        menuKey("COMANDOS", KeyEvent.KEYCODE_J), menuKey("JANELAS", KeyEvent.KEYCODE_U)},
+                {menuKey("Q", KeyEvent.KEYCODE_Q), menuKey("W", KeyEvent.KEYCODE_W),
+                        menuKey("E", KeyEvent.KEYCODE_E), menuKey("R", KeyEvent.KEYCODE_R),
+                        menuKey("CHAT\n(ENTER)", KeyEvent.KEYCODE_ENTER), menuKey("FECHAR\nJANELA", KeyEvent.KEYCODE_ESCAPE)}};
+        String[] tabNames = {"JOGO", "ATALHOS", "SOCIAL", "TECLAS"};
+        LinearLayout tabRow = row();
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        TextView[] tabViews = new TextView[tabNames.length];
+        SharedPreferences menuPrefs = getSharedPreferences("eminence", MODE_PRIVATE);
+        Runnable[] showTab = new Runnable[1];
+        int[] currentTab = {Math.max(0, Math.min(tabNames.length - 1, menuPrefs.getInt("menuTab", 0)))};
+        showTab[0] = () -> {
+            grid.removeAllViews();
+            View[] cells = tabs[currentTab[0]];
+            for (int r = 0; r < cells.length; r += 3) {
+                LinearLayout line = row();
+                for (int c = r; c < Math.min(r + 3, cells.length); c++) {
+                    if (cells[c].getParent() != null) {
+                        ((ViewGroup) cells[c].getParent()).removeView(cells[c]);
+                    }
+                    line.addView(cells[c]);
                 }
+                grid.addView(line);
+            }
+            for (int i = 0; i < tabViews.length; i++) {
+                boolean on = i == currentTab[0];
+                tabViews[i].setTextColor(on ? Color.rgb(255, 230, 160) : Color.argb(150, 240, 214, 150));
+                ((GradientDrawable) tabViews[i].getBackground()).setColor(
+                        on ? Color.argb(255, 92, 26, 18) : Color.TRANSPARENT);
+            }
+            menuPrefs.edit().putInt("menuTab", currentTab[0]).apply();
+        };
+        for (int i = 0; i < tabNames.length; i++) {
+            final int index = i;
+            TextView tab = new TextView(this);
+            tab.setText(tabNames[i]);
+            tab.setGravity(Gravity.CENTER);
+            tab.setTextSize(11.5f);
+            tab.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            tab.setLetterSpacing(0.06f);
+            GradientDrawable tabBg = new GradientDrawable();
+            tabBg.setCornerRadius(dp(7));
+            tabBg.setStroke(dp(1), Color.argb(120, 214, 168, 74));
+            tab.setBackground(tabBg);
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(72), dp(30));
+            tp.setMargins(dp(2), dp(2), dp(2), dp(6));
+            tab.setLayoutParams(tp);
+            tab.setOnClickListener(v -> {
+                currentTab[0] = index;
+                showTab[0].run();
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             });
-            shortcuts.addView(b);
+            tabViews[i] = tab;
+            tabRow.addView(tab);
         }
-        LinearLayout windows2 = row();
-        windows2.addView(keyButton("COMANDOS", KeyEvent.KEYCODE_J, 74, 38));
-        windows2.addView(keyButton("JANELAS", KeyEvent.KEYCODE_U, 66, 38));
-        windows2.addView(keyButton("MOVER", KeyEvent.KEYCODE_M, 56, 38));
-        windows2.addView(keyButton("PARTY", KeyEvent.KEYCODE_P, 56, 38));
-        windows2.addView(keyButton("GUILD", KeyEvent.KEYCODE_G, 56, 38));
-        windows2.addView(keyButton("AMIGOS", KeyEvent.KEYCODE_F, 62, 38));
-        panel.addView(windows);
-        panel.addView(extra);
-        panel.addView(shortcuts);
-        panel.addView(windows2);
-        panel.setGravity(Gravity.END);
+        panel.addView(tabRow);
+        panel.addView(grid);
+        showTab[0].run();
         panel.setVisibility(View.GONE);
-        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 92, 6, 0));
+        game.addView(panel, at(Gravity.TOP | Gravity.END, 0, 92, 10, 0));
         menuButton.setOnClickListener(v -> {
             boolean open = panel.getVisibility() != View.VISIBLE;
             panel.setVisibility(open ? View.VISIBLE : View.GONE);
@@ -457,6 +492,61 @@ public class GameActivity extends SDLActivity {
                     spots[i][0] + 18, spots[i][1] - 8, 18, 18));
         }
         return overlay;
+    }
+
+    private static final int CELL_FILL = Color.argb(235, 44, 28, 20);
+
+    /** A MENU button: same size everywhere, solid, readable over any map. */
+    private TextView menuCell(String text) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setGravity(Gravity.CENTER);
+        view.setTextColor(Color.rgb(240, 214, 150));
+        view.setTextSize(text.length() <= 1 ? 17 : 11.5f);
+        view.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(CELL_FILL);
+        background.setStroke(dp(1.2f), Color.argb(170, 214, 168, 74));
+        background.setCornerRadius(dp(8));
+        view.setBackground(background);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(98), dp(44));
+        p.setMargins(dp(3), dp(3), dp(3), dp(3));
+        view.setLayoutParams(p);
+        return view;
+    }
+
+    private TextView menuKey(String text, int keyCode) {
+        TextView view = menuCell(text);
+        view.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    v.setAlpha(0.6f);
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    SDLActivity.onNativeKeyDown(keyCode);
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    v.setAlpha(1f);
+                    SDLActivity.onNativeKeyUp(keyCode);
+                    return true;
+                default:
+                    return true;
+            }
+        });
+        return view;
+    }
+
+    private TextView menuCommand(String text, String command) {
+        TextView view = menuCell(text);
+        view.setOnClickListener(v -> {
+            try {
+                nativeChatCommand(command);
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            } catch (Throwable ignored) {
+                // game library not ready
+            }
+        });
+        return view;
     }
 
     private LinearLayout row() {

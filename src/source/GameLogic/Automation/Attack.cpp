@@ -136,6 +136,12 @@ AttackResult AttackObject(int targetKey, bool allowPlayers, int huntingDistance)
         return AttackResult::Blocked;
     }
 
+    if (!inRange && g_stayInPlace)
+    {
+        SelectedCharacter = previousSelection;
+        return AttackResult::NoPath;
+    }
+
     PATH_t path;
     if (!inRange && !PathFinding2(Hero->PositionX, Hero->PositionY, TargetX, TargetY, &path,
                                   static_cast<float>(huntingDistance) + range))

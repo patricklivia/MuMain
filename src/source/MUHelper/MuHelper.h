@@ -33,6 +33,15 @@ public:
     void Toggle();
     void TriggerStart();
     void TriggerStop();
+    // The phone helper never walks to a monster: it fights from where it stands.
+    static bool StaysInPlace()
+    {
+#ifdef __ANDROID__
+        return true;
+#else
+        return false;
+#endif
+    }
     bool IsActive()
     {
         return m_bActive;
@@ -96,6 +105,7 @@ private:
 private:
     ConfigData m_config;
     POINT m_posOriginal;
+    bool m_bPlayerWalking = false;
     std::thread m_timerThread;
     std::atomic<bool> m_bActive;
     std::set<int> m_setTargets;

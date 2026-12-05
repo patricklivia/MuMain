@@ -12,6 +12,10 @@
 
 namespace GameLogic::Automation
 {
+// While set, attacks and skills never walk towards a target out of reach: they report NoPath
+// instead, so the caller moves on to a target already in reach (the phone helper stands still).
+inline bool g_stayInPlace = false;
+
 enum class AttackResult : std::uint8_t
 {
     // The swing was issued this call.
