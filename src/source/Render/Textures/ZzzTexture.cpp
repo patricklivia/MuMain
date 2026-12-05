@@ -2,6 +2,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Scenes/TitleSceneUI.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Platform/ErrorDialog.h"
 #include "Core/Text/Utf8.h"
@@ -297,6 +298,7 @@ bool LoadBitmap(const wchar_t* szFileName, GLuint uiTextureIndex, GLuint uiFilte
     wcscpy(szFullPath, L"Data\\");
     wcscat(szFullPath, szFileName);
 #endif // KJH_ADD_INGAMESHOP_UI_SYSTEM
+    TitleSceneUI::Pulse();
     return LoadDataBitmap(szFullPath, uiTextureIndex, uiFilter, uiWrapMode, bCheck, false);
 }
 

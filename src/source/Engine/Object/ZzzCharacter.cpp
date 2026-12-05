@@ -15752,6 +15752,9 @@ void PrepareCarriedParts(CHARACTER* c)
     {
         w->LinkBone = IsLinkedCape(w->Type) ? 19 : 47;
         w->PlaySpeed = IsFlying(o) ? (w->Type == MODEL_WING_OF_STORM ? 0.5f : 1.f) : 0.25f;
+        // Eminence: as capas dos kits batem mais rapido quando o personagem anda (vento)
+        if (w->Type >= MODEL_WING + 220 && w->Type <= MODEL_WING + 229)
+            w->PlaySpeed = (c->Movement || IsFlying(o)) ? 0.7f : 0.3f;
     }
     else if (BloodCastleQuestItem(c) != 0)
     {
