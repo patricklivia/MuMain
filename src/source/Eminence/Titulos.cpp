@@ -1,0 +1,156 @@
+#include "stdafx.h"
+#include "Eminence/Titulos.h"
+#include "Engine/Object/ZzzCharacter.h"
+#include "Camera/CameraProjection.h"
+#include "Camera/CameraState.h"
+#include "Render/Text/CUIRenderText.h"
+#include "Render/Effects/ZzzEffect.h"
+#include "Core/Utilities/Random.h"
+#include <cmath>
+#include <cwchar>
+#include <cwctype>
+#include <string>
+#include <unordered_map>
+
+namespace Eminence::Titulos
+{
+namespace
+{
+std::unordered_map<std::wstring, std::wstring>& Lista()
+{
+    static std::unordered_map<std::wstring, std::wstring> lista;
+    return lista;
+}
+} // namespace
+
+bool TryHandleServerMessage(const wchar_t* text)
+{
+    static constexpr wchar_t Prefixo[] = L"#EMTT|";
+    if (text == nullptr || std::wcsncmp(text, Prefixo, 6) != 0)
+    {
+        return false;
+    }
+
+    auto& lista = Lista();
+    lista.clear();
+    const wchar_t* p = text + 6;
+    while (p != nullptr && *p != L'\0')
+    {
+        const wchar_t* doisPontos = std::wcschr(p, L':');
+        const wchar_t* fim = std::wcschr(p, L';');
+        if (doisPontos == nullptr || (fim != nullptr && doisPontos > fim))
+        {
+            break;
+        }
+        std::wstring nome(p, doisPontos);
+        std::wstring titulo = fim != nullptr ? std::wstring(doisPontos + 1, fim) : std::wstring(doisPontos + 1);
+        if (!nome.empty() && !titulo.empty())
+        {
+            lista[nome] = titulo;
+        }
+        p = fim != nullptr ? fim + 1 : nullptr;
+    }
+
+    return true;
+}
+
+void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
+{
+    auto& lista = Lista();
+    if (lista.empty() || c == nullptr || o == nullptr || !o->Live || !o->Visible || o->Kind != KIND_PLAYER
+        || c->Dead > 0 || lista.find(c->ID) == lista.end())
+    {
+        return;
+    }
+
+    auto* dono = const_cast<OBJECT*>(o);
+    vec3_t centro, ponta, luz, angle;
+    Vector(0.f, 0.f, 0.f, angle);
+    VectorCopy(o->Position, centro);
+    centro[2] += o->BoundingBoxMax[2] + 45.f;
+
+    // aro dourado da coroa: brilho largo e suave
+    Vector(0.9f, 0.62f, 0.18f, luz);
+    CreateSprite(BITMAP_LIGHT, centro, 1.7f, luz, dono);
+
+    // 6 pontas girando devagar, cada uma com uma chama pequena subindo
+    const float giro = static_cast<float>(std::fmod(WorldTime * 0.0012, 6.28318));
+    const float pulso = 0.85f + 0.15f * static_cast<float>(std::sin(WorldTime * 0.006));
+    for (int i = 0; i < 6; ++i)
+    {
+        const float ang = giro + 6.28318f * static_cast<float>(i) / 6.f;
+        VectorCopy(centro, ponta);
+        ponta[0] += std::cos(ang) * 30.f;
+        ponta[1] += std::sin(ang) * 30.f;
+        ponta[2] += (i % 2 == 0) ? 14.f : 4.f; // pontas altas e baixas, como uma coroa
+        Vector(1.f, 0.78f, 0.25f, luz);
+        CreateSprite(BITMAP_LIGHT, ponta, 0.55f * pulso, luz, dono);
+        CreateSprite(BITMAP_SHINY + 1, ponta, 0.35f * pulso, luz, dono, static_cast<float>(Random::Rand() % 360));
+        if (rand_fps_check(3))
+        {
+            Vector(1.f, 0.75f, 0.35f, luz);
+            CreateParticle(BITMAP_FIRE, ponta, angle, luz, 5, 0.28f);
+        }
+    }
+
+    // faiscas douradas caindo de vez em quando
+    if (rand_fps_check(6))
+    {
+        VectorCopy(centro, ponta);
+        ponta[0] += static_cast<float>(Random::Rand() % 50) - 25.f;
+        ponta[1] += static_cast<float>(Random::Rand() % 50) - 25.f;
+        Vector(1.f, 0.8f, 0.3f, luz);
+        CreateParticle(BITMAP_SPARK, ponta, angle, luz);
+    }
+}
+
+void Render()
+{
+    auto& lista = Lista();
+    if (lista.empty() || g_pRenderText == nullptr)
+    {
+        return;
+    }
+
+    for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
+    {
+        const CHARACTER* c = &CharactersClient[i];
+        const OBJECT* o = &c->Object;
+        if (!o->Live || !o->Visible || o->Alpha <= 0.f || o->Kind != KIND_PLAYER)
+        {
+            continue;
+        }
+
+        const auto it = lista.find(c->ID);
+        if (it == lista.end())
+        {
+            continue;
+        }
+
+        vec3_t Position;
+        Vector(o->Position[0], o->Position[1], o->Position[2] + o->BoundingBoxMax[2] + 125.f, Position);
+        vec3_t transformPos;
+        VectorTransform(Position, g_Camera.Matrix, transformPos);
+        if (transformPos[2] >= 0)
+        {
+            continue;
+        }
+
+        int x = 0, y = 0;
+        CameraProjection::WorldToScreen(g_Camera, Position, &x, &y);
+        if (x < -100 || y < -100 || x > (REFERENCE_WIDTH + 100) || y > (REFERENCE_HEIGHT + 100))
+        {
+            continue;
+        }
+
+        std::wstring texto = L"\u00AB " + it->second + L" \u00BB";
+        for (auto& ch : texto)
+        {
+            ch = static_cast<wchar_t>(std::towupper(ch));
+        }
+        g_pRenderText->SetBgColor(70, 8, 4, 200);
+        g_pRenderText->SetTextColor(255, 214, 90, 255);
+        g_pRenderText->RenderText(x, y, texto.c_str(), 0, 0, RT3_WRITE_CENTER);
+    }
+}
+} // namespace Eminence::Titulos
