@@ -76,7 +76,7 @@ void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
     CreateSprite(BITMAP_LIGHT, centro, 1.7f, luz, dono);
 
     // 6 pontas girando devagar, cada uma com uma chama pequena subindo
-    const float giro = static_cast<float>(std::fmod(WorldTime * 0.0012, 6.28318));
+    const float giro = static_cast<float>(std::fmod(WorldTime * 0.0024, 6.28318));
     const float pulso = 0.85f + 0.15f * static_cast<float>(std::sin(WorldTime * 0.006));
     for (int i = 0; i < 6; ++i)
     {
@@ -84,7 +84,7 @@ void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
         VectorCopy(centro, ponta);
         ponta[0] += std::cos(ang) * 30.f;
         ponta[1] += std::sin(ang) * 30.f;
-        ponta[2] += (i % 2 == 0) ? 14.f : 4.f; // pontas altas e baixas, como uma coroa
+        ponta[2] += (i % 2 == 0) ? 22.f : 2.f; // pontas altas e baixas, como uma coroa
         Vector(1.f, 0.78f, 0.25f, luz);
         CreateSprite(BITMAP_LIGHT, ponta, 0.55f * pulso, luz, dono);
         CreateSprite(BITMAP_SHINY + 1, ponta, 0.35f * pulso, luz, dono, static_cast<float>(Random::Rand() % 360));
@@ -93,6 +93,20 @@ void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
             Vector(1.f, 0.75f, 0.35f, luz);
             CreateParticle(BITMAP_FIRE, ponta, angle, luz, 5, 0.28f);
         }
+    }
+
+    // cometa de luz dando a volta na coroa (com 6 pontas iguais o giro nao aparece)
+    const float voltaCometa = static_cast<float>(std::fmod(WorldTime * 0.0038, 6.28318));
+    for (int k = 0; k < 6; ++k)
+    {
+        const float ang = voltaCometa - 0.22f * static_cast<float>(k);
+        VectorCopy(centro, ponta);
+        ponta[0] += std::cos(ang) * 38.f;
+        ponta[1] += std::sin(ang) * 38.f;
+        ponta[2] += 10.f;
+        const float forca = 1.f - 0.15f * static_cast<float>(k);
+        Vector(1.f * forca, 0.55f * forca, 0.12f * forca, luz);
+        CreateSprite(BITMAP_LIGHT, ponta, (k == 0 ? 0.9f : 0.6f) * forca, luz, dono);
     }
 
     // faiscas douradas caindo de vez em quando
