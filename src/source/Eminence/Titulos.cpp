@@ -56,11 +56,85 @@ bool TryHandleServerMessage(const wchar_t* text)
     return true;
 }
 
+// 0 = nenhum, 1 = GM (toda conta GM), 2 = Staff (o MASTER da conta do Patrick)
+int TipoEmblema(const CHARACTER* c)
+{
+    if (c == nullptr || c->Object.Kind != KIND_PLAYER)
+        return 0;
+    if (std::wcscmp(c->ID, L"MASTER") == 0)
+        return 2;
+    if (g_isCharacterBuff((&c->Object), eBuff_GMEffect) || c->CtlCode == CTLCODE_20OPERATOR
+        || c->CtlCode == CTLCODE_08OPERATOR)
+        return 1;
+    return 0;
+}
+
+namespace
+{
+// Aura do emblema GM (vermelha e dourada) e Staff (azul e prateada) acima da cabeca.
+void SpawnAuraEmblema(const OBJECT* o, int tipo)
+{
+    auto* dono = const_cast<OBJECT*>(o);
+    vec3_t centro, ponto, luz, angle;
+    Vector(0.f, 0.f, 0.f, angle);
+    VectorCopy(o->Position, centro);
+    centro[2] += o->BoundingBoxMax[2] + 40.f;
+
+    const bool staff = tipo == 2;
+    const float pulso = 0.8f + 0.2f * static_cast<float>(std::sin(WorldTime * 0.005));
+    if (staff)
+        Vector(0.25f, 0.5f, 1.f, luz);
+    else
+        Vector(1.f, 0.25f, 0.1f, luz);
+    CreateSprite(BITMAP_LIGHT, centro, 1.4f * pulso, luz, dono);
+
+    // anel de 8 luzes girando em volta da cabeca
+    const float giro = static_cast<float>(std::fmod(WorldTime * (staff ? 0.0022 : -0.0026), 6.28318));
+    for (int i = 0; i < 8; ++i)
+    {
+        const float ang = giro + 6.28318f * static_cast<float>(i) / 8.f;
+        VectorCopy(centro, ponto);
+        ponto[0] += std::cos(ang) * 34.f;
+        ponto[1] += std::sin(ang) * 34.f;
+        ponto[2] += 6.f * static_cast<float>(std::sin(WorldTime * 0.004 + i));
+        if (staff)
+            Vector(i % 2 ? 0.8f : 0.3f, i % 2 ? 0.85f : 0.6f, 1.f, luz); // azul e prata
+        else
+            Vector(1.f, i % 2 ? 0.75f : 0.2f, i % 2 ? 0.25f : 0.1f, luz); // vermelho e ouro
+        CreateSprite(BITMAP_LIGHT, ponto, 0.5f * pulso, luz, dono);
+        CreateSprite(BITMAP_SHINY + 1, ponto, 0.3f * pulso, luz, dono, static_cast<float>(Random::Rand() % 360));
+    }
+
+    // brilhos subindo
+    if (rand_fps_check(4))
+    {
+        VectorCopy(centro, ponto);
+        ponto[0] += static_cast<float>(Random::Rand() % 60) - 30.f;
+        ponto[1] += static_cast<float>(Random::Rand() % 60) - 30.f;
+        ponto[2] -= 30.f;
+        if (staff)
+        {
+            Vector(0.4f, 0.65f, 1.f, luz);
+            CreateParticle(BITMAP_SPARK, ponto, angle, luz);
+        }
+        else
+        {
+            Vector(1.f, 0.45f, 0.2f, luz);
+            CreateParticle(BITMAP_FIRE, ponto, angle, luz, 5, 0.3f);
+        }
+    }
+}
+} // namespace
+
 void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
 {
+    if (c == nullptr || o == nullptr || !o->Live || !o->Visible || o->Kind != KIND_PLAYER || c->Dead > 0)
+        return;
+    if (const int tipo = TipoEmblema(c); tipo != 0)
+        SpawnAuraEmblema(o, tipo);
+
     auto& lista = Lista();
-    if (lista.empty() || c == nullptr || o == nullptr || !o->Live || !o->Visible || o->Kind != KIND_PLAYER
-        || c->Dead > 0 || lista.find(c->ID) == lista.end())
+    if (lista.empty() || lista.find(c->ID) == lista.end())
     {
         return;
     }
@@ -123,6 +197,24 @@ void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
 namespace
 {
 constexpr int kTexturaRei = BITMAP_INTERFACE_EX_BEGIN + 59;
+constexpr int kTexturaGM = BITMAP_INTERFACE_EX_BEGIN + 57;
+constexpr int kTexturaStaff = BITMAP_INTERFACE_EX_BEGIN + 58;
+
+// Emblemas GM e Staff (Data/Interface/eminence_gm.ozt e eminence_staff.ozt, 256x256).
+bool Emblema(int tipo)
+{
+    static int estado[3] = {0, 0, 0};
+    if (tipo < 1 || tipo > 2)
+        return false;
+    if (estado[tipo] == 0)
+    {
+        estado[tipo] = LoadBitmap(tipo == 2 ? L"Interface\\eminence_staff.tga" : L"Interface\\eminence_gm.tga",
+                                  tipo == 2 ? kTexturaStaff : kTexturaGM, GL_LINEAR, GL_CLAMP_TO_EDGE, false)
+            ? 1
+            : -1;
+    }
+    return estado[tipo] == 1;
+}
 
 // Emblema "Rei da Arena" (Data/Interface/eminence_reidaarena.ozt). Sem o arquivo, fica o texto.
 bool EmblemaRei()
@@ -149,7 +241,7 @@ bool EhRei(const std::wstring& titulo)
 void Render()
 {
     auto& lista = Lista();
-    if (lista.empty() || g_pRenderText == nullptr)
+    if (g_pRenderText == nullptr)
     {
         return;
     }
@@ -164,7 +256,8 @@ void Render()
         }
 
         const auto it = lista.find(c->ID);
-        if (it == lista.end())
+        const int tipo = TipoEmblema(c);
+        if (it == lista.end() && tipo == 0)
         {
             continue;
         }
@@ -181,6 +274,20 @@ void Render()
         int x = 0, y = 0;
         CameraProjection::WorldToScreen(g_Camera, Position, &x, &y);
         if (x < -100 || y < -100 || x > (REFERENCE_WIDTH + 100) || y > (REFERENCE_HEIGHT + 100))
+        {
+            continue;
+        }
+
+        if (tipo != 0 && Emblema(tipo))
+        {
+            // emblema GM / Staff acima do nome, pulsando de leve
+            const float tamanho = 78.f + 4.f * static_cast<float>(std::sin(WorldTime * 0.004));
+            EnableAlphaTest();
+            RenderBitmap(tipo == 2 ? kTexturaStaff : kTexturaGM, static_cast<float>(x) - tamanho / 2.f,
+                         static_cast<float>(y) - tamanho + 10.f, tamanho, tamanho);
+            y -= static_cast<int>(tamanho) - 4; // titulo (Rei da Arena) vai para cima do emblema
+        }
+        if (it == lista.end())
         {
             continue;
         }
