@@ -102,7 +102,7 @@ jobs:
           key: ${{ steps.vcpkg_cache.outputs.cache-primary-key }}
 
       - name: Compilar
-        run: cmake --build out/build/eminence --config Release
+        run: cmake --build out/build/eminence --config Release -- -k 0
 
       - name: Juntar DLLs do Visual C++
         shell: pwsh

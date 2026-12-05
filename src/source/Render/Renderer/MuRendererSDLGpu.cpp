@@ -23,6 +23,9 @@
 #include <optional>
 #include <SDL3/SDL_gpu.h>
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #include <d3dcommon.h>
 #endif
