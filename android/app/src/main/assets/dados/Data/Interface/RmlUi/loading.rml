@@ -1,0 +1,12 @@
+<rml>
+<head>
+	<title>Loading</title>
+	<link type="text/rcss" href="loading.rcss"/>
+</head>
+<body>
+	<!-- Eminence MU: tela de carregamento propria (uma imagem so, tela cheia). -->
+	<div id="bg">
+		<img class="tile tile-full" src="../EminenceCarregando.jpg"/>
+	</div>
+</body>
+</rml>
