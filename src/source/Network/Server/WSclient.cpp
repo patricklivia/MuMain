@@ -5921,11 +5921,26 @@ BOOL ReceiveDieExpLarge(const BYTE* ReceiveBuffer, BOOL bEncrypted)
     {
     case eExperienceType_MaxLevelReached:
         // TODO: show message "You already reached maximum Level."
-        UI::Chat::PostSystem(L"You already reached maximum Level.", mu::ui::window::TYPE_SYSTEM_MESSAGE);
+        {
+            // Eminence: em portugues e no maximo uma vez a cada 60 segundos (antes repetia a cada monstro)
+            static DWORD ultimoAviso = 0;
+            if (ultimoAviso == 0 || timeGetTime() - ultimoAviso > 60000)
+            {
+                ultimoAviso = timeGetTime();
+                UI::Chat::PostSystem(L"Voc\u00EA j\u00E1 chegou ao level m\u00E1ximo.", mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
+        }
         return TRUE;
     case eExperienceType_MaxMasterLevelReached:
         // TODO: show message "You already reached maximum master Level."
-        UI::Chat::PostSystem(L"You already reached maximum master Level.", mu::ui::window::TYPE_SYSTEM_MESSAGE);
+        {
+            static DWORD ultimoAvisoMaster = 0;
+            if (ultimoAvisoMaster == 0 || timeGetTime() - ultimoAvisoMaster > 60000)
+            {
+                ultimoAvisoMaster = timeGetTime();
+                UI::Chat::PostSystem(L"Voc\u00EA j\u00E1 chegou ao master level m\u00E1ximo.", mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
+        }
         return TRUE;
     case eExperienceType_MonsterLevelTooLowForMasterExperience:
         // TODO: You need to kill stronger monsters to gain master experience.
