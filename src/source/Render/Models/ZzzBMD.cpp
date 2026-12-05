@@ -3504,7 +3504,6 @@ bool DecryptModulusBody(unsigned char* fileData, int fileSize, int& ptr)
 
 bool BMD::Open2(const wchar_t* DirName, const wchar_t* ModelFileName, bool bReAlloc)
 {
-    TitleSceneUI::Pulse();
     if (m_bCompletedAlloc)
     {
         if (!bReAlloc)
