@@ -537,6 +537,7 @@ static void LittleSantaLight(int type, vec3_t light)
 
 void Draw_RenderObject(const OBJECT* o, bool Translate, int Select, int ExtraMon, const ObjectGhost* ghost)
 {
+    bool eminenceRestante = false; // MSVC: corrente de else-if longa demais (C1061), dividida em duas
     DrawLook look = DrawLook::Of(*o);
     if (ghost != nullptr)
         look.alpha = ghost->alpha;
@@ -707,7 +708,6 @@ void Draw_RenderObject(const OBJECT* o, bool Translate, int Select, int ExtraMon
             }
         }
         else
-            bool eminenceRestante = false; // MSVC: corrente de else-if longa demais (C1061), dividida em duas
             if (o->Type == MODEL_BANSHEE)
             {
                 float fLumi = (sinf(WorldTime * 0.0015f) + 1.f) * 0.35f;
