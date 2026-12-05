@@ -188,10 +188,10 @@ void Render()
         if (EhRei(it->second) && EmblemaRei())
         {
             // emblema dourado com a caveira coroada, centrado acima do nome
-            constexpr float largura = 190.f;
-            constexpr float altura = largura * 174.f / 512.f;
+            constexpr float largura = 150.f;
+            constexpr float altura = largura / 2.f; // imagem 512x256 (potencia de 2), emblema na parte de baixo
             EnableAlphaTest();
-            RenderBitmap(kTexturaRei, static_cast<float>(x) - largura / 2.f, static_cast<float>(y) - altura + 8.f,
+            RenderBitmap(kTexturaRei, static_cast<float>(x) - largura / 2.f, static_cast<float>(y) - altura + 6.f,
                          largura, altura);
             continue;
         }
