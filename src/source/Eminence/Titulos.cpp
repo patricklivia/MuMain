@@ -83,9 +83,13 @@ void SpawnAuraEmblema(const OBJECT* o, int tipo)
     const bool staff = tipo == 2;
     const float pulso = 0.8f + 0.2f * static_cast<float>(std::sin(WorldTime * 0.005));
     if (staff)
+    {
         Vector(0.25f, 0.5f, 1.f, luz);
+    }
     else
+    {
         Vector(1.f, 0.25f, 0.1f, luz);
+    }
     CreateSprite(BITMAP_LIGHT, centro, 1.4f * pulso, luz, dono);
 
     // anel de 8 luzes girando em volta da cabeca
@@ -98,9 +102,13 @@ void SpawnAuraEmblema(const OBJECT* o, int tipo)
         ponto[1] += std::sin(ang) * 34.f;
         ponto[2] += 6.f * static_cast<float>(std::sin(WorldTime * 0.004 + i));
         if (staff)
+        {
             Vector(i % 2 ? 0.8f : 0.3f, i % 2 ? 0.85f : 0.6f, 1.f, luz); // azul e prata
+        }
         else
+        {
             Vector(1.f, i % 2 ? 0.75f : 0.2f, i % 2 ? 0.25f : 0.1f, luz); // vermelho e ouro
+        }
         CreateSprite(BITMAP_LIGHT, ponto, 0.5f * pulso, luz, dono);
         CreateSprite(BITMAP_SHINY + 1, ponto, 0.3f * pulso, luz, dono, static_cast<float>(Random::Rand() % 360));
     }
