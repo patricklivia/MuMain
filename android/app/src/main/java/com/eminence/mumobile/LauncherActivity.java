@@ -744,8 +744,48 @@ public class LauncherActivity extends Activity {
             status.setText("Não consegui gravar config.ini: " + error.getMessage());
             return;
         }
+        copyBundledData("dados", gameDir());
         startActivity(new Intent(this, GameActivity.class));
         finish();
+    }
+
+    /** Files that ship inside the app (assets/dados) go over the game folder, so small art can
+     *  arrive with an app update without a new data package. */
+    private void copyBundledData(String assetPath, File target) {
+        try {
+            String[] children = getAssets().list(assetPath);
+            if (children == null || children.length == 0) {
+                try (InputStream in = getAssets().open(assetPath)) {
+                    byte[] data = readAll(in);
+                    if (target.isFile() && target.length() == data.length) {
+                        return;
+                    }
+                    File parent = target.getParentFile();
+                    if (parent != null) {
+                        parent.mkdirs();
+                    }
+                    try (OutputStream out = new FileOutputStream(target)) {
+                        out.write(data);
+                    }
+                }
+                return;
+            }
+            for (String child : children) {
+                copyBundledData(assetPath + "/" + child, new File(target, child));
+            }
+        } catch (IOException ignored) {
+            // the game still runs without the extra art
+        }
+    }
+
+    private static byte[] readAll(InputStream in) throws IOException {
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        byte[] chunk = new byte[64 * 1024];
+        int read;
+        while ((read = in.read(chunk)) > 0) {
+            buffer.write(chunk, 0, read);
+        }
+        return buffer.toByteArray();
     }
 
     /** Counts the compressed bytes read, for the install progress bar. */
