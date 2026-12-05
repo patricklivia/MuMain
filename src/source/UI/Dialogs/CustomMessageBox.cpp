@@ -25,6 +25,7 @@
 #include "Core/Utilities/StringUtils.h"
 #include "UI/Scaling/UITransform.h"
 #include "Render/Text/CUIRenderText.h"
+#include "Eminence/Saida.h"
 
 extern int DeleteIndex;
 extern int AppointStatus;
@@ -353,26 +354,29 @@ void mu::ui::window::ShowSystemMenuDialog()
     btnGameOver.label = I18N::Game::ExitGame;
     btnGameOver.onClick = []
     {
-        g_ErrorReport.Write(L"> Menu - Exit game. ");
-        g_ErrorReport.WriteCurrentTime();
-
-        SaveOptions();
-        SaveMacro(L"Data\\Macro.txt");
-
-        if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+        Eminence::Saida::Agendar(L"Saindo do jogo", []
         {
-            g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_ERROR_MESSAGE);
-        }
-        else
-        {
-            MUHelper::g_MuHelper.TriggerStop();
-            LogOut = true;
-            SocketClient->ToGameServer()->SendLogOut(LogOutType::CloseGame);
-            PostMessage(g_hWnd, WM_CLOSE, 0, 0);
-            g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 0");
-        }
+            g_ErrorReport.Write(L"> Menu - Exit game. ");
+            g_ErrorReport.WriteCurrentTime();
 
-        if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+            SaveOptions();
+            SaveMacro(L"Data\\Macro.txt");
+
+            if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+            {
+                g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_ERROR_MESSAGE);
+            }
+            else
+            {
+                MUHelper::g_MuHelper.TriggerStop();
+                LogOut = true;
+                SocketClient->ToGameServer()->SendLogOut(LogOutType::CloseGame);
+                PostMessage(g_hWnd, WM_CLOSE, 0, 0);
+                g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 0");
+            }
+
+            if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+        });
     };
     cfg.buttons.push_back(std::move(btnGameOver));
 
@@ -380,30 +384,33 @@ void mu::ui::window::ShowSystemMenuDialog()
     btnChooseServer.label = I18N::Game::SelectServer;
     btnChooseServer.onClick = []
     {
-        View_End_Result = false;
-        Suc_Or_Fail = -1;
-        M34CryWolf1st::CryWolfMVPInit();
-
-        g_ErrorReport.Write(L"> Menu - Join another server. ");
-        g_ErrorReport.WriteCurrentTime();
-
-        SaveOptions();
-        SaveMacro(L"Data\\Macro.txt");
-
-        if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+        Eminence::Saida::Agendar(L"Voltando para a escolha de servidor", []
         {
-            g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_ERROR_MESSAGE);
-        }
-        else
-        {
-            MUHelper::g_MuHelper.TriggerStop();
-            g_pNewUIMng->ResetActiveUIObj();
-            LogOut = true;
-            SocketClient->ToGameServer()->SendLogOut(LogOutType::BackToServerSelection);
-            g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 2");
-        }
+            View_End_Result = false;
+            Suc_Or_Fail = -1;
+            M34CryWolf1st::CryWolfMVPInit();
 
-        if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+            g_ErrorReport.Write(L"> Menu - Join another server. ");
+            g_ErrorReport.WriteCurrentTime();
+
+            SaveOptions();
+            SaveMacro(L"Data\\Macro.txt");
+
+            if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+            {
+                g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_ERROR_MESSAGE);
+            }
+            else
+            {
+                MUHelper::g_MuHelper.TriggerStop();
+                g_pNewUIMng->ResetActiveUIObj();
+                LogOut = true;
+                SocketClient->ToGameServer()->SendLogOut(LogOutType::BackToServerSelection);
+                g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 2");
+            }
+
+            if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+        });
     };
     cfg.buttons.push_back(std::move(btnChooseServer));
 
@@ -411,30 +418,33 @@ void mu::ui::window::ShowSystemMenuDialog()
     btnChooseCharacter.label = I18N::Game::SwitchCharacter;
     btnChooseCharacter.onClick = []
     {
-        View_End_Result = false;
-        Suc_Or_Fail = -1;
-        M34CryWolf1st::CryWolfMVPInit();
-
-        g_ErrorReport.Write(L"> Menu - Join with another character. ");
-        g_ErrorReport.WriteCurrentTime();
-
-        SaveOptions();
-        SaveMacro(L"Data\\Macro.txt");
-
-        if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+        Eminence::Saida::Agendar(L"Voltando para a escolha de personagem", []
         {
-            g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_SYSTEM_MESSAGE);
-        }
-        else
-        {
-            MUHelper::g_MuHelper.TriggerStop();
-            g_pNewUIMng->ResetActiveUIObj();
-            LogOut = true;
-            SocketClient->ToGameServer()->SendLogOut(LogOutType::BackToCharacterSelection);
-            g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 1");
-        }
+            View_End_Result = false;
+            Suc_Or_Fail = -1;
+            M34CryWolf1st::CryWolfMVPInit();
 
-        if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+            g_ErrorReport.Write(L"> Menu - Join with another character. ");
+            g_ErrorReport.WriteCurrentTime();
+
+            SaveOptions();
+            SaveMacro(L"Data\\Macro.txt");
+
+            if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_MIXINVENTORY))
+            {
+                g_pSystemLogBox->AddText(I18N::Game::ExitGameAfterClosingTheChaosInterface, mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
+            else
+            {
+                MUHelper::g_MuHelper.TriggerStop();
+                g_pNewUIMng->ResetActiveUIObj();
+                LogOut = true;
+                SocketClient->ToGameServer()->SendLogOut(LogOutType::BackToCharacterSelection);
+                g_ConsoleDebug->Write(MCD_SEND, L"0xF1 [SendRequestLogOut] 1");
+            }
+
+            if (!Hero->PK) g_pNewUIHotKey->SetStateGameOver(true);
+        });
     };
     cfg.buttons.push_back(std::move(btnChooseCharacter));
 
