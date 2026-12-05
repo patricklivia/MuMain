@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Eminence/Texto.h"
 #include "MoveCommandData.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
@@ -62,9 +63,9 @@ bool CMoveCommandData::Create(const std::wstring& filename)
         pMoveInfoData->_ReqInfo.iReqLevel = moveReqInfo.iReqLevel;
         pMoveInfoData->_ReqInfo.iReqZen = moveReqInfo.iReqZen;
         pMoveInfoData->_ReqInfo.m_iReqMaxLevel = moveReqInfo.m_iReqMaxLevel;
-        CMultiLanguage::ConvertFromUtf8(pMoveInfoData->_ReqInfo.szMainMapName, moveReqInfo.szMainMapName,
+        Eminence::Texto::ConverterArquivo(pMoveInfoData->_ReqInfo.szMainMapName, moveReqInfo.szMainMapName,
                                         sizeof moveReqInfo.szMainMapName);
-        CMultiLanguage::ConvertFromUtf8(pMoveInfoData->_ReqInfo.szSubMapName, moveReqInfo.szSubMapName,
+        Eminence::Texto::ConverterArquivo(pMoveInfoData->_ReqInfo.szSubMapName, moveReqInfo.szSubMapName,
                                         sizeof moveReqInfo.szSubMapName);
 
         m_listMoveInfoData.push_back(pMoveInfoData);
