@@ -3,6 +3,7 @@
 //*****************************************************************************
 
 #include "stdafx.h"
+#include <chrono>
 #include "TitleSceneUI.h"
 
 #include "Core/Input/Input.h"
@@ -143,8 +144,30 @@ void TitleSceneUI::ReleaseSceneUI()
     s_view.Release();
 }
 
+namespace
+{
+DWORD s_lastNow = 0;
+DWORD s_lastTotal = 1;
+bool s_inRender = false;
+std::chrono::steady_clock::time_point s_lastFrame{};
+} // namespace
+
+void TitleSceneUI::Pulse()
+{
+    if (s_asprTitle == nullptr || s_inRender)
+        return;
+    const auto now = std::chrono::steady_clock::now();
+    if (now - s_lastFrame < std::chrono::milliseconds(33))
+        return;
+    RenderSceneUI(nullptr, s_lastNow, s_lastTotal);
+}
+
 void TitleSceneUI::RenderSceneUI(HDC hDC, DWORD dwNow, DWORD dwTotal)
 {
+    s_inRender = true;
+    s_lastNow = dwNow;
+    s_lastTotal = dwTotal;
+    s_lastFrame = std::chrono::steady_clock::now();
     // Each loading update gets its own frame so the progress bar is visible.
     // When called inside the game loop, temporarily close the caller frame,
     // present this loading update, then reopen the caller frame.
@@ -191,4 +214,5 @@ void TitleSceneUI::RenderSceneUI(HDC hDC, DWORD dwNow, DWORD dwTotal)
     {
         mu::GetRenderer().BeginFrame();
     }
+    s_inRender = false;
 }

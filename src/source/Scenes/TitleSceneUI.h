@@ -14,4 +14,8 @@ namespace TitleSceneUI
     void CreateSceneUI();
     void ReleaseSceneUI();
     void RenderSceneUI(HDC hDC, DWORD dwNow, DWORD dwTotal);
+    // Eminence: enquanto a tela de carregamento esta aberta, desenha um quadro novo a cada ~33 ms
+    // (chamado de dentro do carregamento de texturas e modelos), para as brasas e a luz se mexerem
+    // em vez de a tela ficar parada entre um passo da barra e o outro.
+    void Pulse();
 }

@@ -123,6 +123,18 @@ void SyncProgressView(MessageBoxView& view, const type_vector_msgdata& messages,
 // A click on the OK button RmlUi reported, sent as the box's OK event.
 bool TakeMatchResultOk(MessageBoxView& view, CMessageBoxBase* box)
 {
+    // Eminence: depois do evento o jogador e levado para fora e o resultado e apagado; a caixa
+    // ficava vazia e presa na tela. Sem resultado, ela se fecha sozinha.
+    if (view.IsShown())
+    {
+        std::vector<MatchResultLine> results;
+        matchEvent::CollectResult(results);
+        if (results.empty())
+        {
+            g_MessageBox->SendEvent(box, MSGBOX_EVENT_DESTROY);
+            return true;
+        }
+    }
     if (!view.IsShown() || view.TakePressedButton() != 0)
         return false;
     g_MessageBox->SendEvent(box, MSGBOX_EVENT_USER_COMMON_OK);

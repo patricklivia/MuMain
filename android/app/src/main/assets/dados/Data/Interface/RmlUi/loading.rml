@@ -2,6 +2,7 @@
 <head>
 	<title>Loading</title>
 	<link type="text/rcss" href="loading.rcss"/>
+	<link type="text/rcss" href="eminence_brasas.rcss"/>
 </head>
 <body>
 	<!-- Eminence MU: tela de carregamento viva. A arte respira devagar, a luz vermelha pulsa como fogo
