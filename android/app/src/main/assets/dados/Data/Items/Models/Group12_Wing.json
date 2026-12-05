@@ -1,0 +1,2969 @@
+{
+  "formatVersion": 1,
+  "group": 12,
+  "models": [
+    {
+      "number": 0,
+      "file": "Data/Item/Wing01.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 1,
+      "file": "Data/Item/Wing02.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 2,
+      "file": "Data/Item/Wing03.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 3,
+      "file": "Data/Item/Wing04.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.45
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 4,
+      "file": "Data/Item/Wing05.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.4
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "itemEffect": "wingsOfSoul"
+    },
+    {
+      "number": 5,
+      "file": "Data/Item/Wing06.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "itemEffect": "wingsOfDragon"
+    },
+    {
+      "number": 6,
+      "file": "Data/Item/Wing07.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.55
+        ],
+        "scale": 0.0015
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "wingsOfDarkness",
+      "itemEffect": "wingsOfDarkness"
+    },
+    {
+      "number": 7,
+      "file": "Data/Item/Gem01.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.015
+        ],
+        "rotation": [
+          270,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 8,
+      "file": "Data/Item/Gem02.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.02
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "file": "Data/Item/Gem03.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.02
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "file": "Data/Item/Gem04.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.02
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "file": "Data/Item/Gem05.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.02
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 12,
+      "model": "skillCrystal",
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 13,
+      "file": "Data/Item/Gem07.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 14,
+      "file": "Data/Item/Gem08.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9,
+        "color": "blue"
+      }
+    },
+    {
+      "number": 15,
+      "model": "jewelOfChaos",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 16,
+      "file": "Data/Item/Gem10.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 17,
+      "file": "Data/Item/Gem11.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 18,
+      "file": "Data/Item/Gem12.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 19,
+      "file": "Data/Item/Gem13.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.75
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 20,
+      "file": "Data/Item/Gem14.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 22,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 23,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 24,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 30,
+      "model": "jewelOfBless",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.8
+        ],
+        "scale": 0.004
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 31,
+      "model": "jewelOfSoul",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.8
+        ],
+        "scale": 0.004
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 32,
+      "file": "Data/Item/giftbox_r.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          -0.05
+        ],
+        "scale": 0.001
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "number": 33,
+      "file": "Data/Item/giftbox_g.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          -0.05
+        ],
+        "scale": 0.001
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "number": 34,
+      "file": "Data/Item/giftbox_b.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          -0.05
+        ],
+        "scale": 0.001
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "number": 35,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 36,
+      "file": "Data/Item/wing08.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "wingOfStorm",
+      "itemEffect": "wingOfStorm"
+    },
+    {
+      "number": 37,
+      "file": "Data/Item/wing09.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          0.05
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "itemEffect": "wingOfEternal"
+    },
+    {
+      "number": 38,
+      "file": "Data/Item/wing10.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          0.05
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "itemEffect": "wingOfIllusion"
+    },
+    {
+      "number": 39,
+      "file": "Data/Item/wing11.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          0.08
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "wingOfRuin",
+      "itemEffect": "wingOfRuin"
+    },
+    {
+      "number": 40,
+      "file": "Data/Item/DarkLordRobe02.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          0.05
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "capeOfEmperor"
+    },
+    {
+      "number": 41,
+      "file": "Data/Item/Wing42.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 42,
+      "file": "Data/Item/Wing43.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "offset": [
+          0,
+          0.05
+        ],
+        "rotation": [
+          270,
+          0,
+          2
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "wingsOfDespair"
+    },
+    {
+      "number": 43,
+      "file": "Data/Item/Wing44.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "wingOfDimension",
+      "itemEffect": "wingOfDimension"
+    },
+    {
+      "number": 44,
+      "model": "skillCrystal",
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.015
+        ],
+        "rotation": [
+          270,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 45,
+      "model": "skillCrystal",
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.015
+        ],
+        "rotation": [
+          270,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 46,
+      "model": "skillCrystal",
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.015
+        ],
+        "rotation": [
+          270,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 47,
+      "model": "skillCrystal",
+      "inventory": {
+        "offset": [
+          0.005,
+          -0.015
+        ],
+        "rotation": [
+          270,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 9
+      }
+    },
+    {
+      "number": 48,
+      "model": "darkLordScroll",
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "itemEffect": "darkLordScroll"
+    },
+    {
+      "number": 49,
+      "model": "capeOfFighter",
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0.015,
+          0.01
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "level": 0,
+        "excellent": false
+      }
+    },
+    {
+      "number": 50,
+      "file": "Data/Item/Wing51.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0,
+          0.15
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "level": 0,
+        "excellent": false
+      },
+      "renderStyle": "capeOfEmperor"
+    },
+    {
+      "number": 60,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 61,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 62,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 63,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 64,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 65,
+      "model": "socketSeed",
+      "inventory": {
+        "rotation": [
+          10,
+          -10,
+          10
+        ],
+        "scale": 0.0022
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeed"
+    },
+    {
+      "number": 70,
+      "file": "Data/Item/s30_sphere_body01.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 71,
+      "file": "Data/Item/s30_sphere_body02.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 72,
+      "file": "Data/Item/s30_sphere_body03.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 73,
+      "file": "Data/Item/s30_sphere_body04.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 74,
+      "file": "Data/Item/s30_sphere_body05.bmd",
+      "textureFolders": [
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "number": 100,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 101,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 102,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 103,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 104,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 105,
+      "model": "seedSphere1",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 106,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 107,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 108,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 109,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 110,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 111,
+      "model": "seedSphere2",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 112,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 113,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 114,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 115,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 116,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 117,
+      "model": "seedSphere3",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 118,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 119,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 120,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 121,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 122,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 123,
+      "model": "seedSphere4",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 124,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 125,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 126,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 127,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 128,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 129,
+      "model": "seedSphere5",
+      "inventory": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.0017
+      },
+      "ground": {
+        "scale": 0.6
+      },
+      "glow": {
+        "level": 0
+      },
+      "renderStyle": "socketSeedSphere"
+    },
+    {
+      "number": 130,
+      "model": "capeOfLord",
+      "inventory": {
+        "scale": 0.0012
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "excellent": false
+      },
+      "renderStyle": "smallCapeOfLord"
+    },
+    {
+      "number": 131,
+      "file": "Data/Item/Ingameshop/alice1wing.bmd",
+      "textureFolders": [
+        "Item/Ingameshop"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "excellent": false
+      }
+    },
+    {
+      "number": 132,
+      "file": "Data/Item/Ingameshop/elf_wing.bmd",
+      "textureFolders": [
+        "Item/Ingameshop"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "excellent": false
+      }
+    },
+    {
+      "number": 133,
+      "file": "Data/Item/Ingameshop/angel_wing.bmd",
+      "textureFolders": [
+        "Item/Ingameshop"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "excellent": false
+      }
+    },
+    {
+      "number": 134,
+      "file": "Data/Item/Ingameshop/devil_wing.bmd",
+      "textureFolders": [
+        "Item/Ingameshop"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "excellent": false
+      }
+    },
+    {
+      "number": 135,
+      "model": "capeOfFighter",
+      "inventory": {
+        "offset": [
+          0.005,
+          0.05
+        ],
+        "scale": 0.0012
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "cloth": true,
+      "glow": {
+        "excellent": false
+      }
+    },
+    {
+      "number": 136,
+      "model": "jewelOfLife",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "offset": [
+          0,
+          -0.025
+        ],
+        "scale": 0.0035
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 137,
+      "model": "jewelOfCreation",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ]
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 138,
+      "model": "jewelOfGuardian",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "offset": [
+          0,
+          0.05
+        ],
+        "scale": 0.0036
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 139,
+      "model": "gemstone",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "rotation": [
+          270,
+          90,
+          0
+        ],
+        "scale": 0.0035
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 140,
+      "model": "jewelOfHarmony",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "scale": 0.005
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 141,
+      "model": "jewelOfChaos",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "offset": [
+          0,
+          0.025
+        ],
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 8
+      }
+    },
+    {
+      "number": 142,
+      "model": "lowerRefiningStone",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "offset": [
+          -0.05,
+          0
+        ],
+        "rotation": [
+          270,
+          -10,
+          -45
+        ],
+        "scale": 0.003
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 143,
+      "model": "higherRefiningStone",
+      "inventory": {
+        "anchor": [
+          0.55,
+          0.82
+        ],
+        "offset": [
+          -0.05,
+          0
+        ],
+        "rotation": [
+          270,
+          -10,
+          -45
+        ],
+        "scale": 0.004
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "level": 0
+      }
+    },
+    {
+      "number": 200,
+      "file": "Data/Eminence/celestial/wing/WingCelestial.bmd",
+      "textureFolders": [
+        "Eminence/celestial/wing",
+        "Eminence/celestial/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 201,
+      "file": "Data/Eminence/necromancer/armas/wingDarkPurple.bmd",
+      "textureFolders": [
+        "Eminence/necromancer/armas",
+        "Eminence/necromancer/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 202,
+      "file": "Data/Eminence/fableblackwhite/wing172/wing172.bmd",
+      "textureFolders": [
+        "Eminence/fableblackwhite/wing172",
+        "Eminence/fableblackwhite/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 203,
+      "file": "Data/Eminence/wingwarwhiteblue/asa/WingofWhitBlue.bmd",
+      "textureFolders": [
+        "Eminence/wingwarwhiteblue/asa",
+        "Eminence/wingwarwhiteblue/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 204,
+      "file": "Data/Eminence/wingofwargoldblack/asa/Wing208.bmd",
+      "textureFolders": [
+        "Eminence/wingofwargoldblack/asa",
+        "Eminence/wingofwargoldblack/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 205,
+      "file": "Data/Eminence/titaniumblue/wing/wing158.bmd",
+      "textureFolders": [
+        "Eminence/titaniumblue/wing",
+        "Eminence/titaniumblue/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 206,
+      "file": "Data/Eminence/titaniumblue/capa/wing180.bmd",
+      "textureFolders": [
+        "Eminence/titaniumblue/capa",
+        "Eminence/titaniumblue/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 207,
+      "file": "Data/Eminence/white/wingwhite/Wing200.bmd",
+      "textureFolders": [
+        "Eminence/white/wingwhite",
+        "Eminence/white/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 208,
+      "file": "Data/Eminence/peste-negra-rlk/asa/wing200.bmd",
+      "textureFolders": [
+        "Eminence/peste-negra-rlk/asa",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 209,
+      "file": "Data/Eminence/archangel/asa/wing334.bmd",
+      "textureFolders": [
+        "Eminence/archangel/asa",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 210,
+      "file": "Data/Eminence/blackpumpkin/asa/BPWing.bmd",
+      "textureFolders": [
+        "Eminence/blackpumpkin/asa",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 211,
+      "file": "Data/Eminence/ninja/asa/Wing205.bmd",
+      "textureFolders": [
+        "Eminence/ninja/asa",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 212,
+      "file": "Data/Eminence/legacy/asa/wing511.bmd",
+      "textureFolders": [
+        "Eminence/legacy/asa",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 220,
+      "file": "Data/Eminence/capas/glory/Wing427.bmd",
+      "textureFolders": [
+        "Eminence/capas/glory"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 221,
+      "file": "Data/Eminence/capas/aniversary/Wing424.bmd",
+      "textureFolders": [
+        "Eminence/capas/aniversary"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 240,
+      "file": "Data/Eminence/mustation/skull/asa/Wing.bmd",
+      "textureFolders": [
+        "Eminence/mustation/skull/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 241,
+      "file": "Data/Eminence/mustation/knight-love/asa/wing163.bmd",
+      "textureFolders": [
+        "Eminence/mustation/knight-love/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 242,
+      "file": "Data/Eminence/mustation/poseidon/asa/wing215.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 243,
+      "file": "Data/Eminence/mustation/diamond/asa/wingdiamond.bmd",
+      "textureFolders": [
+        "Eminence/mustation/diamond/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 244,
+      "file": "Data/Eminence/mustation/supreme/asa/Wing51.bmd",
+      "textureFolders": [
+        "Eminence/mustation/supreme/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 245,
+      "file": "Data/Eminence/mustation/vamp/asa/wing200.bmd",
+      "textureFolders": [
+        "Eminence/mustation/vamp/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 246,
+      "file": "Data/Eminence/mustation/kronus-2-0/asa/wing225.bmd",
+      "textureFolders": [
+        "Eminence/mustation/kronus-2-0/asa"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 247,
+      "file": "Data/Eminence/natal/black-xmas/asa-12-247/wing196.bmd",
+      "textureFolders": [
+        "Eminence/natal/black-xmas/asa-12-247",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 248,
+      "file": "Data/Eminence/natal/christmas-black/asa-12-248/wing350.bmd",
+      "textureFolders": [
+        "Eminence/natal/christmas-black/asa-12-248",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 249,
+      "file": "Data/Eminence/natal/christmas-black/asa-12-249/wing351.bmd",
+      "textureFolders": [
+        "Eminence/natal/christmas-black/asa-12-249",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 250,
+      "file": "Data/Eminence/natal/poison/asa-12-250/wing289.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/asa-12-250",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 251,
+      "file": "Data/Eminence/natal/poison/asa-12-251/wing290.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/asa-12-251",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 252,
+      "file": "Data/Eminence/natal/ancestral/asa-12-252/wing281.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/asa-12-252",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 253,
+      "file": "Data/Eminence/natal/ancestral/asa-12-253/wing282.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/asa-12-253",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 254,
+      "file": "Data/Eminence/natal/ancestral/asa-12-254/wing283.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/asa-12-254",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    }
+  ]
+}
