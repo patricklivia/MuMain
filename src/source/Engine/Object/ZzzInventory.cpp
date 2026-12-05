@@ -2,6 +2,8 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Eminence/PesteEminence.h"
+#include "Engine/Object/ZzzOpenData.h"
 #include "UI/Placement/WindowPlacement.h"
 #include "UI/Core/UIManager.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -3169,7 +3171,20 @@ void RenderObjectScreen(int Type, int ItemLevel, int excellentFlags, int ancient
 
     Type = Render::Items::Display::GetDrawnModel(Type, Level);
 
-    const Render::Items::Display::InventoryDisplay display = Render::Items::Display::GetInventoryDisplay(Type);
+    Render::Items::Display::InventoryDisplay display = Render::Items::Display::GetInventoryDisplay(Type);
+    // Eminence: Chifre de Fenrir +1 a +7 mostra a montaria nova no inventario, no lugar do chifre.
+    if (Type == Data::Items::ToModelSlot(ITEM_HORN_OF_FENRIR) && Level >= 1 && Level <= 7)
+    {
+        const int montaria = EminenceMountModel(-1, Level);
+        if (montaria >= 0)
+        {
+            Type = montaria;
+            display.rotation = {270.f, 40.f, 0.f};
+            display.scale = Eminence::Ajustes::GetMontaria(Level).icone;
+            display.bodyHeight = 0.f;
+            display.offset = {0.f, -0.06f, 0.f};
+        }
+    }
     vec3_t angle = {display.rotation[0], display.rotation[1], display.rotation[2]};
 
     // Gamble items turn slowly, and every item turns while the mouse is on it.

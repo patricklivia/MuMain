@@ -51,6 +51,7 @@
 #include "Core/Utilities/FrameProfiler.h"
 #include "Core/Utilities/Benchmark/BenchRecorder.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_vulkan.h>
 #include "Render/Models/ZzzBMD.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
@@ -2162,7 +2163,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     const SDL_WindowFlags windowFlags = Core::Platform::BuildSDLWindowFlags(g_bUseWindowMode != TRUE, false);
 
     g_sdlWindow =
-        SDL_CreateWindow("MU Online", static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), windowFlags);
+        SDL_CreateWindow("Eminence MU", static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), windowFlags);
     if (!g_sdlWindow)
     {
         g_ErrorReport.Write(L"> SDL_CreateWindow failed.\r\n");
@@ -2196,15 +2197,126 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     const FontSizes initialFontSizes = CalculateFontSizes();
     // Before Init, so the pipelines are built once, with the sample count of the configured look.
     MuSetAntialiasingActive(Render::Look::PresetFeatures(GameConfig::GetInstance().GetLook()).antialiasing);
-    if (!mu::InitSDLGpuRenderer(g_sdlWindow, selectedFontFamily, renderBackend,
-                                static_cast<float>(initialFontSizes.normal),
-                                static_cast<float>(initialFontSizes.big),
-                                static_cast<float>(initialFontSizes.fixed)))
+    // Eminence: tenta a placa de video (Vulkan, depois DirectX 12) e, se nada funcionar,
+    // desenha pelo processador (lavapipe da pasta "leve"), para o jogo abrir em qualquer PC.
+    auto tryRenderer = [&](const std::string& backend) {
+        const bool ok = mu::InitSDLGpuRenderer(g_sdlWindow, selectedFontFamily, backend,
+                                               static_cast<float>(initialFontSizes.normal),
+                                               static_cast<float>(initialFontSizes.big),
+                                               static_cast<float>(initialFontSizes.fixed));
+        if (!ok)
+        {
+            const std::wstring err = L"SDL_gpu (" + std::wstring(backend.begin(), backend.end()) + L") falhou: " +
+                                     Utf8ToWide(SDL_GetError()) + L"\r\n";
+            g_ErrorReport.Write(err.c_str());
+        }
+        return ok;
+    };
+    // Eminence: ordem de video
+    //  1) placa (o que estiver no config, depois DirectX 12 e Vulkan);
+    //  2) DirectX 12 compativel (placas Intel antigas, shaders montados na hora);
+    //  3) modo leve: o jogo abre de novo num processo novo, desenhando pelo processador (lavapipe da pasta
+    //     "leve", pela ponte leve\eminence-vk.dll que funciona mesmo como administrador).
+    // Se na ultima vez o jogo fechou sozinho logo depois de abrir pela placa, desta vez pula a placa.
+    wchar_t exePathLeve[MAX_PATH] = {};
+    GetModuleFileNameW(nullptr, exePathLeve, MAX_PATH);
+    std::wstring dirLeve(exePathLeve);
+    dirLeve = dirLeve.substr(0, dirLeve.find_last_of(L"\\/"));
+    const std::wstring leve = dirLeve + L"\\leve";
+    const std::wstring marcaAbrindo = dirLeve + L"\\eminence-abrindo.txt";
+    wchar_t leveEnv[8] = {};
+    const bool filhoLeve = GetEnvironmentVariableW(L"EMINENCE_LEVE", leveEnv, 8) > 0;
+    const bool forcaLeve = renderBackend == "leve";
+    const bool fechouAntes = !filhoLeve && GetFileAttributesW(marcaAbrindo.c_str()) != INVALID_FILE_ATTRIBUTES;
+    if (fechouAntes)
+    {
+        DeleteFileW(marcaAbrindo.c_str());
+        g_ErrorReport.Write(L"Eminence: o jogo fechou sozinho na ultima vez; abrindo direto no modo leve.\r\n");
+    }
+    bool rendererReady = false;
+    if (filhoLeve)
+    {
+        {
+            g_ErrorReport.Write(L"Eminence: modo leve (video pelo processador).\r\n");
+            SetDllDirectoryW(leve.c_str());
+            const std::wstring ponte = leve + L"\\eminence-vk.dll";
+            const std::wstring loader = GetFileAttributesW(ponte.c_str()) != INVALID_FILE_ATTRIBUTES ? ponte : leve + L"\\vulkan-1.dll";
+            SDL_Vulkan_UnloadLibrary();
+            SDL_SetHint(SDL_HINT_VULKAN_LIBRARY, WideToUtf8(loader).c_str());
+            rendererReady = tryRenderer("vulkan");
+        }
+    }
+    else if (!forcaLeve && !fechouAntes)
+    {
+        // marca "abrindo": se o jogo cair nos primeiros 25 segundos, na proxima vez vai direto no modo leve
+        if (HANDLE h = CreateFileW(marcaAbrindo.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+            h != INVALID_HANDLE_VALUE)
+        {
+            CloseHandle(h);
+        }
+        rendererReady = tryRenderer(renderBackend);
+        if (!rendererReady && renderBackend != "direct3d12")
+        {
+            rendererReady = tryRenderer("direct3d12");
+        }
+        if (!rendererReady && renderBackend != "vulkan")
+        {
+            rendererReady = tryRenderer("vulkan");
+        }
+        if (rendererReady)
+        {
+            static std::wstring s_marca;
+            s_marca = marcaAbrindo;
+            // fechar o jogo normalmente tambem tira a marca (so um fechamento por erro deixa ela)
+            std::atexit([] { DeleteFileW(s_marca.c_str()); });
+            CreateThread(nullptr, 0, [](LPVOID) -> DWORD {
+                Sleep(25000);
+                DeleteFileW(s_marca.c_str());
+                return 0;
+            }, nullptr, 0, nullptr);
+        }
+        else
+        {
+            DeleteFileW(marcaAbrindo.c_str());
+        }
+    }
+    if (!rendererReady && !filhoLeve)
+    {
+        // A placa nao serve: abre o jogo de novo num processo novo, ja configurado para o modo leve
+        // (no mesmo processo o Vulkan do Windows ja ficou carregado e atrapalha).
+        const std::wstring icd = leve + L"\\lvp_icd.json";
+        if (GetFileAttributesW(icd.c_str()) != INVALID_FILE_ATTRIBUTES)
+        {
+            SetEnvironmentVariableW(L"EMINENCE_LEVE", L"1");
+            SetEnvironmentVariableW(L"VK_DRIVER_FILES", icd.c_str());
+            SetEnvironmentVariableW(L"VK_ICD_FILENAMES", icd.c_str());
+            STARTUPINFOW si = {};
+            si.cb = sizeof(si);
+            PROCESS_INFORMATION pi = {};
+            std::wstring cmd = GetCommandLineW();
+            if (CreateProcessW(exePathLeve, cmd.data(), nullptr, nullptr, FALSE, 0, nullptr, dirLeve.c_str(), &si, &pi))
+            {
+                g_ErrorReport.Write(L"Eminence: placa sem suporte, abrindo de novo no modo leve.\r\n");
+                CloseHandle(pi.hThread);
+                ShutdownRendererWindow();
+                // espera o jogo novo para o launcher continuar vigiando e receber o codigo de saida dele
+                WaitForSingleObject(pi.hProcess, INFINITE);
+                DWORD codigo = 0;
+                GetExitCodeProcess(pi.hProcess, &codigo);
+                CloseHandle(pi.hProcess);
+                ExitProcess(codigo);
+            }
+        }
+    }
+    if (!rendererReady)
     {
         g_ErrorReport.Write(L"SDL_gpu renderer init failed.\r\n");
+        const std::wstring detail = std::wstring(L"Nao foi possivel iniciar o video do jogo.\n\n"
+                                                 L"1) Atualize o driver da placa de video.\n"
+                                                 L"2) No launcher, abra OPCOES e marque \"Modo leve\".\n\n"
+                                                 L"Detalhe: ") + Utf8ToWide(SDL_GetError());
         ShutdownRendererWindow();
-        MessageBox(nullptr, I18N::Game::InstallTheLatestGraphicsCardDriver, L"SDL_gpu Renderer Error.",
-                   MB_OK | MB_ICONEXCLAMATION);
+        MessageBox(nullptr, detail.c_str(), L"Eminence MU - erro de video", MB_OK | MB_ICONEXCLAMATION);
         return FALSE;
     }
 

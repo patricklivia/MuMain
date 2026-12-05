@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "World/MapInfra/MapManager.h"
 #include "World/MapInfra/MapObjectSounds.h"
+#include "Eminence/Natal.h"
 #include "Audio/SoundLoads.h"
 #include "Camera/CameraMove.h"
 #include "GameLogic/Events/Cinematic/CDirection.h"
@@ -729,76 +730,86 @@ void CMapManager::Load() // OK
 
     if (this->WorldActive == 0)
     {
+        // Eminence: em dezembro a Lorencia usa os modelos enfeitados (Data/Object142)
+        const bool natal = Eminence::Natal::LorenciaAtiva();
+        const wchar_t* pastaNatal = natal ? L"Data\\Object142\\" : L"Data\\Object1\\";
         for (i = 0; i < 13; i++)
-            gLoadData.AccessModel(MODEL_TREE01 + i, L"Data\\Object1\\", L"Tree", i + 1);
+            gLoadData.AccessModel(MODEL_TREE01 + i, pastaNatal, L"Tree", i + 1);
         for (i = 0; i < 8; i++)
-            gLoadData.AccessModel(MODEL_GRASS01 + i, L"Data\\Object1\\", L"Grass", i + 1);
+            gLoadData.AccessModel(MODEL_GRASS01 + i, pastaNatal, L"Grass", i + 1);
         for (i = 0; i < 5; i++)
-            gLoadData.AccessModel(MODEL_STONE01 + i, L"Data\\Object1\\", L"Stone", i + 1);
+            gLoadData.AccessModel(MODEL_STONE01 + i, pastaNatal, L"Stone", i + 1);
 
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_STONE_STATUE01 + i, L"Data\\Object1\\", L"StoneStatue", i + 1);
-        gLoadData.AccessModel(MODEL_STEEL_STATUE, L"Data\\Object1\\", L"SteelStatue", 1);
+            gLoadData.AccessModel(MODEL_STONE_STATUE01 + i, pastaNatal, L"StoneStatue", i + 1);
+        gLoadData.AccessModel(MODEL_STEEL_STATUE, pastaNatal, L"SteelStatue", 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_TOMB01 + i, L"Data\\Object1\\", L"Tomb", i + 1);
+            gLoadData.AccessModel(MODEL_TOMB01 + i, pastaNatal, L"Tomb", i + 1);
         for (i = 0; i < 2; i++)
-            gLoadData.AccessModel(MODEL_FIRE_LIGHT01 + i, L"Data\\Object1\\", L"FireLight", i + 1);
-        gLoadData.AccessModel(MODEL_BONFIRE, L"Data\\Object1\\", L"Bonfire", 1);
-        gLoadData.AccessModel(MODEL_DUNGEON_GATE, L"Data\\Object1\\", L"DoungeonGate", 1);
-        gLoadData.AccessModel(MODEL_TREASURE_DRUM, L"Data\\Object1\\", L"TreasureDrum", 1);
-        gLoadData.AccessModel(MODEL_TREASURE_CHEST, L"Data\\Object1\\", L"TreasureChest", 1);
-        gLoadData.AccessModel(MODEL_SHIP, L"Data\\Object1\\", L"Ship", 1);
+            gLoadData.AccessModel(MODEL_FIRE_LIGHT01 + i, pastaNatal, L"FireLight", i + 1);
+        gLoadData.AccessModel(MODEL_BONFIRE, pastaNatal, L"Bonfire", 1);
+        gLoadData.AccessModel(MODEL_DUNGEON_GATE, pastaNatal, L"DoungeonGate", 1);
+        gLoadData.AccessModel(MODEL_TREASURE_DRUM, pastaNatal, L"TreasureDrum", 1);
+        gLoadData.AccessModel(MODEL_TREASURE_CHEST, pastaNatal, L"TreasureChest", 1);
+        gLoadData.AccessModel(MODEL_SHIP, pastaNatal, L"Ship", 1);
 
         for (i = 0; i < 6; i++)
-            gLoadData.AccessModel(MODEL_STONE_WALL01 + i, L"Data\\Object1\\", L"StoneWall", i + 1);
+            gLoadData.AccessModel(MODEL_STONE_WALL01 + i, pastaNatal, L"StoneWall", i + 1);
         for (i = 0; i < 4; i++)
-            gLoadData.AccessModel(MODEL_MU_WALL01 + i, L"Data\\Object1\\", L"StoneMuWall", i + 1);
+            gLoadData.AccessModel(MODEL_MU_WALL01 + i, pastaNatal, L"StoneMuWall", i + 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_STEEL_WALL01 + i, L"Data\\Object1\\", L"SteelWall", i + 1);
-        gLoadData.AccessModel(MODEL_STEEL_DOOR, L"Data\\Object1\\", L"SteelDoor", 1);
+            gLoadData.AccessModel(MODEL_STEEL_WALL01 + i, pastaNatal, L"SteelWall", i + 1);
+        gLoadData.AccessModel(MODEL_STEEL_DOOR, pastaNatal, L"SteelDoor", 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_CANNON01 + i, L"Data\\Object1\\", L"Cannon", i + 1);
-        gLoadData.AccessModel(MODEL_BRIDGE, L"Data\\Object1\\", L"Bridge", 1);
+            gLoadData.AccessModel(MODEL_CANNON01 + i, pastaNatal, L"Cannon", i + 1);
+        gLoadData.AccessModel(MODEL_BRIDGE, pastaNatal, L"Bridge", 1);
         for (i = 0; i < 4; i++)
-            gLoadData.AccessModel(MODEL_FENCE01 + i, L"Data\\Object1\\", L"Fence", i + 1);
-        gLoadData.AccessModel(MODEL_BRIDGE_STONE, L"Data\\Object1\\", L"BridgeStone", 1);
+            gLoadData.AccessModel(MODEL_FENCE01 + i, pastaNatal, L"Fence", i + 1);
+        gLoadData.AccessModel(MODEL_BRIDGE_STONE, pastaNatal, L"BridgeStone", 1);
 
-        gLoadData.AccessModel(MODEL_STREET_LIGHT, L"Data\\Object1\\", L"StreetLight", 1);
-        gLoadData.AccessModel(MODEL_CURTAIN, L"Data\\Object1\\", L"Curtain", 1);
+        gLoadData.AccessModel(MODEL_STREET_LIGHT, pastaNatal, L"StreetLight", 1);
+        gLoadData.AccessModel(MODEL_CURTAIN, pastaNatal, L"Curtain", 1);
         for (i = 0; i < 4; i++)
-            gLoadData.AccessModel(MODEL_CARRIAGE01 + i, L"Data\\Object1\\", L"Carriage", i + 1);
+            gLoadData.AccessModel(MODEL_CARRIAGE01 + i, pastaNatal, L"Carriage", i + 1);
         for (i = 0; i < 2; i++)
-            gLoadData.AccessModel(MODEL_STRAW01 + i, L"Data\\Object1\\", L"Straw", i + 1);
+            gLoadData.AccessModel(MODEL_STRAW01 + i, pastaNatal, L"Straw", i + 1);
         for (i = 0; i < 2; i++)
-            gLoadData.AccessModel(MODEL_SIGN01 + i, L"Data\\Object1\\", L"Sign", i + 1);
+            gLoadData.AccessModel(MODEL_SIGN01 + i, pastaNatal, L"Sign", i + 1);
         for (i = 0; i < 2; i++)
-            gLoadData.AccessModel(MODEL_MERCHANT_ANIMAL01 + i, L"Data\\Object1\\", L"MerchantAnimal", i + 1);
-        gLoadData.AccessModel(MODEL_WATERSPOUT, L"Data\\Object1\\", L"Waterspout", 1);
+            gLoadData.AccessModel(MODEL_MERCHANT_ANIMAL01 + i, pastaNatal, L"MerchantAnimal", i + 1);
+        gLoadData.AccessModel(MODEL_WATERSPOUT, pastaNatal, L"Waterspout", 1);
         for (i = 0; i < 4; i++)
-            gLoadData.AccessModel(MODEL_WELL01 + i, L"Data\\Object1\\", L"Well", i + 1);
-        gLoadData.AccessModel(MODEL_HANGING, L"Data\\Object1\\", L"Hanging", 1);
+            gLoadData.AccessModel(MODEL_WELL01 + i, pastaNatal, L"Well", i + 1);
+        gLoadData.AccessModel(MODEL_HANGING, pastaNatal, L"Hanging", 1);
 
         for (i = 0; i < 5; i++)
-            gLoadData.AccessModel(MODEL_HOUSE01 + i, L"Data\\Object1\\", L"House", i + 1);
-        gLoadData.AccessModel(MODEL_TENT, L"Data\\Object1\\", L"Tent", 1);
-        gLoadData.AccessModel(MODEL_STAIR, L"Data\\Object1\\", L"Stair", 1);
+            gLoadData.AccessModel(MODEL_HOUSE01 + i, pastaNatal, L"House", i + 1);
+        gLoadData.AccessModel(MODEL_TENT, pastaNatal, L"Tent", 1);
+        gLoadData.AccessModel(MODEL_STAIR, pastaNatal, L"Stair", 1);
 
         for (i = 0; i < 6; i++)
-            gLoadData.AccessModel(MODEL_HOUSE_WALL01 + i, L"Data\\Object1\\", L"HouseWall", i + 1);
+            gLoadData.AccessModel(MODEL_HOUSE_WALL01 + i, pastaNatal, L"HouseWall", i + 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_HOUSE_ETC01 + i, L"Data\\Object1\\", L"HouseEtc", i + 1);
+            gLoadData.AccessModel(MODEL_HOUSE_ETC01 + i, pastaNatal, L"HouseEtc", i + 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_LIGHT01 + i, L"Data\\Object1\\", L"Light", i + 1);
-        gLoadData.AccessModel(MODEL_POSE_BOX, L"Data\\Object1\\", L"PoseBox", 1);
+            gLoadData.AccessModel(MODEL_LIGHT01 + i, pastaNatal, L"Light", i + 1);
+        gLoadData.AccessModel(MODEL_POSE_BOX, pastaNatal, L"PoseBox", 1);
 
         for (i = 0; i < 7; i++)
-            gLoadData.AccessModel(MODEL_FURNITURE01 + i, L"Data\\Object1\\", L"Furniture", i + 1);
-        gLoadData.AccessModel(MODEL_CANDLE, L"Data\\Object1\\", L"Candle", 1);
+            gLoadData.AccessModel(MODEL_FURNITURE01 + i, pastaNatal, L"Furniture", i + 1);
+        gLoadData.AccessModel(MODEL_CANDLE, pastaNatal, L"Candle", 1);
         for (i = 0; i < 3; i++)
-            gLoadData.AccessModel(MODEL_BEER01 + i, L"Data\\Object1\\", L"Beer", i + 1);
+            gLoadData.AccessModel(MODEL_BEER01 + i, pastaNatal, L"Beer", i + 1);
 
+        if (natal)
+        {
+            int extras = 0;
+            const int* slots = Eminence::Natal::SlotsExtras(extras);
+            for (int k = 0; k < extras; ++k)
+                gLoadData.AccessModel(slots[k], L"Data\\Object142\\", L"Object", slots[k] + 1, true);
+        }
         for (i = MODEL_WORLD_OBJECT; i < MAX_WORLD_OBJECTS; i++)
-            gLoadData.OpenTexture(i, L"Object1\\");
+            gLoadData.OpenTexture(i, natal ? L"Object142\\" : L"Object1\\");
     }
     else
     {
@@ -947,6 +958,14 @@ void CMapManager::LoadWorld(int Map)
 
     battleCastle::Init();
 
+    // Eminence: Lorencia de Natal usa Data/World142 (mesmo mapa, enfeitado)
+    const bool lorenciaNatal = (Map == 0 && Eminence::Natal::LorenciaAtiva());
+    // (pasta original: World1)
+    if (lorenciaNatal)
+    {
+        iMapWorld = 142;
+    }
+
     mu_swprintf(WorldName, L"World%d", iMapWorld);
     mu_swprintf(FileName, L"Data\\%ls\\EncTerrain%d.map", WorldName, iMapWorld);
 
@@ -1015,6 +1034,8 @@ void CMapManager::LoadWorld(int Map)
             mu_swprintf(FileName, L"Data\\%ls\\EncTerrain%d.att", WorldName, iMapWorld);
         }
     iResult = OpenTerrainAttribute(FileName);
+    // Eminence: a Lorencia de Natal usa as paredes dela mesma (feita sobre a Lorencia padrao,
+    // igual a do servidor). A Lorencia normal do cliente tem rio e muros que o Natal nao tem.
     if (iMapWorld != iResult && -1 != iResult)
     {
         wchar_t Text[256];
@@ -1512,6 +1533,10 @@ const wchar_t* CMapManager::FindMapName(int iMap)
     case WD_80KARUTAN1:
     case WD_81KARUTAN2:
         return I18N::Game::Karutan;
+    case 92: // Eminence: Arenas de Fogo e Gelo (Data/World93)
+        return L"Arenas de Fogo e Gelo";
+    case 94: // Eminence: Arena VIP (Data/World95)
+        return L"Arena VIP Eminence";
     default:
         return nullptr;
     }

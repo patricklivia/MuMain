@@ -9,6 +9,7 @@
 #include "UI/Scaling/UITransform.h"
 #include "GameLogic/Commands/ChatCommandCatalog.h"
 #include "GameLogic/Commands/ChatCommandTemplate.h"
+#include "Eminence/JewelBank.h"
 
 #include <string>
 #include <vector>
@@ -143,7 +144,8 @@ private:
     int GetVisibleDescriptionLineCount() const;
     bool HasLeftButton() const
     {
-        return m_page != PAGE_COMMANDS;
+        // Eminence: na lista de comandos o botao da esquerda volta para o banco de joias.
+        return m_page != PAGE_COMMANDS || !Eminence::JewelBank::WindowShowsBank();
     }
     bool HasRightButton() const
     {

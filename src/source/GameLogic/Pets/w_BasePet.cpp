@@ -3,6 +3,8 @@
 
 #include "stdafx.h"
 #include "w_BasePet.h"
+#include "Eminence/PesteEminence.h"
+#include <algorithm>
 #include "Render/Terrain/ZzzLodTerrain.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/AI/ZzzAI.h"
@@ -199,8 +201,77 @@ void PetObject::SetCommand(int targetKey, ActionType cmdType)
     m_moveType = cmdType;
 }
 
+namespace
+{
+bool IsEminencePet(int itemType)
+{
+    return itemType >= ITEM_HELPER + 200 && itemType <= ITEM_HELPER + 208;
+}
+
+// Eminence: pets novos andam atras do dono (do lado esquerdo), virados para onde andam,
+// com a animacao de andar quando se movem e a de parado quando chegam.
+void SeguirDono(OBJECT* o, const OBJECT* dono, int numero)
+{
+    const auto& aj = Eminence::Ajustes::GetPet(numero);
+    // fica a ~110 de distancia do dono, do lado onde ja esta (assim vai ficando para tras quando ele anda)
+    float rx = o->Position[0] - dono->Position[0];
+    float ry = o->Position[1] - dono->Position[1];
+    float r = sqrtf(rx * rx + ry * ry);
+    if (r < 1.f)
+    {
+        rx = 1.f;
+        ry = 0.f;
+        r = 1.f;
+    }
+    vec3_t alvo;
+    alvo[0] = dono->Position[0] + rx / r * 110.f;
+    alvo[1] = dono->Position[1] + ry / r * 110.f;
+    alvo[2] = dono->Position[2];
+    const float dx = alvo[0] - o->Position[0];
+    const float dy = alvo[1] - o->Position[1];
+    const float dist = sqrtf(dx * dx + dy * dy);
+    BMD* b = &Models[o->Type];
+    if (dist > 900.f)
+    {
+        VectorCopy(alvo, o->Position);
+    }
+    else if (dist > 25.f)
+    {
+        const float passo = std::min(dist, (8.f + dist * 0.12f) * aj.velocidade * FPS_ANIMATION_FACTOR);
+        o->Position[0] += dx / dist * passo;
+        o->Position[1] += dy / dist * passo;
+        o->Angle[2] = CreateAngle2D(o->Position, alvo);
+        const int andar = std::clamp(aj.andando, 0, std::max(0, b->NumActions - 1));
+        if (o->CurrentAction != andar)
+        {
+            o->PriorAction = o->CurrentAction;
+            o->CurrentAction = andar;
+            o->AnimationFrame = 0.f;
+        }
+    }
+    else
+    {
+        o->Angle[2] = CreateAngle2D(o->Position, dono->Position);
+        const int parar = std::clamp(aj.parado, 0, std::max(0, b->NumActions - 1));
+        if (o->CurrentAction != parar)
+        {
+            o->PriorAction = o->CurrentAction;
+            o->CurrentAction = parar;
+            o->AnimationFrame = 0.f;
+        }
+    }
+    o->Position[2] = dono->Position[2];
+    o->Velocity = o->CurrentAction == std::clamp(aj.andando, 0, std::max(0, b->NumActions - 1)) ? aj.animacao : aj.animacao * 0.5f;
+}
+} // namespace
+
 bool PetObject::UpdateMove(double tick, bool bForceRender)
 {
+    if (IsEminencePet(m_itemType) && m_obj != nullptr && m_obj->Owner != nullptr)
+    {
+        SeguirDono(m_obj, m_obj->Owner, m_itemType - ITEM_HELPER);
+        return TRUE;
+    }
     if (m_oldMoveType != m_moveType)
     {
         m_oldMoveType = m_moveType;

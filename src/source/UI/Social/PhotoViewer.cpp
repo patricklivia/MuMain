@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Engine/Object/ZzzOpenData.h"
 #include "UI/Social/PhotoViewer.h"
 
 #include "UI/Social/SocialWindowManager.h"
@@ -134,7 +135,7 @@ void CUIPhotoViewer::RenderPhotoCharacter(float aspect)
 int CUIPhotoViewer::SetPhotoPose(int iCurrentAni, int iMoveDir)
 {
     if (m_PhotoHelper.Live == true &&
-        (m_PhotoHelper.Type == MODEL_UNICON || m_PhotoHelper.Type == MODEL_PEGASUS || m_PhotoHelper.Type == MODEL_DARK_HORSE || (m_PhotoHelper.Type >= MODEL_FENRIR_BLACK && m_PhotoHelper.Type <= MODEL_FENRIR_GOLD)))
+        (m_PhotoHelper.Type == MODEL_UNICON || m_PhotoHelper.Type == MODEL_PEGASUS || m_PhotoHelper.Type == MODEL_DARK_HORSE || IsFenrirMountModel(m_PhotoHelper.Type)))
     {
         static const int MAX_POSE_NUM = 3;
         static int siPose[MAX_POSE_NUM] = { AT_STAND1, AT_MOVE1, AT_ATTACK1 };

@@ -3,6 +3,7 @@
 #include "I18N/All.h"
 
 #include "UI/Dialogs/ChatCommandWindow.h"
+#include "Eminence/JewelBank.h"
 #include "UI/RmlBridge/RmlPanelGeometry.h"
 #include "UI/RmlBridge/RmlPointer.h"
 
@@ -524,6 +525,11 @@ int mu::ui::window::CChatCommandWindow::GetScrollableRowCount() const
         return static_cast<int>(m_templates.size());
     }
 
+    if (Eminence::JewelBank::WindowShowsBank())
+    {
+        return static_cast<int>(Eminence::JewelBank::Entries().size());
+    }
+
     return static_cast<int>(m_commandOrder.size());
 }
 
@@ -582,7 +588,17 @@ void mu::ui::window::CChatCommandWindow::HandleHit(ChatCommandAction action, int
     switch (action)
     {
     case ChatCommandAction::PickCommand:
-        if (GetCommandAt(listIndex) != nullptr)
+        if (Eminence::JewelBank::WindowShowsBank())
+        {
+            // Eminence: clicou numa joia do banco -> pergunta quantas tirar.
+            const auto& entries = Eminence::JewelBank::Entries();
+            if (listIndex >= 0 && static_cast<size_t>(listIndex) < entries.size() && entries[listIndex].Count > 0)
+            {
+                PlayBuffer(SOUND_CLICK01);
+                Eminence::JewelBank::AskWithdraw(entries[listIndex]);
+            }
+        }
+        else if (GetCommandAt(listIndex) != nullptr)
         {
             PlayBuffer(SOUND_CLICK01);
             PickCommand(listIndex);
@@ -716,12 +732,26 @@ bool mu::ui::window::CChatCommandWindow::Update()
         else if (left && HasLeftButton())
         {
             StopEditing();
+            if (m_page == PAGE_COMMANDS && !Eminence::JewelBank::WindowShowsBank())
+            {
+                // Eminence: volta para o banco de joias.
+                Eminence::JewelBank::SetWindowShowsBank(true);
+                Eminence::JewelBank::RequestData();
+            }
             ShowPage(PAGE_COMMANDS);
             PlayBuffer(SOUND_CLICK01);
         }
         else if (right && HasRightButton())
         {
-            if (m_page == PAGE_COMMANDS)
+            if (m_page == PAGE_COMMANDS && Eminence::JewelBank::WindowShowsBank())
+            {
+                // Eminence: do banco de joias para a lista de comandos.
+                Eminence::JewelBank::SetWindowShowsBank(false);
+                RebuildCommandOrder();
+                ShowPage(PAGE_COMMANDS);
+                PlayBuffer(SOUND_CLICK01);
+            }
+            else if (m_page == PAGE_COMMANDS)
             {
                 ShowPage(PAGE_TEMPLATES);
                 PlayBuffer(SOUND_CLICK01);
@@ -901,7 +931,10 @@ void mu::ui::window::CChatCommandWindow::SyncContent()
 
     // The original's RenderTitle().
     const wchar_t* titleText = I18N::Game::ChatCommandsTitle;
-    if (m_page == PAGE_TEMPLATES)
+    const bool showsBank = m_page == PAGE_COMMANDS && Eminence::JewelBank::WindowShowsBank();
+    if (showsBank)
+        titleText = L"Banco de Joias";
+    else if (m_page == PAGE_TEMPLATES)
         titleText = I18N::Game::ChatCommandsTemplates;
     else if (m_page == PAGE_PARAMETERS && GetSelectedCommand() != nullptr)
         titleText = GetSelectedCommand()->Command.c_str();
@@ -914,7 +947,32 @@ void mu::ui::window::CChatCommandWindow::SyncContent()
     std::vector<ChatCommandParameterRow> parameters;
     ChatCommandLine favouriteAction, saveAction, ownValueAction;
 
-    if (m_page == PAGE_COMMANDS)
+    if (showsBank)
+    {
+        // Eminence: as joias do banco; clique numa para sacar, Alt+clique na bolsa para guardar.
+        if (!Eminence::JewelBank::HasData())
+            emptyMessage = line(L"Carregando...", CONTENT_WIDTH);
+        else
+        {
+            const auto& entries = Eminence::JewelBank::Entries();
+            for (int row = 0; row < VISIBLE_ROWS; ++row)
+            {
+                const auto index = static_cast<size_t>(m_scrollOffset + row);
+                if (index >= entries.size())
+                    break;
+                const auto& entry = entries[index];
+                std::wstring text = entry.Name;
+                text += L": ";
+                text += std::to_wstring(entry.Count);
+                const ChatCommandLine row_line = line(text.c_str(), CONTENT_WIDTH);
+                commandRows.push_back({row_line.text, row_line.textPx, entry.Count > 0});
+            }
+            // Uma linha de ajuda no fim da lista (clicar nela nao faz nada).
+            const ChatCommandLine help = line(L"Alt+clique na joia da bolsa: guardar", CONTENT_WIDTH);
+            commandRows.push_back({help.text, help.textPx, false});
+        }
+    }
+    else if (m_page == PAGE_COMMANDS)
     {
         // The original's RenderCommandPage() and UpdateCommandPageMouseEvent().
         if (m_commandOrder.empty())
@@ -1034,9 +1092,10 @@ void mu::ui::window::CChatCommandWindow::SyncContent()
     SyncField(m_RmlView.Binder(), &ChatCommandRmlModel::hasLeftButton, "has_left_button", HasLeftButton());
     SyncField(m_RmlView.Binder(), &ChatCommandRmlModel::hasRightButton, "has_right_button", HasRightButton());
     SyncField(m_RmlView.Binder(), &ChatCommandRmlModel::leftText, "left_text",
-              StringUtils::WideToNarrow(I18N::Game::ChatCommandsBack));
+              StringUtils::WideToNarrow(m_page == PAGE_COMMANDS ? L"Joias" : I18N::Game::ChatCommandsBack));
     SyncField(m_RmlView.Binder(), &ChatCommandRmlModel::rightText, "right_text",
-              StringUtils::WideToNarrow(m_page == PAGE_COMMANDS ? I18N::Game::ChatCommandsTemplates
+              StringUtils::WideToNarrow(showsBank ? L"Comandos"
+                                        : m_page == PAGE_COMMANDS ? I18N::Game::ChatCommandsTemplates
                                                                 : I18N::Game::ChatCommandsExecute));
     SyncField(m_RmlView.Binder(), &ChatCommandRmlModel::labelLinePx, "label_line_px",
               CUIRenderTextSDLTtf::LineHeightPx(UI::Scaling::FontRole::Normal));

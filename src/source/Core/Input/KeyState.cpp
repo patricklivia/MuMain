@@ -110,7 +110,10 @@ namespace Core::Input
         if (sc == SDL_SCANCODE_UNKNOWN) return false;
 
         const bool* state = SDL_GetKeyboardState(nullptr);
-        return state != nullptr && state[sc];
+        if (state == nullptr) return false;
+        // Eminence: o Enter do teclado numerico vale como Enter.
+        if (sc == SDL_SCANCODE_RETURN && state[SDL_SCANCODE_KP_ENTER]) return true;
+        return state[sc];
     }
 
 #ifdef _EDITOR

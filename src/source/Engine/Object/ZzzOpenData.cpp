@@ -746,6 +746,21 @@ void OpenSkills()
     gLoadData.AccessModel(MODEL_FENRIR_GOLD, L"Data\\Skill\\", L"fenril_gold");
     gLoadData.OpenTexture(MODEL_FENRIR_BLUE, L"Skill\\");
 
+    {
+        // Eminence: montarias novas (Data\Eminence\montarias\<n>\)
+        static const wchar_t* const montarias[] = {L"FrLionBlue", L"DrEhMakers", L"CelestialLion", L"pet170",
+                                                   L"petjr1",     L"PetJr4",      L"DarkHorse11"};
+        for (int i = 0; i < 7; ++i)
+        {
+            const std::wstring dir = L"Data\\Eminence\\montarias\\" + std::to_wstring(i + 1) + L"\\";
+            const std::wstring tex = L"Eminence\\montarias\\" + std::to_wstring(i + 1) + L"\\";
+            if (gLoadData.AccessModel(MODEL_EMINENCE_MOUNT1 + i, dir.c_str(), montarias[i], -1, true))
+            {
+                gLoadData.OpenTexture(MODEL_EMINENCE_MOUNT1 + i, tex.c_str());
+            }
+        }
+    }
+
     gLoadData.AccessModel(MODEL_PANDA, L"Data\\Item\\", L"panda");
     gLoadData.OpenTexture(MODEL_PANDA, L"Item\\");
 
@@ -2214,4 +2229,18 @@ void ReleaseMainData()
     DeleteMonsters();
     ClearItems();
     ClearCharacters();
+}
+
+
+int EminenceMountModel(int fenrirModel, int skin)
+{
+    if (skin >= 1 && skin <= 7)
+    {
+        const int model = MODEL_EMINENCE_MOUNT1 + skin - 1;
+        if (Models[model].NumMeshs > 0 && Models[model].NumActions >= 1)
+        {
+            return model;
+        }
+    }
+    return fenrirModel;
 }

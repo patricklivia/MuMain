@@ -264,6 +264,23 @@ bool PetProcess::LoadData()
         }
     }
 
+    // Eminence: pets novos (13/200 em diante) seguem o personagem do jeito do Panda.
+    auto panda = m_petsInfo.find(ITEM_PET_PANDA);
+    if (panda != m_petsInfo.end() && panda->second)
+    {
+        // 200 Dragao Branco, 201 Lobo Celestial, 202 Fable, 203 Wolf, 204 Kronus, 205 Poseidon, 206 Robo,
+        // 207 Muun (Summoner), 208 Robo Roxo
+        static const float escalas[] = {1.0f, 1.0f, 0.5f, 1.0f, 0.8f, 0.9f, 0.8f, 1.0f, 0.35f};
+        for (int i = 0; i < 9; ++i)
+        {
+            PetInfoPtr info = PetInfo::Make();
+            info->SetBlendMesh(-1);
+            info->SetScale(escalas[i]);
+            info->SetActions(panda->second->GetActionsCount(), panda->second->GetActions(), panda->second->GetSpeeds());
+            m_petsInfo.insert(make_pair(ITEM_HELPER + 200 + i, info));
+        }
+    }
+
     return TRUE;
 }
 

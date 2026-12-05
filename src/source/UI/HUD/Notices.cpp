@@ -24,7 +24,7 @@
 namespace
 {
     constexpr int MAX_NOTICE = 6;
-    constexpr int NOTICE_LIFETIME = 300;
+    constexpr int NOTICE_LIFETIME = 500; // Eminence: avisos ficam mais tempo na tela
     constexpr int NOTICE_TEXT_MAX = 256;
 
     struct Notice

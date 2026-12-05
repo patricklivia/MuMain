@@ -460,7 +460,7 @@ void EmitRequirements(Model& m, const BuildOptions& options, int skillType)
         curCha = CharacterAttribute->Charisma + CharacterAttribute->AddCharisma;
     }
 
-    AddRequirementLine(m, SkillAttribute[skillType].Level, curLevel, I18N::Game::MinimumLevelRequirementD);
+    (void)curLevel; // Eminence: skills sem requisito de nivel
     AddRequirementLine(m, SkillAttribute[skillType].Strength, curStr, I18N::Game::StrengthRequirementD);
     AddRequirementLine(m, SkillAttribute[skillType].Dexterity, curDex, I18N::Game::AgilityRequirementD);
     AddRequirementLine(m, reqEnergy, curEnergy, I18N::Game::EnergyRequirementD);
