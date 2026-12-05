@@ -15784,6 +15784,9 @@ bool IsFlying(const OBJECT* o)
 
 bool IsLinkedCape(int type)
 {
+    // Eminence: as capas dos kits (12/220-229) presas nas costas como a Capa do Imperador, balancando com o corpo
+    if (type >= MODEL_WING + 220 && type <= MODEL_WING + 229)
+        return true;
     return type == MODEL_CAPE_OF_EMPEROR || type == MODEL_CAPE_OF_OVERRULE;
 }
 
