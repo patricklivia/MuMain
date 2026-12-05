@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Eminence/PesteEminence.h"
+#include "Eminence/Titulos.h"
 
 #include "Data/GameData/ItemData/ItemModelSlots.h"
 #include "Engine/Object/ZzzCharacter.h"
@@ -413,6 +414,7 @@ void SpawnSmoke(const CHARACTER* c, const OBJECT* o)
     }
 
     SpawnRastros(c, o);
+    Eminence::Titulos::SpawnCoroa(c, o);
 
     const bool armor = IsPesteModel(c->BodyPart[BODYPART_ARMOR].Type);
     const bool wing = IsPesteModel(c->Wing.Type);
