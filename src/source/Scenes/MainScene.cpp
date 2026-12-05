@@ -3,6 +3,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Eminence/Saida.h"
 #include "App/Control/ControlTaps.h"
 #include "Audio/SoundOverlay.h"
 #include "Audio/SoundSource.h"
@@ -381,6 +382,8 @@ static void UpdateMainSceneView()
  */
 void MoveMainScene()
 {
+    Eminence::Saida::Atualizar();
+
     if (!InitMainScene)
     {
         InitializeMainScene();
