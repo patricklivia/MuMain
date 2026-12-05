@@ -311,7 +311,13 @@ public class LauncherActivity extends Activity {
         root.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(130)));
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("SEASON 6  •  MOBILE");
+        String shownVersion = "";
+        try {
+            shownVersion = "  •  v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+            // no version on screen
+        }
+        subtitle.setText("SEASON 6  •  MOBILE" + shownVersion.toUpperCase());
         subtitle.setTextColor(Color.rgb(226, 182, 92));
         subtitle.setTypeface(Typeface.SERIF, Typeface.BOLD);
         subtitle.setLetterSpacing(0.15f);
