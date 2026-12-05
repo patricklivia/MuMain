@@ -5,6 +5,8 @@
 #include "Camera/CameraState.h"
 #include "Render/Text/CUIRenderText.h"
 #include "Render/Effects/ZzzEffect.h"
+#include "Render/Textures/ZzzTexture.h"
+#include "Render/Textures/ZzzOpenglUtil.h"
 #include "Core/Utilities/Random.h"
 #include <cmath>
 #include <cwchar>
@@ -104,6 +106,32 @@ void SpawnCoroa(const CHARACTER* c, const OBJECT* o)
     }
 }
 
+namespace
+{
+constexpr int kTexturaRei = BITMAP_INTERFACE_EX_BEGIN + 59;
+
+// Emblema "Rei da Arena" (Data/Interface/eminence_reidaarena.ozt). Sem o arquivo, fica o texto.
+bool EmblemaRei()
+{
+    static int estado = 0; // 0 = nao tentou, 1 = carregou, -1 = faltou
+    if (estado == 0)
+    {
+        estado = LoadBitmap(L"Interface\\eminence_reidaarena.tga", kTexturaRei, GL_LINEAR, GL_CLAMP_TO_EDGE, false) ? 1 : -1;
+    }
+    return estado == 1;
+}
+
+bool EhRei(const std::wstring& titulo)
+{
+    std::wstring t = titulo;
+    for (auto& ch : t)
+    {
+        ch = static_cast<wchar_t>(std::towlower(ch));
+    }
+    return t.find(L"rei da arena") != std::wstring::npos;
+}
+} // namespace
+
 void Render()
 {
     auto& lista = Lista();
@@ -140,6 +168,17 @@ void Render()
         CameraProjection::WorldToScreen(g_Camera, Position, &x, &y);
         if (x < -100 || y < -100 || x > (REFERENCE_WIDTH + 100) || y > (REFERENCE_HEIGHT + 100))
         {
+            continue;
+        }
+
+        if (EhRei(it->second) && EmblemaRei())
+        {
+            // emblema dourado com a caveira coroada, centrado acima do nome
+            constexpr float largura = 118.f;
+            constexpr float altura = largura * 174.f / 512.f;
+            EnableAlphaTest();
+            RenderBitmap(kTexturaRei, static_cast<float>(x) - largura / 2.f, static_cast<float>(y) - altura + 8.f,
+                         largura, altura);
             continue;
         }
 
