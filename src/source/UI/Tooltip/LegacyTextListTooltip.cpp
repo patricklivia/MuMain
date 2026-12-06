@@ -43,8 +43,10 @@ std::vector<UI::RmlBridge::Tooltip::Line> BuildLines(int lineCount)
 
     for (int i = 0; i < lineCount; ++i)
     {
+        // Eminence: uma linha vazia no meio (ex.: a skill da manopla do RF, sem texto) cortava o resto da
+        // janelinha (sorte, adicional, excelentes). Agora so pula essa linha.
         if (TextList[i][0] == L'\0')
-            break;
+            continue;
 
         Line line;
         if (TextList[i][0] == L'\n')

@@ -2470,7 +2470,7 @@ static void RenderItemInfo(const UI::Scaling::Transform& screen, int sx, int sy,
 
         for (int i = 0; i < TextNum; ++i)
         {
-            if (TextList[i][0] == '\0')		break;
+            if (TextList[i][0] == '\0')		continue;
             else if (TextList[i][0] == '\n')	++EmptyLine;
             else							++TextLine;
         }
