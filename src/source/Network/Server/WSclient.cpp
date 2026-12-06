@@ -2066,6 +2066,13 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
         return;
     }
 
+    // Eminence: total de resets atualizado na hora do reset (sem precisar relogar), escondido.
+    if (std::wcsncmp(Text, L"#EMRS|", 6) == 0)
+    {
+        CharacterAttribute->Resets = static_cast<DWORD>(std::wcstoul(Text + 6, nullptr, 10));
+        return;
+    }
+
     // Eminence: dados do traje (inventario visual), tambem escondidos.
     if (Eminence::Traje::TryHandleServerMessage(Text))
     {
