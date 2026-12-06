@@ -165,6 +165,7 @@ public class GameActivity extends SDLActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        applyLightProfileIfWeak();
         super.onCreate(savedInstanceState);
         if (mLayout != null) {
             mLayout.addView(buildOverlay(), new ViewGroup.LayoutParams(
@@ -174,6 +175,121 @@ public class GameActivity extends SDLActivity {
             // jogadores), as the PC launcher does: graphics mode, sounds, errors.
             UI.postDelayed(() -> sendReport("relatorio automatico do celular (2 min de jogo)"), 120_000);
         }
+    }
+
+    // Eminence: modo leve automatico so para celular fraco (pouca RAM ou poucos nucleos). Roda uma
+    // vez, antes do jogo ler o config.ini; celular bom fica com o grafico de sempre. Depois o
+    // jogador ainda pode mudar tudo nas opcoes do jogo, que a gente nao mexe mais.
+    private static final int LIGHT_PROFILE_VERSION = 1;
+
+    static boolean isWeakDevice(Context context) {
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+            if (am != null) {
+                if (am.isLowRamDevice()) {
+                    return true;
+                }
+                android.app.ActivityManager.MemoryInfo info = new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(info);
+                if (info.totalMem > 0 && info.totalMem < 3_500L * 1024 * 1024) {
+                    return true;
+                }
+            }
+        } catch (Exception ignored) {
+            // segue para o teste dos nucleos
+        }
+        return Runtime.getRuntime().availableProcessors() <= 4;
+    }
+
+    private void applyLightProfileIfWeak() {
+        try {
+            SharedPreferences prefs = getSharedPreferences("eminence", MODE_PRIVATE);
+            if (prefs.getInt("perfilLeve", 0) >= LIGHT_PROFILE_VERSION) {
+                return;
+            }
+            boolean weak = isWeakDevice(this);
+            // Quem ja escolheu o grafico na tela inicial (Alto/Medio/Leve) fica com a escolha dele.
+            boolean chosen = prefs.contains("graphics");
+            SharedPreferences.Editor edit = prefs.edit().putInt("perfilLeve", LIGHT_PROFILE_VERSION).putBoolean("celularFraco", weak);
+            if (weak && !chosen) {
+                edit.putInt("graphics", 2);
+            }
+            edit.apply();
+            if (!weak || chosen) {
+                return;
+            }
+            java.io.File dir = getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getFilesDir();
+            java.util.LinkedHashMap<String, String> render = new java.util.LinkedHashMap<>();
+            render.put("FpsCap", "30");
+            render.put("DisableBoids", "1");
+            render.put("DisableWingShadow", "1");
+            render.put("DisableBodyShadows", "1");
+            render.put("DynamicLights", "0");
+            render.put("EnhancedLighting", "0");
+            render.put("PostProcessing", "0");
+            render.put("Anisotropy", "0");
+            render.put("Antialiasing", "0");
+            setIniValues(new java.io.File(dir, "config.ini"), "Render", render);
+        } catch (Exception ignored) {
+            // sem modo leve: o jogo abre com o grafico normal
+        }
+    }
+
+    private static void setIniValues(java.io.File file, String section, java.util.Map<String, String> values) throws java.io.IOException {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        if (file.exists()) {
+            lines.addAll(java.nio.file.Files.readAllLines(file.toPath(), java.nio.charset.StandardCharsets.UTF_8));
+        }
+        java.util.Map<String, String> pending = new java.util.LinkedHashMap<>(values);
+        int sectionStart = -1;
+        int sectionEnd = lines.size();
+        for (int i = 0; i < lines.size(); i++) {
+            String t = lines.get(i).trim();
+            if (t.startsWith("[") && t.endsWith("]")) {
+                if (sectionStart >= 0) {
+                    sectionEnd = i;
+                    break;
+                }
+                if (t.substring(1, t.length() - 1).trim().equalsIgnoreCase(section)) {
+                    sectionStart = i;
+                }
+            }
+        }
+        if (sectionStart < 0) {
+            if (!lines.isEmpty() && !lines.get(lines.size() - 1).trim().isEmpty()) {
+                lines.add("");
+            }
+            lines.add("[" + section + "]");
+            sectionStart = lines.size() - 1;
+            sectionEnd = lines.size();
+        } else {
+            for (int i = sectionStart + 1; i < sectionEnd; i++) {
+                String line = lines.get(i);
+                int eq = line.indexOf('=');
+                if (eq <= 0) {
+                    continue;
+                }
+                String key = line.substring(0, eq).trim();
+                for (java.util.Map.Entry<String, String> e : values.entrySet()) {
+                    if (e.getKey().equalsIgnoreCase(key)) {
+                        lines.set(i, e.getKey() + "=" + e.getValue());
+                        pending.remove(e.getKey());
+                    }
+                }
+            }
+        }
+        int insertAt = sectionEnd;
+        while (insertAt > sectionStart + 1 && lines.get(insertAt - 1).trim().isEmpty()) {
+            insertAt--;
+        }
+        for (java.util.Map.Entry<String, String> e : pending.entrySet()) {
+            lines.add(insertAt++, e.getKey() + "=" + e.getValue());
+        }
+        java.io.File parent = file.getParentFile();
+        if (parent != null) {
+            parent.mkdirs();
+        }
+        java.nio.file.Files.write(file.toPath(), lines, java.nio.charset.StandardCharsets.UTF_8);
     }
 
     private static boolean reportSent;

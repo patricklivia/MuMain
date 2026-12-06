@@ -354,7 +354,8 @@ public class LauncherActivity extends Activity {
         label.setShadowLayer(4f, 0f, 1f, Color.BLACK);
         quality.addView(label);
         String[] names = {"ALTO", "MÉDIO", "LEVE"};
-        graphics = prefs.getInt("graphics", 0);
+        // Celular fraco comeca no Leve; celular bom no Alto (o grafico de sempre).
+        graphics = prefs.contains("graphics") ? prefs.getInt("graphics", 0) : (GameActivity.isWeakDevice(this) ? 2 : 0);
         for (int i = 0; i < names.length; i++) {
             final int level = i;
             Button option = new Button(this);
