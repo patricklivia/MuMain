@@ -33,6 +33,11 @@ public:
     void Toggle();
     void TriggerStart();
     void TriggerStop();
+    // Eminence: o helper nunca anda ate o monstro (celular e PC): luta de onde foi ligado.
+    static bool StaysInPlace()
+    {
+        return true;
+    }
     bool IsActive()
     {
         return m_bActive;
@@ -96,6 +101,7 @@ private:
 private:
     ConfigData m_config;
     POINT m_posOriginal;
+    bool m_bPlayerWalking = false;
     std::thread m_timerThread;
     std::atomic<bool> m_bActive;
     std::set<int> m_setTargets;

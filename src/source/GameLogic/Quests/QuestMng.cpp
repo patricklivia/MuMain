@@ -3,6 +3,7 @@
 //*****************************************************************************
 
 #include "stdafx.h"
+#include "Eminence/Texto.h"
 #include "QuestMng.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
@@ -139,7 +140,10 @@ void CQuestMng::LoadQuestWordsScript()
             return;
         }
         ::BuxConvert(reinterpret_cast<BYTE*>(rawWords), wordsLength);
-        CMultiLanguage::ConvertFromUtf8(szWords, rawWords, 1024);
+        // Eminence: o QuestWords_por veio em Latin-1 ("est\xe1" virava quadrado); aceita UTF-8 ou Latin-1
+        if (static_cast<std::size_t>(wordsLength) < sizeof(rawWords))
+            rawWords[wordsLength] = 0;
+        Eminence::Texto::ConverterArquivo(szWords, rawWords, static_cast<std::size_t>(wordsLength) + 1);
 
         std::wstring strWords = szWords;
         m_mapQuestWords.insert(std::make_pair(sQuestWordsHeader.m_nIndex, strWords));

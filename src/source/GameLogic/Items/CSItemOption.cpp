@@ -2,6 +2,7 @@
     INCLUDE.
 +++++++++++++++++++++++++++++++++++++*/
 #include "stdafx.h"
+#include "Eminence/Texto.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Core/Utilities/FileHandle.h"
 #include "Data/DataHandler/DataFileIO.h"
@@ -235,7 +236,7 @@ bool CSItemOption::OpenItemSetOption(const wchar_t* filename)
         std::memcpy(&current, pSeek, entrySize);
         auto* target = &m_ItemSetOption[i];
 
-        CMultiLanguage::ConvertFromUtf8(target->strSetName, current.strSetName);
+        Eminence::Texto::ConverterArquivo(target->strSetName, current.strSetName, sizeof(current.strSetName));
         target->byOptionCount = current.byOptionCount;
         target->bySetItemCount = 0; // Is calculated below
         target->byStandardOption = current.byStandardOption;
