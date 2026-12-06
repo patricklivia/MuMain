@@ -8939,13 +8939,47 @@ Cloak CloakOf(const CHARACTER* c, const OBJECT* o)
     return cloak;
 }
 
+// Eminence: capas Glory of Divine (12/220) e Aniversary (12/221) viram pano de verdade (fisica de
+// tecido do jogo, igual a capa do DL e do RF), com a textura de pano que veio no kit.
+static bool IsEminenceClothCape(int wingType)
+{
+    return wingType == MODEL_WING + 220 || wingType == MODEL_WING + 221;
+}
+
+static int EminenceCapeTexture(int wingType)
+{
+    static int estado[2] = {0, 0};
+    const int i = wingType == MODEL_WING + 221 ? 1 : 0;
+    const int textura = BITMAP_INTERFACE_EX_BEGIN + 55 + i;
+    if (estado[i] == 0)
+    {
+        estado[i] = LoadBitmap(i == 0 ? L"Eminence\\capas\\glory\\pano.tga" : L"Eminence\\capas\\aniversary\\pano.tga",
+                               textura, GL_LINEAR, GL_CLAMP_TO_EDGE, false)
+            ? 1
+            : -1;
+    }
+    return estado[i] == 1 ? textura : BITMAP_ROBE + 7;
+}
+
+static void CreateEminenceCape(CPhysicsCloth& cloth, OBJECT* o, int wingType)
+{
+    const int textura = EminenceCapeTexture(wingType);
+    cloth.Create(o, 19, 0.0f, 12.0f, 8.0f, 10, 10, 170.0f, 175.0f, textura, textura,
+                 PCT_CURVED | PCT_SHORT_SHOULDER | PCT_MASK_ALPHA);
+    cloth.SetWindMinMax(10, 60);
+    cloth.AddCollisionSphere(-10.f, -10.0f, -10.0f, 30.0f, 17);
+    cloth.AddCollisionSphere(10.f, -10.0f, -10.0f, 30.0f, 17);
+    cloth.AddCollisionSphere(-10.f, -10.0f, 20.0f, 32.0f, 17);
+    cloth.AddCollisionSphere(10.f, -10.0f, 20.0f, 32.0f, 17);
+}
+
 // The cape cloths a character's draw leaves out; its simulation skips them too.
 bool IsCloakClothHidden(const CHARACTER* c, int i, const vec3_t light)
 {
     if (gCharacterManager.GetBaseClass(c->Class) == CLASS_DARK_LORD)
     {
         if (i == 2 && ((c->Wing.Type != MODEL_CAPE_OF_LORD && c->Wing.Type != MODEL_CAPE_OF_EMPEROR &&
-                        c->Wing.Type != MODEL_SMALL_CAPE_OF_LORD) &&
+                        c->Wing.Type != MODEL_SMALL_CAPE_OF_LORD && !IsEminenceClothCape(c->Wing.Type)) &&
                        (light[0] == 1.f && light[1] == 1.f && light[2] == 1.f)))
         {
             return true;
@@ -8962,7 +8996,7 @@ bool IsCloakClothHidden(const CHARACTER* c, int i, const vec3_t light)
     if (gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER)
     {
         if (i == 0 && ((c->Wing.Type != MODEL_CAPE_OF_FIGHTER && c->Wing.Type != MODEL_CAPE_OF_OVERRULE &&
-                        c->Wing.Type != MODEL_LITTLE_WARRIORS_CLOAK) &&
+                        c->Wing.Type != MODEL_LITTLE_WARRIORS_CLOAK && !IsEminenceClothCape(c->Wing.Type)) &&
                        (light[0] == 1.f && light[1] == 1.f && light[2] == 1.f)))
         {
             return true;
@@ -9017,7 +9051,11 @@ void UpdateCloakCloth(CHARACTER* c, OBJECT* o)
             pCloth[1].AddCollisionSphere(-10.f, 20.0f, 20.0f, 27.0f, 17);
             pCloth[1].AddCollisionSphere(10.f, 20.0f, 20.0f, 27.0f, 17);
 
-            if (c->Wing.Type == MODEL_CAPE_OF_EMPEROR)
+            if (IsEminenceClothCape(c->Wing.Type))
+            {
+                CreateEminenceCape(pCloth[2], o, c->Wing.Type);
+            }
+            else if (c->Wing.Type == MODEL_CAPE_OF_EMPEROR)
             {
                 pCloth[2].Create(o, 19, 0.0f, 8.0f, 10.0f, 10, 10, 180.0f, 180.0f, BITMAP_ROBE + 9, BITMAP_ROBE + 9,
                                  PCT_CURVED | PCT_SHORT_SHOULDER | PCT_HEAVY | PCT_MASK_ALPHA);
@@ -9091,7 +9129,11 @@ void UpdateCloakCloth(CHARACTER* c, OBJECT* o)
 
             auto* pCloth = new CPhysicsCloth[numCloth];
 
-            if (c->Wing.Type == MODEL_CAPE_OF_OVERRULE)
+            if (IsEminenceClothCape(c->Wing.Type))
+            {
+                CreateEminenceCape(pCloth[0], o, c->Wing.Type);
+            }
+            else if (c->Wing.Type == MODEL_CAPE_OF_OVERRULE)
             {
                 pCloth[0].Create(o, 19, 0.0f, 15.0f, 5.0f, 10, 10, 180.0f, 170.0f, BITMAP_MANTOE, BITMAP_MANTOE,
                                  PCT_CURVED | PCT_SHORT_SHOULDER | PCT_HEAVY | PCT_MASK_ALPHA);
@@ -15916,7 +15958,7 @@ void PlanAttachments(CHARACTER* c)
         if (!gMapManager.InChaosCastle())
         {
             PART_t* w = &c->Wing;
-            if (w->Type != -1)
+            if (w->Type != -1 && !IsEminenceClothCape(w->Type))
                 plan(0.f, 0.f, 15.f, w, w->Type, IsLinkedCape(w->Type), true, -1, w->PlaySpeed, o->Scale);
             if (c->Helper.Type == MODEL_IMP)
             {
@@ -16003,7 +16045,7 @@ bool RenderCharacterBackItem(const CHARACTER* c, const OBJECT* o, bool bTranslat
         if (gMapManager.InChaosCastle() == false)
         {
             const PART_t* w = &c->Wing;
-            if (w->Type != -1)
+            if (w->Type != -1 && !IsEminenceClothCape(w->Type))
             {
                 // Its bone is the one PrepareCarriedParts set.
                 RenderLinkObject(0.f, 0.f, 15.f, c, w, w->Type, w->Level, w->ExcellentFlags, IsLinkedCape(w->Type),

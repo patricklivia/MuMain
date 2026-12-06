@@ -2531,7 +2531,8 @@
       },
       "material": {
         "specular": 0
-      }
+      },
+      "cloth": true
     },
     {
       "number": 221,
@@ -2557,7 +2558,8 @@
       },
       "material": {
         "specular": 0
-      }
+      },
+      "cloth": true
     },
     {
       "number": 240,
