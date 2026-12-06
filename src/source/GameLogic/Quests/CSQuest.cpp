@@ -1,6 +1,7 @@
 //////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Eminence/Texto.h"
 #include "I18N/All.h"
 #include "Core/Platform/PathResolve.h"
 
@@ -273,7 +274,7 @@ bool CSQuest::OpenQuestScript(const wchar_t* filename)
         quest.shQuestConditionNum = current->shQuestConditionNum;
         quest.shQuestRequestNum = current->shQuestRequestNum;
         quest.wNpcType = current->wNpcType;
-        CMultiLanguage::ConvertFromUtf8(quest.strQuestName, current->strQuestName);
+        Eminence::Texto::ConverterArquivo(quest.strQuestName, current->strQuestName, sizeof(current->strQuestName));
 
         std::memcpy(quest.QuestAct, current->QuestAct, sizeof quest.QuestAct);
         std::memcpy(quest.QuestRequest, current->QuestRequest, sizeof quest.QuestRequest);
