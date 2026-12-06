@@ -1,0 +1,4054 @@
+{
+  "formatVersion": 1,
+  "group": 10,
+  "models": [
+    {
+      "number": 0,
+      "file": "Data/Player/GloveMale01.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 1,
+      "file": "Data/Player/GloveMale02.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "red"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 2,
+      "file": "Data/Player/GloveMale03.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 3,
+      "file": "Data/Player/GloveMale04.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "blue",
+        "ancientColor": "gold"
+      }
+    },
+    {
+      "number": 4,
+      "file": "Data/Player/GloveMale05.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "white",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 5,
+      "file": "Data/Player/GloveMale06.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 6,
+      "file": "Data/Player/GloveMale07.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "lime"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 7,
+      "file": "Data/Player/GloveMale08.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 8,
+      "file": "Data/Player/GloveMale09.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 9,
+      "file": "Data/Player/GloveMale10.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "blue",
+        "ancientColor": "gold"
+      },
+      "material": {
+        "specular": 0.6
+      },
+      "renderStyle": "helperNpcPlate"
+    },
+    {
+      "number": 10,
+      "file": "Data/Player/GloveElf01.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 11,
+      "file": "Data/Player/GloveElf02.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 12,
+      "file": "Data/Player/GloveElf03.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "blue"
+      }
+    },
+    {
+      "number": 13,
+      "file": "Data/Player/GloveElf04.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "green"
+      }
+    },
+    {
+      "number": 14,
+      "file": "Data/Player/GloveElf05.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "white",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 15,
+      "file": "Data/Player/GloveMale16.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "lavender",
+        "shineColor": "orange"
+      },
+      "material": {
+        "specular": 0.6
+      },
+      "renderStyle": "stormCrow"
+    },
+    {
+      "number": 16,
+      "file": "Data/Player/GloveMale17.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "sand"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 17,
+      "file": "Data/Player/GloveMale18.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "steelBlue",
+        "shineColor": "orange",
+        "ancientColor": "gold"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 18,
+      "file": "Data/Player/GloveMale19.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "white",
+        "shineColor": "blue"
+      }
+    },
+    {
+      "number": 19,
+      "file": "Data/Player/GloveMaleTest20.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "steelBlue"
+      },
+      "itemEffect": "divineSet"
+    },
+    {
+      "number": 20,
+      "file": "Data/Player/GloveMale21.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "steelBlue"
+      },
+      "material": {
+        "specular": 0.6
+      },
+      "renderStyle": "thunderHawk"
+    },
+    {
+      "number": 21,
+      "file": "Data/Player/GloveMale22.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "copper",
+        "shineWhite": true
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 22,
+      "file": "Data/Player/GloveMale23.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "bronze"
+      }
+    },
+    {
+      "number": 23,
+      "file": "Data/Player/GloveMale24.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "slate"
+      },
+      "material": {
+        "specular": 0.6
+      },
+      "renderStyle": "hurricane"
+    },
+    {
+      "number": 24,
+      "file": "Data/Player/GloveMale25.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "copper"
+      }
+    },
+    {
+      "number": 25,
+      "file": "Data/Player/GloveMale26.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "slate"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 26,
+      "file": "Data/Player/GloveMale27.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "sage"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 27,
+      "file": "Data/Player/GloveMale28.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "sand"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 28,
+      "file": "Data/Player/GloveMale29.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "denim"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 29,
+      "file": "Data/Player/HDK_GloveMale01.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "brown"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 30,
+      "file": "Data/Player/HDK_GloveMale02.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "royalBlue"
+      }
+    },
+    {
+      "number": 31,
+      "file": "Data/Player/HDK_GloveMale03.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "leafGreen"
+      }
+    },
+    {
+      "number": 32,
+      "file": "Data/Player/HDK_GloveMale04.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "violet"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 33,
+      "file": "Data/Player/HDK_GloveMale05.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "olive"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 34,
+      "file": "Data/Player/CW_GloveMale01.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "ochre"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 35,
+      "file": "Data/Player/CW_GloveMale02.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "grey"
+      }
+    },
+    {
+      "number": 36,
+      "file": "Data/Player/CW_GloveMale03.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "leafGreen"
+      },
+      "renderStyle": "onlyMesh0WithoutSkin"
+    },
+    {
+      "number": 37,
+      "file": "Data/Player/CW_GloveMale04.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "mist"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 38,
+      "file": "Data/Player/CW_GloveMale05.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0032,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "olive"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 39,
+      "file": "Data/Player/GloveMale40.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "emerald",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 40,
+      "file": "Data/Player/GloveMale41.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "rust",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 41,
+      "file": "Data/Player/GloveMale42.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "amber",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 42,
+      "file": "Data/Player/GloveMale43.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "purple",
+        "shineColor": "orange"
+      }
+    },
+    {
+      "number": 43,
+      "file": "Data/Player/GloveMale44.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pink",
+        "shineColor": "blue"
+      }
+    },
+    {
+      "number": 44,
+      "file": "Data/Player/GloveMale45.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "lilac",
+        "shineWhite": true
+      },
+      "renderStyle": "onlyMesh0WithoutSkin"
+    },
+    {
+      "number": 45,
+      "file": "Data/Player/GloveMale46.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "periwinkle"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 46,
+      "file": "Data/Player/GloveMale47.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "darkOrange"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 47,
+      "file": "Data/Player/GloveMale48.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "orchid"
+      }
+    },
+    {
+      "number": 48,
+      "file": "Data/Player/GloveMale49.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "red"
+      }
+    },
+    {
+      "number": 49,
+      "file": "Data/Player/GloveMale50.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "rose"
+      }
+    },
+    {
+      "number": 50,
+      "file": "Data/Player/GloveMale51.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "moss"
+      }
+    },
+    {
+      "number": 51,
+      "file": "Data/Player/GloveMale52.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "crimson"
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 52,
+      "file": "Data/Player/GloveMale53.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "periwinkle"
+      }
+    },
+    {
+      "number": 53,
+      "file": "Data/Player/GloveMale54.bmd",
+      "textureFolders": [
+        "Player"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "magenta"
+      }
+    },
+    {
+      "number": 62,
+      "file": "Data/Player/LuckyItem/62/new_Glove01.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/62"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 63,
+      "file": "Data/Player/LuckyItem/63/new_Glove02.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/63"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 64,
+      "file": "Data/Player/LuckyItem/64/new_Glove03.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/64"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 65,
+      "file": "Data/Player/LuckyItem/65/new_Glove04.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/65"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 66,
+      "file": "Data/Player/LuckyItem/66/new_Glove05.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/66"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 67,
+      "file": "Data/Player/LuckyItem/67/new_Glove06.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/67"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 68,
+      "file": "Data/Player/LuckyItem/68/new_Glove07.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/68"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 69,
+      "file": "Data/Player/LuckyItem/69/new_Glove08.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/69"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 70,
+      "file": "Data/Player/LuckyItem/70/new_Glove09.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/70"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 71,
+      "file": "Data/Player/LuckyItem/71/new_Glove10.bmd",
+      "textureFolders": [
+        "Player/LuckyItem/71"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      }
+    },
+    {
+      "number": 100,
+      "file": "Data/Eminence/celestial/setm/GloveMaleM.bmd",
+      "textureFolders": [
+        "Eminence/celestial/setm",
+        "Eminence/celestial/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 101,
+      "file": "Data/Eminence/celestial/setf/GloveMaleF.bmd",
+      "textureFolders": [
+        "Eminence/celestial/setf",
+        "Eminence/celestial/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 102,
+      "file": "Data/Eminence/deathshadow/set/glovemale100.bmd",
+      "textureFolders": [
+        "Eminence/deathshadow/set",
+        "Eminence/deathshadow/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 103,
+      "file": "Data/Eminence/deathshadow/setf/glovemale101.bmd",
+      "textureFolders": [
+        "Eminence/deathshadow/setf",
+        "Eminence/deathshadow/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 104,
+      "file": "Data/Eminence/titanium/setm/glovemale108.bmd",
+      "textureFolders": [
+        "Eminence/titanium/setm",
+        "Eminence/titanium/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 105,
+      "file": "Data/Eminence/titanium/setf/glovemale101.bmd",
+      "textureFolders": [
+        "Eminence/titanium/setf",
+        "Eminence/titanium/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 106,
+      "file": "Data/Eminence/necromancer/setm/GloveMale142.bmd",
+      "textureFolders": [
+        "Eminence/necromancer/setm",
+        "Eminence/necromancer/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 107,
+      "file": "Data/Eminence/necromancer/setf/GloveMale143.bmd",
+      "textureFolders": [
+        "Eminence/necromancer/setf",
+        "Eminence/necromancer/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 108,
+      "file": "Data/Eminence/fable/setmale270/glovemale270.bmd",
+      "textureFolders": [
+        "Eminence/fable/setmale270",
+        "Eminence/fable/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 109,
+      "file": "Data/Eminence/fable/setmale271/glovemale271.bmd",
+      "textureFolders": [
+        "Eminence/fable/setmale271",
+        "Eminence/fable/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      }
+    },
+    {
+      "number": 110,
+      "file": "Data/Eminence/white/setwhite/GloveMale54.bmd",
+      "textureFolders": [
+        "Eminence/white/setwhite",
+        "Eminence/white/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 111,
+      "file": "Data/Eminence/itachi/itachi_set/GloveMale238.bmd",
+      "textureFolders": [
+        "Eminence/itachi/itachi_set",
+        "Eminence/itachi/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 112,
+      "file": "Data/Eminence/sasuke/all-sasukeuchiha_set/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/sasuke/all-sasukeuchiha_set",
+        "Eminence/sasuke/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 113,
+      "file": "Data/Eminence/gokublack/base/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/gokublack/base",
+        "Eminence/gokublack/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 114,
+      "file": "Data/Eminence/gokublack/rose/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/gokublack/rose",
+        "Eminence/gokublack/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 115,
+      "file": "Data/Eminence/blackhell/set/GloveMale02.bmd",
+      "textureFolders": [
+        "Eminence/blackhell/set",
+        "Eminence/blackhell/_tex",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.6
+      }
+    },
+    {
+      "number": 116,
+      "file": "Data/Eminence/peste-negra-rlk/set/glovemale100.bmd",
+      "textureFolders": [
+        "Eminence/peste-negra-rlk/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 117,
+      "file": "Data/Eminence/peste-negra-rlk/setf/glovemale101.bmd",
+      "textureFolders": [
+        "Eminence/peste-negra-rlk/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 118,
+      "file": "Data/Eminence/archangel/setm/glovemale372.bmd",
+      "textureFolders": [
+        "Eminence/archangel/setm",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 119,
+      "file": "Data/Eminence/archangel/setf/glovemale373.bmd",
+      "textureFolders": [
+        "Eminence/archangel/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 120,
+      "file": "Data/Eminence/blackpumpkin/setm/BPGloveM.bmd",
+      "textureFolders": [
+        "Eminence/blackpumpkin/setm",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 121,
+      "file": "Data/Eminence/blackpumpkin/setf/BPGloveF.bmd",
+      "textureFolders": [
+        "Eminence/blackpumpkin/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 122,
+      "file": "Data/Eminence/ninja/setm/GloveMale230.bmd",
+      "textureFolders": [
+        "Eminence/ninja/setm",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 123,
+      "file": "Data/Eminence/ninja/setf/GloveMale231.bmd",
+      "textureFolders": [
+        "Eminence/ninja/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 124,
+      "file": "Data/Eminence/cumber/set/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/cumber/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 125,
+      "file": "Data/Eminence/shibai/set/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/shibai/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 126,
+      "file": "Data/Eminence/ares/set/GloveAres.bmd",
+      "textureFolders": [
+        "Eminence/ares/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 127,
+      "file": "Data/Eminence/madara/set/madaraglove.bmd",
+      "textureFolders": [
+        "Eminence/madara/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 128,
+      "file": "Data/Eminence/goldblack/set/glovemale44.bmd",
+      "textureFolders": [
+        "Eminence/goldblack/set",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 129,
+      "file": "Data/Eminence/legacy/setm/glovemale492.bmd",
+      "textureFolders": [
+        "Eminence/legacy/setm",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 130,
+      "file": "Data/Eminence/legacy/setf/glovemale493.bmd",
+      "textureFolders": [
+        "Eminence/legacy/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 131,
+      "file": "Data/Eminence/smoke/setm/GloveMale.bmd",
+      "textureFolders": [
+        "Eminence/smoke/setm",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 132,
+      "file": "Data/Eminence/smoke/setf/GloveFemale.bmd",
+      "textureFolders": [
+        "Eminence/smoke/setf",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0.3
+      }
+    },
+    {
+      "number": 240,
+      "file": "Data/Eminence/mustation/skull/set-240/gloves/glovemale471.bmd",
+      "textureFolders": [
+        "Eminence/mustation/skull/set-240/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 241,
+      "file": "Data/Eminence/mustation/knight-love/set-241/gloves/glovemale164.bmd",
+      "textureFolders": [
+        "Eminence/mustation/knight-love/set-241/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 242,
+      "file": "Data/Eminence/mustation/knight-love/set-242/gloves/glovemale163.bmd",
+      "textureFolders": [
+        "Eminence/mustation/knight-love/set-242/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 243,
+      "file": "Data/Eminence/mustation/poseidon/set-243/gloves/GlovesELFPoseidonMale.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-243/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 244,
+      "file": "Data/Eminence/mustation/poseidon/set-244/gloves/GlovesSMPoseidonMale.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-244/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 245,
+      "file": "Data/Eminence/mustation/poseidon/set-245/gloves/GlovesMGPoseidonMale.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-245/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 246,
+      "file": "Data/Eminence/mustation/poseidon/set-246/gloves/glovemale101.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-246/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 247,
+      "file": "Data/Eminence/mustation/poseidon/set-247/gloves/GlovesDLPoseidonMale.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-247/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 248,
+      "file": "Data/Eminence/mustation/poseidon/set-248/gloves/glovemale102.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-248/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 249,
+      "file": "Data/Eminence/mustation/poseidon/set-249/gloves/glovemale100.bmd",
+      "textureFolders": [
+        "Eminence/mustation/poseidon/set-249/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 250,
+      "file": "Data/Eminence/mustation/diamond/set-250/gloves/glovemale07.bmd",
+      "textureFolders": [
+        "Eminence/mustation/diamond/set-250/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 251,
+      "file": "Data/Eminence/mustation/supreme/set-251/gloves/glovemale94.bmd",
+      "textureFolders": [
+        "Eminence/mustation/supreme/set-251/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 252,
+      "file": "Data/Eminence/mustation/vamp/set-252/gloves/glovemale100.bmd",
+      "textureFolders": [
+        "Eminence/mustation/vamp/set-252/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 253,
+      "file": "Data/Eminence/mustation/vamp/set-253/gloves/glovemale101.bmd",
+      "textureFolders": [
+        "Eminence/mustation/vamp/set-253/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 254,
+      "file": "Data/Eminence/mustation/kronus-2-0/set-254/gloves/glovemale132.bmd",
+      "textureFolders": [
+        "Eminence/mustation/kronus-2-0/set-254/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 255,
+      "file": "Data/Eminence/mustation/kronus-2-0/set-255/gloves/glovemale131.bmd",
+      "textureFolders": [
+        "Eminence/mustation/kronus-2-0/set-255/gloves"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 256,
+      "file": "Data/Eminence/natal/black-xmas/set-256/glove/glovemale370.bmd",
+      "textureFolders": [
+        "Eminence/natal/black-xmas/set-256/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 257,
+      "file": "Data/Eminence/natal/christmas-black/set-257/glove/glovemale391.bmd",
+      "textureFolders": [
+        "Eminence/natal/christmas-black/set-257/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 258,
+      "file": "Data/Eminence/natal/christmas-black/set-258/glove/glovemale392.bmd",
+      "textureFolders": [
+        "Eminence/natal/christmas-black/set-258/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 259,
+      "file": "Data/Eminence/natal/poison/set-259/glove/glovemale295.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-259/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 260,
+      "file": "Data/Eminence/natal/poison/set-260/glove/glovemale296.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-260/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 261,
+      "file": "Data/Eminence/natal/poison/set-261/glove/glovemale297.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-261/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 262,
+      "file": "Data/Eminence/natal/poison/set-262/glove/glovemale298.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-262/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 263,
+      "file": "Data/Eminence/natal/poison/set-263/glove/glovemale299.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-263/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 264,
+      "file": "Data/Eminence/natal/poison/set-264/glove/glovemale300.bmd",
+      "textureFolders": [
+        "Eminence/natal/poison/set-264/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 265,
+      "file": "Data/Eminence/natal/ancestral/set-265/glove/glovemale283.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-265/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 266,
+      "file": "Data/Eminence/natal/ancestral/set-266/glove/glovemale284.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-266/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 267,
+      "file": "Data/Eminence/natal/ancestral/set-267/glove/glovemale285.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-267/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 268,
+      "file": "Data/Eminence/natal/ancestral/set-268/glove/glovemale286.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-268/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 269,
+      "file": "Data/Eminence/natal/ancestral/set-269/glove/glovemale287.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-269/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 270,
+      "file": "Data/Eminence/natal/ancestral/set-270/glove/glovemale288.bmd",
+      "textureFolders": [
+        "Eminence/natal/ancestral/set-270/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 271,
+      "file": "Data/Eminence/mustation/cobra-v2/set-271/glove/glovemale107.bmd",
+      "textureFolders": [
+        "Eminence/mustation/cobra-v2/set-271/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 272,
+      "file": "Data/Eminence/mustation/gold-black-03/set-272/glove/glovemale44.bmd",
+      "textureFolders": [
+        "Eminence/mustation/gold-black-03/set-272/glove",
+        "Player",
+        "Item"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 273,
+      "file": "Data/Eminence/kits/glory-m/glovemale138.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 274,
+      "file": "Data/Eminence/kits/glory-f/GloveMale139.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 275,
+      "file": "Data/Eminence/kits/aniversary-m/GloveMale141.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 276,
+      "file": "Data/Eminence/kits/aniversary-f/GloveMale140.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0038,
+        "bodyHeight": -70
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -70
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    }
+  ]
+}

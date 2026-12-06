@@ -1,0 +1,5409 @@
+{
+  "formatVersion": 1,
+  "group": 8,
+  "items": [
+    {
+      "number": 0,
+      "name": {
+        "en": "Bronze Armor",
+        "de": "Bronzerüstung",
+        "es": "Armadura de Bronce",
+        "pl": "Brązowa zbroja",
+        "pt": "Armadura de bronze"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 18,
+      "durability": 34,
+      "defense": 14,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 1,
+      "name": {
+        "en": "Dragon Armor",
+        "de": "Drachenrüstung",
+        "es": "Armadura Dragón",
+        "pl": "Smocza zbroja",
+        "pt": "Armadura do dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 59,
+      "durability": 68,
+      "defense": 37,
+      "attackType": 4,
+      "requirements": {
+        "strength": 120,
+        "dexterity": 30
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 2,
+      "name": {
+        "en": "Pad Armor",
+        "de": "Polsterrüstung",
+        "es": "Armadura Rellena",
+        "pl": "Pikowana zbroja",
+        "pt": "Armadura acolchoada"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 10,
+      "durability": 28,
+      "defense": 7,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 3,
+      "name": {
+        "en": "Legendary Armor",
+        "de": "Legendäre Rüstung",
+        "es": "Armadura Legendaria",
+        "pl": "Legendarna zbroja",
+        "pt": "Armadura lendária"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 56,
+      "durability": 42,
+      "defense": 22,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 4,
+      "name": {
+        "en": "Bone Armor",
+        "de": "Knochenrüstung",
+        "es": "Armadura de Hueso",
+        "pl": "Kościana zbroja",
+        "pt": "Armadura de osso"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 22,
+      "durability": 30,
+      "defense": 13,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 5,
+      "name": {
+        "en": "Leather Armor",
+        "de": "Lederrüstung",
+        "es": "Armadura de Cuero",
+        "pl": "Skórzana zbroja",
+        "pt": "Armadura de couro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 10,
+      "durability": 30,
+      "defense": 10,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 6,
+      "name": {
+        "en": "Scale Armor",
+        "de": "Schuppenrüstung",
+        "es": "Armadura de Escamas",
+        "pl": "Łuskowa zbroja",
+        "pt": "Armadura de escamas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 28,
+      "durability": 40,
+      "defense": 18,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 7,
+      "name": {
+        "en": "Sphinx Armor",
+        "de": "Sphinxrüstung",
+        "es": "Armadura Esfinge",
+        "pl": "Zbroja Sfinksa",
+        "pt": "Armadura da esfinge"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 38,
+      "durability": 36,
+      "defense": 17,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 8,
+      "name": {
+        "en": "Brass Armor",
+        "de": "Messingrüstung",
+        "es": "Armadura de Metal",
+        "pl": "Mosiężna zbroja",
+        "pt": "Armadura de latão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 38,
+      "durability": 44,
+      "defense": 22,
+      "attackType": 4,
+      "requirements": {
+        "strength": 100,
+        "dexterity": 30
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 9,
+      "name": {
+        "en": "Plate Armor",
+        "de": "Plattenrüstung",
+        "es": "Armadura de Plata",
+        "pl": "Płytowa zbroja",
+        "pt": "Armadura de placa"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 48,
+      "durability": 50,
+      "defense": 30,
+      "attackType": 4,
+      "requirements": {
+        "strength": 130
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 10,
+      "name": {
+        "en": "Vine Armor",
+        "de": "Rankenrüstung",
+        "es": "Armadura Vid",
+        "pl": "Zbroja z pnączy",
+        "pt": "Armadura da vinha"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 10,
+      "durability": 22,
+      "defense": 8,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 11,
+      "name": {
+        "en": "Silk Armor",
+        "de": "Seidenrüstung",
+        "es": "Armadura de Seda",
+        "pl": "Jedwabna zbroja",
+        "pt": "Armadura de seda"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 20,
+      "durability": 26,
+      "defense": 12,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 12,
+      "name": {
+        "en": "Wind Armor",
+        "de": "Windrüstung",
+        "es": "Armadura Viento",
+        "pl": "Zbroja Wiatru",
+        "pt": "Armadura do vento"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 32,
+      "durability": 32,
+      "defense": 16,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 13,
+      "name": {
+        "en": "Spirit Armor",
+        "de": "Geisterrüstung",
+        "es": "Armadura Espíritu",
+        "pl": "Zbroja Ducha",
+        "pt": "Armadura do espírito"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 44,
+      "durability": 38,
+      "defense": 21,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 14,
+      "name": {
+        "en": "Guardian Armor",
+        "de": "Wächterrüstung",
+        "es": "Armadura Guardián",
+        "pl": "Zbroja Strażnika",
+        "pt": "Armadura do guardião"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 57,
+      "durability": 45,
+      "defense": 29,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 15,
+      "name": {
+        "en": "Storm Crow Armor",
+        "de": "Sturmkrähenrüstung",
+        "es": "Armadura Cuervo de Tormenta",
+        "pl": "Zbroja Burzowej Wrony",
+        "pt": "Arm. do Corvo da Tempestade"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 80,
+      "durability": 80,
+      "defense": 44,
+      "attackType": 4,
+      "requirements": {
+        "strength": 150,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 16,
+      "name": {
+        "en": "Black Dragon Armor",
+        "de": "Schwarzdrachenrüstung",
+        "es": "Armadura Dragón Negro",
+        "pl": "Zbroja Czarnego Smoka",
+        "pt": "Armadura do dragão negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 90,
+      "durability": 74,
+      "defense": 48,
+      "attackType": 4,
+      "requirements": {
+        "strength": 170,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 17,
+      "name": {
+        "en": "Dark Phoenix Armor",
+        "de": "Dunkelphönixrüstung",
+        "es": "Armadura Fénix Oscuro",
+        "pl": "Zbroja Mrocznego Feniksa",
+        "pt": "Armadura da fênix negra"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 100,
+      "durability": 80,
+      "defense": 63,
+      "attackType": 4,
+      "requirements": {
+        "strength": 214,
+        "dexterity": 65
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 18,
+      "name": {
+        "en": "Grand Soul Armor",
+        "de": "Großseelenrüstung",
+        "es": "Armadura Gran Alma",
+        "pl": "Zbroja Wielkiej Duszy",
+        "pt": "Armadura da grande alma"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 91,
+      "durability": 67,
+      "defense": 33,
+      "attackType": 4,
+      "requirements": {
+        "strength": 59,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 19,
+      "name": {
+        "en": "Divine Armor",
+        "de": "Göttliche Rüstung",
+        "es": "Armadura Divina",
+        "pl": "Boska zbroja",
+        "pt": "Armadura divina"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 92,
+      "durability": 74,
+      "defense": 44,
+      "attackType": 4,
+      "requirements": {
+        "strength": 50,
+        "dexterity": 110
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 20,
+      "name": {
+        "en": "Thunder Hawk Armor",
+        "de": "Donnerfalkenrüstung",
+        "es": "Armadura Halcón de Trueno",
+        "pl": "Zbroja Gromowego Jastrzębia",
+        "pt": "Armadura de Thunder Hawk"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 107,
+      "durability": 82,
+      "defense": 60,
+      "attackType": 4,
+      "requirements": {
+        "strength": 170,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 21,
+      "name": {
+        "en": "Great Dragon Armor",
+        "de": "Großartige Drachenrüstung",
+        "es": "Armadura Gran Dragón",
+        "pl": "Zbroja Wielkiego Smoka",
+        "pt": "Armadura do grande dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 126,
+      "durability": 86,
+      "defense": 75,
+      "attackType": 4,
+      "requirements": {
+        "strength": 200,
+        "dexterity": 58
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 22,
+      "name": {
+        "en": "Dark Soul Armor",
+        "de": "Dunkelseelenrüstung",
+        "es": "Armadura Gran Oscura",
+        "pl": "Zbroja Mrocznej Duszy",
+        "pt": "Armadura da alma negra"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 122,
+      "durability": 75,
+      "defense": 43,
+      "attackType": 4,
+      "requirements": {
+        "strength": 55,
+        "dexterity": 18
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 23,
+      "name": {
+        "en": "Hurricane Armor",
+        "de": "Orkanrüstung",
+        "es": "Armadura Huracán",
+        "pl": "Zbroja Huraganu",
+        "pt": "Armadura do furacão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 128,
+      "durability": 90,
+      "defense": 73,
+      "attackType": 4,
+      "requirements": {
+        "strength": 162,
+        "dexterity": 66
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 24,
+      "name": {
+        "en": "Red Sprit Armor",
+        "de": "Rotgeisterrüstung",
+        "es": "Armadura Espíritu Rojo",
+        "pl": "Zbroja Czerwonego Ducha",
+        "pt": "Armadura do espírito vermelho"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 109,
+      "durability": 80,
+      "defense": 55,
+      "attackType": 4,
+      "requirements": {
+        "strength": 52,
+        "dexterity": 115
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 25,
+      "name": {
+        "en": "Light Plate Armor",
+        "de": "Leichtplattenrüstung",
+        "es": "Armadura Plata de Luz",
+        "pl": "Lekka zbroja płytowa",
+        "pt": "Armadura de placa leve"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 62,
+      "durability": 42,
+      "defense": 25,
+      "attackType": 4,
+      "requirements": {
+        "strength": 70,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 26,
+      "name": {
+        "en": "Adamantine Armor",
+        "de": "Adamantrüstung",
+        "es": "Armadura Adamantina",
+        "pl": "Adamantytowa zbroja",
+        "pt": "Armadura de adamantina"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 78,
+      "durability": 56,
+      "defense": 36,
+      "attackType": 4,
+      "requirements": {
+        "strength": 77,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 27,
+      "name": {
+        "en": "Dark Steel Armor",
+        "de": "Dunkelstahlrüstung",
+        "es": "Armadura Acero Oscuro",
+        "pl": "Zbroja z mrocznej stali",
+        "pt": "Armadura de aço negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 96,
+      "durability": 70,
+      "defense": 43,
+      "attackType": 4,
+      "requirements": {
+        "strength": 84,
+        "dexterity": 22
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 28,
+      "name": {
+        "en": "Dark Master Armor",
+        "de": "Dunkelmeisterrüstung",
+        "es": "Armadura Amo Oscuro",
+        "pl": "Zbroja Mrocznego Mistrza",
+        "pt": "Armadura do Mestre negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 117,
+      "durability": 78,
+      "defense": 51,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 29,
+      "name": {
+        "en": "Dragon Knight Armor",
+        "de": "Drachenritterrüstung",
+        "es": "Armadura Caballero Dragón",
+        "pl": "Zbroja Smoczego Rycerza",
+        "pt": "Armadura do cavaleiro dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 88,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 170,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 30,
+      "name": {
+        "en": "Venom Mist Armor",
+        "de": "Giftnebelrüstung",
+        "es": "Armadura Bruma de Veneno",
+        "pl": "Zbroja Jadowitej Mgły",
+        "pt": "Armadura da névoa de veneno"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 57,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 44,
+        "dexterity": 15
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 31,
+      "name": {
+        "en": "Sylphid Ray Armor",
+        "de": "Sylphenstrahlrüstung",
+        "es": "Armadura Rayo de Sílfide",
+        "pl": "Zbroja Sylphid Ray",
+        "pt": "Armadura do raio silfídico"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 68,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 38,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 32,
+      "name": {
+        "en": "Volcano Armor",
+        "de": "Vulkanrüstung",
+        "es": "Armadura Volcán",
+        "pl": "Zbroja Wulkanu",
+        "pt": "Armadura do vulcão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 147,
+      "durability": 95,
+      "defense": 86,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 145,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 33,
+      "name": {
+        "en": "Sunlight Armor",
+        "de": "Sonnenlichtrüstung",
+        "es": "Armadura Luz Solar",
+        "pl": "Zbroja Słońca",
+        "pt": "Armadura da luz do sol"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 147,
+      "durability": 82,
+      "defense": 64,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 16
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 34,
+      "name": {
+        "en": "Ashcrow Armor",
+        "de": "Aschkrähenrüstung",
+        "es": "Armadura Cuervo Ceniza",
+        "pl": "Zbroja Ashcrow",
+        "pt": "Armadura de Ashcrow"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 75,
+      "durability": 72,
+      "defense": 42,
+      "requirements": {
+        "strength": 160,
+        "dexterity": 50
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 35,
+      "name": {
+        "en": "Eclipse Armor",
+        "de": "Finsternisrüstung",
+        "es": "Armadura Eclipse",
+        "pl": "Zbroja Zaćmienia",
+        "pt": "Armadura do eclipse"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 75,
+      "durability": 54,
+      "defense": 27,
+      "requirements": {
+        "strength": 53,
+        "dexterity": 12
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      }
+    },
+    {
+      "number": 36,
+      "name": {
+        "en": "Iris Armor",
+        "de": "Iris-Rüstung",
+        "es": "Armadura Iris",
+        "pl": "Zbroja Iris",
+        "pt": "Armadura de Iris"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 75,
+      "durability": 59,
+      "defense": 36,
+      "requirements": {
+        "strength": 50,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 37,
+      "name": {
+        "en": "Valiant Armor",
+        "de": "Kühne Rüstung",
+        "es": "Armadura Valiente",
+        "pl": "Waleczna zbroja",
+        "pt": "Armadura do valor"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 105,
+      "durability": 81,
+      "defense": 52,
+      "requirements": {
+        "strength": 155,
+        "dexterity": 50
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 38,
+      "name": {
+        "en": "Glorious Armor",
+        "de": "Glorreiche Rüstung",
+        "es": "Armadura Gloriosa",
+        "pl": "Chwalebna zbroja",
+        "pt": "Armadura gloriosa"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 105,
+      "durability": 74,
+      "defense": 47,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 39,
+      "name": {
+        "en": "Violent Wind Armor",
+        "de": "Sturmwindrüstung",
+        "es": "Armadura Viento Violento",
+        "pl": "Zbroja Gwałtownego Wiatru",
+        "pt": "Armadura do vento violento"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 34,
+      "durability": 36,
+      "defense": 22,
+      "attackType": 4,
+      "requirements": {
+        "strength": 39
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 40,
+      "name": {
+        "en": "Red Wing Armor",
+        "de": "Rotschwingenrüstung",
+        "es": "Armadura Ala Roja",
+        "pl": "Zbroja Czerwonego Skrzydła",
+        "pt": "Armadura da asa vermelha"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 56,
+      "durability": 42,
+      "defense": 28,
+      "attackType": 4,
+      "requirements": {
+        "strength": 35,
+        "dexterity": 8
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 41,
+      "name": {
+        "en": "Ancient Armor",
+        "de": "Uralte Rüstung",
+        "es": "Armadura Antigua",
+        "pl": "Pradawna zbroja",
+        "pt": "Armadura antiga"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 75,
+      "durability": 54,
+      "defense": 35,
+      "attackType": 4,
+      "requirements": {
+        "strength": 52,
+        "dexterity": 16
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 42,
+      "name": {
+        "en": "Demonic Armor",
+        "de": "Dämonische Rüstung",
+        "es": "Armadura Demoníaca",
+        "pl": "Demoniczna zbroja",
+        "pt": "Armadura demoníaca"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 91,
+      "durability": 67,
+      "defense": 45,
+      "requirements": {
+        "strength": 60,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 43,
+      "name": {
+        "en": "Storm Blitz Armor",
+        "de": "Sturmblitzrüstung",
+        "es": "Armadura Ráfaga Tormentosa",
+        "pl": "Zbroja Burzowego Błysku",
+        "pt": "Arm. Relâmpago de Tempestade"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 122,
+      "durability": 75,
+      "defense": 56,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 57,
+        "dexterity": 19
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 44,
+      "name": {
+        "en": "Eternal Wing Armor",
+        "de": "Ewigschwingenrüstung",
+        "es": "Armadura Ala Eterna",
+        "pl": "Zbroja Wiecznego Skrzydła",
+        "pt": "Armadura da asa eterna"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 131,
+      "durability": 86,
+      "defense": 49,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 20,
+        "energy": 170
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 45,
+      "name": {
+        "en": "Titan  Armor",
+        "de": "Titanenrüstung",
+        "es": "Armadura Titán",
+        "pl": "Zbroja Tytana",
+        "pt": "Armadura do titã"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 132,
+      "durability": 86,
+      "defense": 81,
+      "requirements": {
+        "level": 380,
+        "strength": 222,
+        "dexterity": 32
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 46,
+      "name": {
+        "en": "Brave Armor",
+        "de": "Tapfere Rüstung",
+        "es": "Armadura Valerosa",
+        "pl": "Zbroja Śmiałka",
+        "pt": "Armadura da coragem"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 128,
+      "durability": 86,
+      "defense": 62,
+      "requirements": {
+        "level": 380,
+        "strength": 74,
+        "dexterity": 162
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 47,
+      "name": {
+        "en": "Phantom  Armor",
+        "de": "Phantom-Rüstung",
+        "es": "Armadura Fantasma",
+        "pl": "Zbroja Widma",
+        "pt": "Armadura do fantasma"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 131,
+      "durability": 86,
+      "defense": 80,
+      "requirements": {
+        "level": 380,
+        "strength": 212,
+        "dexterity": 57
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 48,
+      "name": {
+        "en": "Destroy Armor",
+        "de": "Zerstörerrüstung",
+        "es": "Armadura Destructora",
+        "pl": "Zbroja Zniszczenia",
+        "pt": "Armadura da destruição"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 125,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 19,
+        "energy": 165
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 49,
+      "name": {
+        "en": "Seraphim Armor",
+        "de": "Seraphim-Rüstung",
+        "es": "Armadura Serafín",
+        "pl": "Zbroja Serafina",
+        "pt": "Armadura do serafim"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 129,
+      "durability": 86,
+      "defense": 60,
+      "requirements": {
+        "level": 380,
+        "strength": 55,
+        "dexterity": 197
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 50,
+      "name": {
+        "en": "Faith Armor",
+        "de": "Glaubensrüstung",
+        "es": "Armadura de Fe",
+        "pl": "Zbroja Wiary",
+        "pt": "Armadura da fé"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 122,
+      "durability": 86,
+      "defense": 52,
+      "requirements": {
+        "level": 380,
+        "strength": 32,
+        "dexterity": 29,
+        "energy": 138
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 51,
+      "name": {
+        "en": "Royal Armor",
+        "de": "Königliche Rüstung",
+        "es": "Armadura Real",
+        "pl": "Królewska zbroja",
+        "pt": "Armadura real"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 132,
+      "durability": 86,
+      "defense": 58,
+      "requirements": {
+        "level": 380,
+        "strength": 105,
+        "dexterity": 38
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 52,
+      "name": {
+        "en": "Hades Armor",
+        "de": "Hades-Rüstung",
+        "es": "Armadura Hades",
+        "pl": "Zbroja Hadesa",
+        "pt": "Armadura de Hades"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 129,
+      "durability": 86,
+      "defense": 50,
+      "requirements": {
+        "level": 380,
+        "strength": 60,
+        "dexterity": 15,
+        "energy": 181
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      }
+    },
+    {
+      "number": 53
+    },
+    {
+      "number": 59,
+      "name": {
+        "en": "Sacred Fire Armor",
+        "de": "Heiligfeuerrüstung",
+        "es": "Armadura de Fuego Sagrado",
+        "pl": "Zbroja Świętego Ognia",
+        "pt": "Armadura de Fogo Sagrado"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 66,
+      "durability": 52,
+      "defense": 43,
+      "attackType": 1,
+      "requirements": {
+        "strength": 85,
+        "vitality": 75
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 60,
+      "name": {
+        "en": "Storm Jahad Armor",
+        "de": "Sturm-Jahad-Rüstung",
+        "es": "Armadura de Tormenta Zahard",
+        "pl": "Zbroja Storm Jahad",
+        "pt": "Armadura de Tempestade Zahard"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 82,
+      "durability": 68,
+      "defense": 51,
+      "requirements": {
+        "strength": 100,
+        "vitality": 90
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 61,
+      "name": {
+        "en": "Piercing Groove Armor",
+        "de": "Durchbohrerrüstung",
+        "es": "Armadura de Tallo Perforador",
+        "pl": "Zbroja Piercing Groove",
+        "pt": "Armadura de Entalhe Perfurante"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 101,
+      "durability": 82,
+      "defense": 59,
+      "requirements": {
+        "strength": 115,
+        "vitality": 100
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 62,
+      "name": {
+        "en": "Scale Armor",
+        "de": "Schuppenrüstung",
+        "es": "Armadura de Escamas",
+        "pl": "Łuskowa zbroja",
+        "pt": "Armadura de escama"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 28,
+      "durability": 255,
+      "defense": 21,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 63,
+      "name": {
+        "en": "Silk Armor",
+        "de": "Seidenrüstung",
+        "es": "Armadura de Seda",
+        "pl": "Jedwabna zbroja",
+        "pt": "Armadura de seda"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 20,
+      "durability": 255,
+      "defense": 14,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 64,
+      "name": {
+        "en": "Sphinx Armor",
+        "de": "Sphinxrüstung",
+        "es": "Armadura Esfinge",
+        "pl": "Zbroja Sfinksa",
+        "pt": "Armadura de Esfinge"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 38,
+      "durability": 255,
+      "defense": 19,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 65,
+      "name": {
+        "en": "Violent Wind Armor",
+        "de": "Sturmwindrüstung",
+        "es": "Armadura Viento Violento",
+        "pl": "Zbroja Gwałtownego Wiatru",
+        "pt": "Armadura do vento violento"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 34,
+      "durability": 255,
+      "defense": 26,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 66,
+      "name": {
+        "en": "Adamantine Armor",
+        "de": "Adamantrüstung",
+        "es": "Armadura Adamantina",
+        "pl": "Adamantytowa zbroja",
+        "pt": "Armadura de adamantina"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 78,
+      "durability": 255,
+      "defense": 39,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 67,
+      "name": {
+        "en": "Dragon Armor",
+        "de": "Drachenrüstung",
+        "es": "Armadura Dragón",
+        "pl": "Smocza zbroja",
+        "pt": "Armadura de Dragão"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 59,
+      "durability": 255,
+      "defense": 42,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 68,
+      "name": {
+        "en": "Guardian Armor",
+        "de": "Wächterrüstung",
+        "es": "Armadura Guardián",
+        "pl": "Zbroja Strażnika",
+        "pt": "Armadura de Guardião"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 57,
+      "durability": 255,
+      "defense": 29,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 69,
+      "name": {
+        "en": "Legendary Armor",
+        "de": "Legendäre Rüstung",
+        "es": "Armadura Legendaria",
+        "pl": "Legendarna zbroja",
+        "pt": "Armadura Lendária"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 24,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 70,
+      "name": {
+        "en": "Red Wing Armor",
+        "de": "Rotschwingenrüstung",
+        "es": "Armadura Ala Roja",
+        "pl": "Zbroja Czerwonego Skrzydła",
+        "pt": "Armadura da asa vermelha"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 31,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 71,
+      "name": {
+        "en": "Atlans Armor",
+        "de": "Atlans-Rüstung",
+        "es": "Armadura Cuervo de Tormenta",
+        "pl": "Zbroja Atlans",
+        "pt": "Armadura do corvo da tempestade"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 80,
+      "durability": 255,
+      "defense": 47,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 72,
+      "name": {
+        "en": "Storm Jahad Armor",
+        "de": "Sturm-Jahad-Rüstung",
+        "es": "Armadura de Tormenta Zahard",
+        "pl": "Zbroja Storm Jahad",
+        "pt": "Armadura de Tempestade Zahard"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 82,
+      "durability": 255,
+      "defense": 43,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 73,
+      "name": {
+        "en": "Phoenix Soul Armor",
+        "de": "Phönixseelenrüstung",
+        "es": "Armadura de Alma de Fénix",
+        "pl": "Zbroja Duszy Feniksa",
+        "pt": "Armadura de Alma de Fênix"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 143,
+      "durability": 88,
+      "defense": 78,
+      "requirements": {
+        "level": 380,
+        "strength": 97,
+        "vitality": 85
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 100,
+      "name": {
+        "en": "Celestial Armor",
+        "pt": "Armadura Celestial"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "name": {
+        "en": "Celestial F Armor",
+        "pt": "Armadura Celestial F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "name": {
+        "en": "Death Shadow Armor",
+        "pt": "Armadura Death Shadow"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "name": {
+        "en": "Death Shadow F Armor",
+        "pt": "Armadura Death Shadow F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "name": {
+        "en": "Titanium Blue Armor",
+        "pt": "Armadura Titanium Blue"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 105,
+      "name": {
+        "en": "Titanium Blue F Armor",
+        "pt": "Armadura Titanium Blue F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 106,
+      "name": {
+        "en": "Necromancer Armor",
+        "pt": "Armadura Necromancer"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "name": {
+        "en": "Necromancer F Armor",
+        "pt": "Armadura Necromancer F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "name": {
+        "en": "Fable Black Armor",
+        "pt": "Armadura Fable Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "name": {
+        "en": "Fable Black F Armor",
+        "pt": "Armadura Fable Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "name": {
+        "en": "White Armor",
+        "pt": "Armadura White"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "name": {
+        "en": "Itachi Armor",
+        "pt": "Armadura Itachi"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "name": {
+        "en": "Sasuke Armor",
+        "pt": "Armadura Sasuke"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "name": {
+        "en": "Goku Black Armor",
+        "pt": "Armadura Goku Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "name": {
+        "en": "Goku Black Rose Armor",
+        "pt": "Armadura Goku Black Rose"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 115,
+      "name": {
+        "en": "Black Hell Armor",
+        "pt": "Armadura Black Hell"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 116,
+      "name": {
+        "en": "Eminence Plague Armor",
+        "pt": "Armadura Peste Eminence"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence Plague: +550 max HP",
+            "pt": "Peste Eminence: +550 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +400 max SD",
+            "pt": "Peste Eminence: +400 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +70 defense",
+            "pt": "Peste Eminence: +70 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 117,
+      "name": {
+        "en": "Eminence Plague F Armor",
+        "pt": "Armadura Peste Eminence F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence Plague: +550 max HP",
+            "pt": "Peste Eminence: +550 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +400 max SD",
+            "pt": "Peste Eminence: +400 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +70 defense",
+            "pt": "Peste Eminence: +70 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 118,
+      "name": {
+        "en": "Archangel Black Armor",
+        "pt": "Armadura Archangel Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 119,
+      "name": {
+        "en": "Archangel Black F Armor",
+        "pt": "Armadura Archangel Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 120,
+      "name": {
+        "en": "Black Pumpkin Armor",
+        "pt": "Armadura Black Pumpkin"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 121,
+      "name": {
+        "en": "Black Pumpkin F Armor",
+        "pt": "Armadura Black Pumpkin F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 122,
+      "name": {
+        "en": "Ninja Armor",
+        "pt": "Armadura Ninja"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "name": {
+        "en": "Ninja F Armor",
+        "pt": "Armadura Ninja F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 124,
+      "name": {
+        "en": "Cumber Armor",
+        "pt": "Armadura Cumber"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 125,
+      "name": {
+        "en": "Shibai Otsutsuki Armor",
+        "pt": "Armadura Shibai Otsutsuki"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 126,
+      "name": {
+        "en": "Ares Armor",
+        "pt": "Armadura Ares"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "name": {
+        "en": "Madara Armor",
+        "pt": "Armadura Madara"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 128,
+      "name": {
+        "en": "Gold Black Armor",
+        "pt": "Armadura Gold Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 129,
+      "name": {
+        "en": "Legacy Armor",
+        "pt": "Armadura Legacy"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 119,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 130,
+      "name": {
+        "en": "Legacy F Armor",
+        "pt": "Armadura Legacy F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 92,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 131,
+      "name": {
+        "en": "Smoke Armor",
+        "pt": "Armadura Smoke"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 119,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 132,
+      "name": {
+        "en": "Smoke F Armor",
+        "pt": "Armadura Smoke F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 92,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 240,
+      "name": {
+        "en": "Armor Skull",
+        "pt": "Armadura Skull"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 241,
+      "name": {
+        "en": "Armor Knight Love F",
+        "pt": "Armadura Knight Love F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 242,
+      "name": {
+        "en": "Armor Knight Love M",
+        "pt": "Armadura Knight Love M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 243,
+      "name": {
+        "en": "Armor Poseidon Elf",
+        "pt": "Armadura Poseidon Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 244,
+      "name": {
+        "en": "Armor Poseidon SM",
+        "pt": "Armadura Poseidon SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 245,
+      "name": {
+        "en": "Armor Poseidon MG",
+        "pt": "Armadura Poseidon MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 246,
+      "name": {
+        "en": "Armor Poseidon RF",
+        "pt": "Armadura Poseidon RF"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 247,
+      "name": {
+        "en": "Armor Poseidon DL",
+        "pt": "Armadura Poseidon DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 248,
+      "name": {
+        "en": "Armor Poseidon Summoner",
+        "pt": "Armadura Poseidon Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 249,
+      "name": {
+        "en": "Armor Poseidon BK",
+        "pt": "Armadura Poseidon BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 250,
+      "name": {
+        "en": "Armor Diamond",
+        "pt": "Armadura Diamond"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 251,
+      "name": {
+        "en": "Armor Supreme",
+        "pt": "Armadura Supreme"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 252,
+      "name": {
+        "en": "Armor Vamp M",
+        "pt": "Armadura Vamp M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 253,
+      "name": {
+        "en": "Armor Vamp F",
+        "pt": "Armadura Vamp F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 254,
+      "name": {
+        "en": "Armor Kronus 2.0 F",
+        "pt": "Armadura Kronus 2.0 F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 255,
+      "name": {
+        "en": "Armor Kronus 2.0 M",
+        "pt": "Armadura Kronus 2.0 M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 256,
+      "name": {
+        "en": "Armor Black Xmas",
+        "pt": "Armadura Black Xmas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 257,
+      "name": {
+        "en": "Armor Christmas Black M",
+        "pt": "Armadura Christmas Black M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 258,
+      "name": {
+        "en": "Armor Christmas Black F",
+        "pt": "Armadura Christmas Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 259,
+      "name": {
+        "en": "Armor Poison Christmas SM",
+        "pt": "Armadura Poison Christmas SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 260,
+      "name": {
+        "en": "Armor Poison Christmas BK",
+        "pt": "Armadura Poison Christmas BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 261,
+      "name": {
+        "en": "Armor Poison Christmas Elf",
+        "pt": "Armadura Poison Christmas Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 262,
+      "name": {
+        "en": "Armor Poison Christmas MG",
+        "pt": "Armadura Poison Christmas MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 263,
+      "name": {
+        "en": "Armor Poison Christmas DL",
+        "pt": "Armadura Poison Christmas DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 264,
+      "name": {
+        "en": "Armor Poison Christmas Summoner",
+        "pt": "Armadura Poison Christmas Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 265,
+      "name": {
+        "en": "Armor Ancestral Christmas SM",
+        "pt": "Armadura Ancestral Christmas SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 266,
+      "name": {
+        "en": "Armor Ancestral Christmas BK",
+        "pt": "Armadura Ancestral Christmas BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 267,
+      "name": {
+        "en": "Armor Ancestral Christmas Elf",
+        "pt": "Armadura Ancestral Christmas Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 268,
+      "name": {
+        "en": "Armor Ancestral Christmas MG",
+        "pt": "Armadura Ancestral Christmas MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 269,
+      "name": {
+        "en": "Armor Ancestral Christmas DL",
+        "pt": "Armadura Ancestral Christmas DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 270,
+      "name": {
+        "en": "Armor Ancestral Christmas Summoner",
+        "pt": "Armadura Ancestral Christmas Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 271,
+      "name": {
+        "en": "Armor Cobra V2",
+        "pt": "Armadura Cobra V2"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 272,
+      "name": {
+        "en": "Armor Gold Black",
+        "pt": "Armadura Gold Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 273,
+      "name": {
+        "en": "Armor Glory of Divine M",
+        "pt": "Armadura Glory of Divine M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 274,
+      "name": {
+        "en": "Armor Glory of Divine F",
+        "pt": "Armadura Glory of Divine F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 275,
+      "name": {
+        "en": "Armor Aniversary M",
+        "pt": "Armadura Aniversary M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 276,
+      "name": {
+        "en": "Armor Aniversary F",
+        "pt": "Armadura Aniversary F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}

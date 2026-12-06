@@ -1,0 +1,5426 @@
+{
+  "formatVersion": 1,
+  "group": 11,
+  "items": [
+    {
+      "number": 0,
+      "name": {
+        "en": "Bronze Boots",
+        "de": "Bronzestiefel",
+        "es": "Botas de Bronce",
+        "pl": "Brązowe buty",
+        "pt": "Botas de bronze"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 12,
+      "durability": 34,
+      "defense": 4,
+      "walkSpeed": 10,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 1,
+      "name": {
+        "en": "Dragon Boots",
+        "de": "Drachenstiefel",
+        "es": "Botas Dragón",
+        "pl": "Smocze buty",
+        "pt": "Botas do dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 54,
+      "durability": 68,
+      "defense": 15,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 120,
+        "dexterity": 30
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 2,
+      "name": {
+        "en": "Pad Boots",
+        "de": "Polsterstiefel",
+        "es": "Botas Rellenas",
+        "pl": "Pikowane buty",
+        "pt": "Botas acolchoadas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 4,
+      "durability": 28,
+      "defense": 3,
+      "walkSpeed": 10,
+      "attackType": 4,
+      "requirements": {
+        "strength": 20
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 3,
+      "name": {
+        "en": "Legendary Boots",
+        "de": "Legendäre Stiefel",
+        "es": "Botas Legendarias",
+        "pl": "Legendarne buty",
+        "pt": "Botas lendárias"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 46,
+      "durability": 42,
+      "defense": 12,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 4,
+      "name": {
+        "en": "Bone Boots",
+        "de": "Knochenstiefel",
+        "es": "Botas de Hueso",
+        "pl": "Kościane buty",
+        "pt": "Botas de osso"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 16,
+      "durability": 30,
+      "defense": 6,
+      "walkSpeed": 6,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 5,
+      "name": {
+        "en": "Leather Boots",
+        "de": "Lederstiefel",
+        "es": "Botas de Cuero",
+        "pl": "Skórzane buty",
+        "pt": "Botas de couro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 5,
+      "durability": 30,
+      "defense": 2,
+      "walkSpeed": 12,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 6,
+      "name": {
+        "en": "Scale Boots",
+        "de": "Schuppenstiefel",
+        "es": "Botas de Escamas",
+        "pl": "Łuskowe buty",
+        "pt": "Botas de escamas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 22,
+      "durability": 40,
+      "defense": 8,
+      "walkSpeed": 8,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 7,
+      "name": {
+        "en": "Sphinx Boots",
+        "de": "Sphinxstiefel",
+        "es": "Botas Esfinge",
+        "pl": "Buty Sfinksa",
+        "pt": "Botas da esfinge"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 30,
+      "durability": 36,
+      "defense": 9,
+      "walkSpeed": 8,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 8,
+      "name": {
+        "en": "Brass Boots",
+        "de": "Messingstiefel",
+        "es": "Botas de Metal",
+        "pl": "Mosiężne buty",
+        "pt": "Botas de latão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 32,
+      "durability": 44,
+      "defense": 10,
+      "walkSpeed": 6,
+      "attackType": 4,
+      "requirements": {
+        "strength": 100,
+        "dexterity": 30
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 9,
+      "name": {
+        "en": "Plate Boots",
+        "de": "Plattenstiefel",
+        "es": "Botas de Plata",
+        "pl": "Płytowe buty",
+        "pt": "Botas de placa"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 42,
+      "durability": 50,
+      "defense": 12,
+      "walkSpeed": 4,
+      "attackType": 4,
+      "requirements": {
+        "strength": 130
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 10,
+      "name": {
+        "en": "Vine Boots",
+        "de": "Rankenstiefel",
+        "es": "Botas Vid",
+        "pl": "Buty z pnączy",
+        "pt": "Botas da vinha"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 5,
+      "durability": 22,
+      "defense": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 11,
+      "name": {
+        "en": "Silk Boots",
+        "de": "Seidenstiefel",
+        "es": "Botas de Seda",
+        "pl": "Jedwabne buty",
+        "pt": "Botas de seda"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 15,
+      "durability": 26,
+      "defense": 4,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 12,
+      "name": {
+        "en": "Wind Boots",
+        "de": "Windstiefel",
+        "es": "Botas Viento",
+        "pl": "Buty Wiatru",
+        "pt": "Botas do vento"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 27,
+      "durability": 32,
+      "defense": 7,
+      "attackType": 4,
+      "requirements": {
+        "strength": 30,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 13,
+      "name": {
+        "en": "Spirit Boots",
+        "de": "Geisterstiefel",
+        "es": "Botas Espíritu",
+        "pl": "Buty Ducha",
+        "pt": "Botas do espírito"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 40,
+      "durability": 38,
+      "defense": 10,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 14,
+      "name": {
+        "en": "Guardian Boots",
+        "de": "Wächterstiefel",
+        "es": "Botas Guardián",
+        "pl": "Buty Strażnika",
+        "pt": "Botas do guardião"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 52,
+      "durability": 45,
+      "defense": 16,
+      "attackType": 4,
+      "requirements": {
+        "strength": 40,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 15,
+      "name": {
+        "en": "Storm Crow Boots",
+        "de": "Sturmkrähenstiefel",
+        "es": "Botas Cuervo de Tormenta",
+        "pl": "Buty Burzowej Wrony",
+        "pt": "Botas do corvo da tempestade"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 72,
+      "durability": 80,
+      "defense": 22,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 150,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 16,
+      "name": {
+        "en": "Black Dragon Boots",
+        "de": "Schwarzdrachenstiefel",
+        "es": "Botas Dragón Negro",
+        "pl": "Buty Czarnego Smoka",
+        "pt": "Botas do dragão negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 78,
+      "durability": 74,
+      "defense": 24,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 170,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 17,
+      "name": {
+        "en": "Dark Phoenix Boots",
+        "de": "Dunkelphönixstiefel",
+        "es": "Botas Fénix Oscuro",
+        "pl": "Buty Mrocznego Feniksa",
+        "pt": "Botas da fênix negra"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 93,
+      "durability": 80,
+      "defense": 40,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 198,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 18,
+      "name": {
+        "en": "Grand Soul Boots",
+        "de": "Großseelenstiefel",
+        "es": "Botas Gran Alma",
+        "pl": "Buty Wielkiej Duszy",
+        "pt": "Botas da grande alma"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 76,
+      "durability": 67,
+      "defense": 22,
+      "attackType": 4,
+      "requirements": {
+        "strength": 59,
+        "dexterity": 10
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 19,
+      "name": {
+        "en": "Divine Boots",
+        "de": "Göttliche Stiefel",
+        "es": "Botas Divinas",
+        "pl": "Boskie buty",
+        "pt": "Botas divinas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 81,
+      "durability": 74,
+      "defense": 30,
+      "attackType": 4,
+      "requirements": {
+        "strength": 50,
+        "dexterity": 110
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 20,
+      "name": {
+        "en": "Thunder Hawk Boots",
+        "de": "Donnerfalkenstiefel",
+        "es": "Botas Halcón de Trueno",
+        "pl": "Buty Gromowego Jastrzębia",
+        "pt": "Botas de Thunder Hawk"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 92,
+      "durability": 82,
+      "defense": 37,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "requirements": {
+        "strength": 150,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 21,
+      "name": {
+        "en": "Great Dragon Boots",
+        "de": "Großartige Drachenstiefel",
+        "es": "Botas Gran Dragón",
+        "pl": "Buty Wielkiego Smoka",
+        "pt": "Botas do grande dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 98,
+      "durability": 86,
+      "defense": 50,
+      "attackType": 4,
+      "requirements": {
+        "strength": 200,
+        "dexterity": 58
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 22,
+      "name": {
+        "en": "Dark Soul Boots",
+        "de": "Dunkelseelenstiefel",
+        "es": "Botas Alma Oscura",
+        "pl": "Buty Mrocznej Duszy",
+        "pt": "Botas da alma negra"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 95,
+      "durability": 75,
+      "defense": 31,
+      "attackType": 4,
+      "requirements": {
+        "strength": 55,
+        "dexterity": 18
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 23,
+      "name": {
+        "en": "Hurricane Boots",
+        "de": "Orkanstiefel",
+        "es": "Botas Huracán",
+        "pl": "Buty Huraganu",
+        "pt": "Botas do furacão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 110,
+      "durability": 90,
+      "defense": 50,
+      "attackType": 4,
+      "requirements": {
+        "strength": 162,
+        "dexterity": 66
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 24,
+      "name": {
+        "en": "Red Spirit Boots",
+        "de": "Rotgeisterstiefel",
+        "es": "Botas Espíritu Rojo",
+        "pl": "Buty Czerwonego Ducha",
+        "pt": "Botas do espírito vermelho"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 87,
+      "durability": 80,
+      "defense": 40,
+      "attackType": 4,
+      "requirements": {
+        "strength": 52,
+        "dexterity": 115
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 25,
+      "name": {
+        "en": "Light Plate Boots",
+        "de": "Leichtplattenstiefel",
+        "es": "Botas Plata de Luz",
+        "pl": "Lekkie buty płytowe",
+        "pt": "Botas de placa leve"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 45,
+      "durability": 42,
+      "defense": 13,
+      "attackType": 4,
+      "requirements": {
+        "strength": 70,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 26,
+      "name": {
+        "en": "Adamantine Boots",
+        "de": "Adamantstiefel",
+        "es": "Botas Adamantinas",
+        "pl": "Adamantytowe buty",
+        "pt": "Botas de adamantina"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 60,
+      "durability": 56,
+      "defense": 20,
+      "attackType": 4,
+      "requirements": {
+        "strength": 77,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 27,
+      "name": {
+        "en": "Dark Steel Boots",
+        "de": "Dunkelstahlstiefel",
+        "es": "Botas Acero Oscuro",
+        "pl": "Buty z mrocznej stali",
+        "pt": "Botas de aço negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 83,
+      "durability": 70,
+      "defense": 25,
+      "attackType": 4,
+      "requirements": {
+        "strength": 84,
+        "dexterity": 22
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 28,
+      "name": {
+        "en": "Dark Master Boots",
+        "de": "Dunkelmeisterstiefel",
+        "es": "Botas Amo Oscuro",
+        "pl": "Buty Mrocznego Mistrza",
+        "pt": "Botas do Mestre negro"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 95,
+      "durability": 78,
+      "defense": 33,
+      "attackType": 4,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 29,
+      "name": {
+        "en": "Dragon Knight Boots",
+        "de": "Drachenritterstiefel",
+        "es": "Botas Caballero Dragón",
+        "pl": "Buty Smoczego Rycerza",
+        "pt": "Botas do cavaleiro dragão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 63,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 170,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 30,
+      "name": {
+        "en": "Venom Mist Boots",
+        "de": "Giftnebelstiefel",
+        "es": "Botas Bruma de Veneno",
+        "pl": "Buty Jadowitej Mgły",
+        "pt": "Botas da névoa de veneno"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 47,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 44,
+        "dexterity": 15
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 31,
+      "name": {
+        "en": "Sylphid Ray Boots",
+        "de": "Sylphenstrahlstiefel",
+        "es": "Botas Rayo de Sílfide",
+        "pl": "Buty Sylphid Ray",
+        "pt": "Botas do raio silfídico"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 53,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 38,
+        "dexterity": 80
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 32,
+      "name": {
+        "en": "Volcano Boots",
+        "de": "Vulkanstiefel",
+        "es": "Botas Volcán",
+        "pl": "Buty Wulkanu",
+        "pt": "Botas do vulcão"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 131,
+      "durability": 95,
+      "defense": 61,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 145,
+        "dexterity": 60
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 33,
+      "name": {
+        "en": "Sunlight Boots",
+        "de": "Sonnenlichtstiefel",
+        "es": "Botas Luz Solar",
+        "pl": "Buty Słońca",
+        "pt": "Botas da luz do sol"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 121,
+      "durability": 82,
+      "defense": 44,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 16
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 34,
+      "name": {
+        "en": "Ashcrow Boots",
+        "de": "Aschkrähenstiefel",
+        "es": "Botas Cuervo Ceniza",
+        "pl": "Buty Ashcrow",
+        "pt": "Botas de Ashcrow"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 68,
+      "durability": 72,
+      "defense": 19,
+      "requirements": {
+        "strength": 160,
+        "dexterity": 50
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 35,
+      "name": {
+        "en": "Eclipse Boots",
+        "de": "Finsternisstiefel",
+        "es": "Botas Eclipse",
+        "pl": "Buty Zaćmienia",
+        "pt": "Botas do eclipse"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 68,
+      "durability": 54,
+      "defense": 17,
+      "requirements": {
+        "strength": 53,
+        "dexterity": 12
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      }
+    },
+    {
+      "number": 36,
+      "name": {
+        "en": "Iris Boots",
+        "de": "Iris-Stiefel",
+        "es": "Botas Iris",
+        "pl": "Buty Iris",
+        "pt": "Botas de Iris"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 68,
+      "durability": 59,
+      "defense": 23,
+      "requirements": {
+        "strength": 50,
+        "dexterity": 70
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 37,
+      "name": {
+        "en": "Valiant Boots",
+        "de": "Kühne Stiefel",
+        "es": "Botas Valientes",
+        "pl": "Waleczne buty",
+        "pt": "Botas do valor"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 98,
+      "durability": 81,
+      "defense": 29,
+      "requirements": {
+        "strength": 155,
+        "dexterity": 50
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 38,
+      "name": {
+        "en": "Glorious Boots",
+        "de": "Glorreiche Stiefel",
+        "es": "Botas Gloriosas",
+        "pl": "Chwalebne buty",
+        "pt": "Botas gloriosas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 98,
+      "durability": 74,
+      "defense": 29,
+      "requirements": {
+        "strength": 80,
+        "dexterity": 21
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 39,
+      "name": {
+        "en": "Violent Wind Boots",
+        "de": "Sturmwindstiefel",
+        "es": "Botas Viento Violento",
+        "pl": "Buty Gwałtownego Wiatru",
+        "pt": "Botas do vento violento"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 26,
+      "durability": 36,
+      "defense": 11,
+      "attackType": 4,
+      "requirements": {
+        "strength": 27
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 40,
+      "name": {
+        "en": "Red Wing Boots",
+        "de": "Rotschwingenstiefel",
+        "es": "Botas Ala Roja",
+        "pl": "Buty Czerwonego Skrzydła",
+        "pt": "Botas da asa vermelha"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 46,
+      "durability": 42,
+      "defense": 15,
+      "attackType": 4,
+      "requirements": {
+        "strength": 25,
+        "dexterity": 4
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 41,
+      "name": {
+        "en": "Ancient Boots",
+        "de": "Uralte Stiefel",
+        "es": "Botas Antiguas",
+        "pl": "Pradawne buty",
+        "pt": "Botas antigas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 65,
+      "durability": 54,
+      "defense": 21,
+      "attackType": 4,
+      "requirements": {
+        "strength": 53,
+        "dexterity": 16
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 42,
+      "name": {
+        "en": "Demonic Boots",
+        "de": "Dämonische Stiefel",
+        "es": "Botas Demoníacas",
+        "pl": "Demoniczne buty",
+        "pt": "Botas demoníacas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 76,
+      "durability": 67,
+      "defense": 28,
+      "requirements": {
+        "strength": 60,
+        "dexterity": 10
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 43,
+      "name": {
+        "en": "Storm Blitz Boots",
+        "de": "Sturmblitzstiefel",
+        "es": "Botas Ráfaga Tormentosa",
+        "pl": "Buty Burzowego Błysku",
+        "pt": "Botas Relâmpago de Tempest."
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 95,
+      "durability": 75,
+      "defense": 38,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 380,
+        "strength": 57,
+        "dexterity": 20
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 44,
+      "name": {
+        "en": "Eternal Wing Boots",
+        "de": "Ewigschwingenstiefel",
+        "es": "Botas Ala Eterna",
+        "pl": "Buty Wiecznego Skrzydła",
+        "pt": "Botas da asa eterna"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 99,
+      "durability": 86,
+      "defense": 32,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 20,
+        "energy": 170
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 45,
+      "name": {
+        "en": "Titan Boots",
+        "de": "Titanenstiefel",
+        "es": "Botas Titán",
+        "pl": "Buty Tytana",
+        "pt": "Botas do titã"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 96,
+      "durability": 86,
+      "defense": 57,
+      "requirements": {
+        "level": 380,
+        "strength": 222,
+        "dexterity": 32
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 46,
+      "name": {
+        "en": "Brave Boots",
+        "de": "Tapfere Stiefel",
+        "es": "Botas Valerosas",
+        "pl": "Buty Śmiałka",
+        "pt": "Botas da coragem"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 93,
+      "durability": 86,
+      "defense": 45,
+      "requirements": {
+        "level": 380,
+        "strength": 74,
+        "dexterity": 162
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 47,
+      "name": {
+        "en": "Phantom Boots",
+        "de": "Phantom-Stiefel",
+        "es": "Botas Fantasma",
+        "pl": "Buty Widma",
+        "pt": "Botas do fantasma"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 97,
+      "durability": 86,
+      "defense": 54,
+      "requirements": {
+        "level": 380,
+        "strength": 212,
+        "dexterity": 57
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 48,
+      "name": {
+        "en": "Destroy Boots",
+        "de": "Zerstörerstiefel",
+        "es": "Botas Destructoras",
+        "pl": "Buty Zniszczenia",
+        "pt": "Botas da destruição"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 94,
+      "durability": 86,
+      "defense": 44,
+      "requirements": {
+        "level": 380,
+        "strength": 62,
+        "dexterity": 19,
+        "energy": 165
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 49,
+      "name": {
+        "en": "Seraphim Boots",
+        "de": "Seraphim-Stiefel",
+        "es": "Botas Serafín",
+        "pl": "Buty Serafina",
+        "pt": "Botas do serafim"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 97,
+      "durability": 86,
+      "defense": 42,
+      "requirements": {
+        "level": 380,
+        "strength": 55,
+        "dexterity": 197
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 50,
+      "name": {
+        "en": "Faith Boots",
+        "de": "Glaubensstiefel",
+        "es": "Botas de Fe",
+        "pl": "Buty Wiary",
+        "pt": "Botas da fé"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 92,
+      "durability": 86,
+      "defense": 35,
+      "requirements": {
+        "level": 380,
+        "strength": 32,
+        "dexterity": 29,
+        "energy": 138
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 51,
+      "name": {
+        "en": "Royal Boots",
+        "de": "Königliche Stiefel",
+        "es": "Botas Reales",
+        "pl": "Królewskie buty",
+        "pt": "Botas reais"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 98,
+      "durability": 86,
+      "defense": 38,
+      "requirements": {
+        "level": 380,
+        "strength": 105,
+        "dexterity": 38
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 52,
+      "name": {
+        "en": "Hades Boots",
+        "de": "Hades-Stiefel",
+        "es": "Botas Hades",
+        "pl": "Buty Hadesa",
+        "pt": "Botas de Hades"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 94,
+      "durability": 86,
+      "defense": 34,
+      "requirements": {
+        "level": 380,
+        "strength": 60,
+        "dexterity": 15,
+        "energy": 181
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      }
+    },
+    {
+      "number": 53
+    },
+    {
+      "number": 59,
+      "name": {
+        "en": "Sacred Fire Boots",
+        "de": "Heiligfeuerstiefel",
+        "es": "Botas de Fuego Sagrado",
+        "pl": "Buty Świętego Ognia",
+        "pt": "Botas de Fogo Sagrado"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 50,
+      "durability": 52,
+      "defense": 20,
+      "attackType": 2,
+      "requirements": {
+        "strength": 85,
+        "vitality": 75
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 60,
+      "name": {
+        "en": "Storm Jahad Boots",
+        "de": "Sturm-Jahad-Stiefel",
+        "es": "Botas de Tormenta Zahard",
+        "pl": "Buty Storm Jahad",
+        "pt": "Botas de Tempestade Zahard"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 62,
+      "durability": 68,
+      "defense": 28,
+      "requirements": {
+        "strength": 100,
+        "vitality": 90
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 61,
+      "name": {
+        "en": "Piercing Groove Boots",
+        "de": "Durchbohrerstiefel",
+        "es": "Botas de Tallo Perforador",
+        "pl": "Buty Piercing Groove",
+        "pt": "Botas de Entalhe Perfurante"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 82,
+      "durability": 82,
+      "defense": 36,
+      "requirements": {
+        "strength": 115,
+        "vitality": 100
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 62,
+      "name": {
+        "en": "Scale Boots",
+        "de": "Schuppenstiefel",
+        "es": "Botas de Escamas",
+        "pl": "Łuskowe buty",
+        "pt": "Botas de escamas"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 22,
+      "durability": 255,
+      "defense": 12,
+      "walkSpeed": 8,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 63,
+      "name": {
+        "en": "Silk Boots",
+        "de": "Seidenstiefel",
+        "es": "Botas de Seda",
+        "pl": "Jedwabne buty",
+        "pt": "Botas de seda"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 15,
+      "durability": 255,
+      "defense": 7,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 64,
+      "name": {
+        "en": "Sphinx Boots",
+        "de": "Sphinxstiefel",
+        "es": "Botas Esfinge",
+        "pl": "Buty Sfinksa",
+        "pt": "Botas de Esfinge"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 30,
+      "durability": 255,
+      "defense": 13,
+      "walkSpeed": 8,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 65,
+      "name": {
+        "en": "Violent Wind Boots",
+        "de": "Sturmwindstiefel",
+        "es": "Botas Viento Violento",
+        "pl": "Buty Gwałtownego Wiatru",
+        "pt": "Botas do vento violento"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 26,
+      "durability": 255,
+      "defense": 15,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 1
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 66,
+      "name": {
+        "en": "Adamantine Boots",
+        "de": "Adamantstiefel",
+        "es": "Botas Adamantinas",
+        "pl": "Adamantytowe buty",
+        "pt": "Botas de adamantina"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 60,
+      "durability": 255,
+      "defense": 25,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 67,
+      "name": {
+        "en": "Dragon Boots",
+        "de": "Drachenstiefel",
+        "es": "Botas Dragón",
+        "pl": "Smocze buty",
+        "pt": "Botas de Dragão"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 54,
+      "durability": 255,
+      "defense": 20,
+      "walkSpeed": 2,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 68,
+      "name": {
+        "en": "Guardian Boots",
+        "de": "Wächterstiefel",
+        "es": "Botas Guardián",
+        "pl": "Buty Strażnika",
+        "pt": "Botas de Guardião"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 52,
+      "durability": 255,
+      "defense": 23,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
+    },
+    {
+      "number": 69,
+      "name": {
+        "en": "Legendary Boots",
+        "de": "Legendäre Stiefel",
+        "es": "Botas Legendarias",
+        "pl": "Legendarne buty",
+        "pt": "Botas Lendárias"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 46,
+      "durability": 255,
+      "defense": 17,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 70,
+      "name": {
+        "en": "Red Wing Boots",
+        "de": "Rotschwingenstiefel",
+        "es": "Botas Ala Roja",
+        "pl": "Buty Czerwonego Skrzydła",
+        "pt": "Botas da asa vermelha"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 46,
+      "durability": 255,
+      "defense": 17,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 71,
+      "name": {
+        "en": "Atlans Boots",
+        "de": "Atlans-Stiefel",
+        "es": "Botas Cuervo de Tormenta",
+        "pl": "Buty Atlans",
+        "pt": "Botas do corvo da tempestade"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 72,
+      "durability": 255,
+      "defense": 27,
+      "walkSpeed": 2,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 72,
+      "name": {
+        "en": "Storm Jahad Boots",
+        "de": "Sturm-Jahad-Stiefel",
+        "es": "Botas de Tormenta Zahard",
+        "pl": "Buty Storm Jahad",
+        "pt": "Botas de Tempestade Zahard"
+      },
+      "tags": [
+        "luckyItem"
+      ],
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 62,
+      "durability": 255,
+      "defense": 20,
+      "excellentRaisesLevel": false,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false,
+      "requirements": {
+        "level": 150
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 73,
+      "name": {
+        "en": "Phoenix Soul Boots",
+        "de": "Phönixseelenstiefel",
+        "es": "Botas de Alma de Fénix",
+        "pl": "Buty Duszy Feniksa",
+        "pt": "Botas de Alma de Fênix"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 88,
+      "defense": 57,
+      "requirements": {
+        "level": 380,
+        "strength": 97,
+        "vitality": 85
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 100,
+      "name": {
+        "en": "Celestial Boots",
+        "pt": "Botas Celestial"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "name": {
+        "en": "Celestial F Boots",
+        "pt": "Botas Celestial F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "name": {
+        "en": "Death Shadow Boots",
+        "pt": "Botas Death Shadow"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "name": {
+        "en": "Death Shadow F Boots",
+        "pt": "Botas Death Shadow F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "name": {
+        "en": "Titanium Blue Boots",
+        "pt": "Botas Titanium Blue"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 105,
+      "name": {
+        "en": "Titanium Blue F Boots",
+        "pt": "Botas Titanium Blue F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 106,
+      "name": {
+        "en": "Necromancer Boots",
+        "pt": "Botas Necromancer"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "name": {
+        "en": "Necromancer F Boots",
+        "pt": "Botas Necromancer F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "name": {
+        "en": "Fable Black Boots",
+        "pt": "Botas Fable Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "name": {
+        "en": "Fable Black F Boots",
+        "pt": "Botas Fable Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "name": {
+        "en": "White Boots",
+        "pt": "Botas White"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "name": {
+        "en": "Itachi Boots",
+        "pt": "Botas Itachi"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "name": {
+        "en": "Sasuke Boots",
+        "pt": "Botas Sasuke"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "name": {
+        "en": "Goku Black Boots",
+        "pt": "Botas Goku Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "name": {
+        "en": "Goku Black Rose Boots",
+        "pt": "Botas Goku Black Rose"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 115,
+      "name": {
+        "en": "Black Hell Boots",
+        "pt": "Botas Black Hell"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 116,
+      "name": {
+        "en": "Eminence Plague Boots",
+        "pt": "Botas Peste Eminence"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence Plague: +550 max HP",
+            "pt": "Peste Eminence: +550 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +400 max SD",
+            "pt": "Peste Eminence: +400 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +70 defense",
+            "pt": "Peste Eminence: +70 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 117,
+      "name": {
+        "en": "Eminence Plague F Boots",
+        "pt": "Botas Peste Eminence F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence Plague: +550 max HP",
+            "pt": "Peste Eminence: +550 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +400 max SD",
+            "pt": "Peste Eminence: +400 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence Plague: +70 defense",
+            "pt": "Peste Eminence: +70 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 118,
+      "name": {
+        "en": "Archangel Black Boots",
+        "pt": "Botas Archangel Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 119,
+      "name": {
+        "en": "Archangel Black F Boots",
+        "pt": "Botas Archangel Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 120,
+      "name": {
+        "en": "Black Pumpkin Boots",
+        "pt": "Botas Black Pumpkin"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 121,
+      "name": {
+        "en": "Black Pumpkin F Boots",
+        "pt": "Botas Black Pumpkin F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 122,
+      "name": {
+        "en": "Ninja Boots",
+        "pt": "Botas Ninja"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "name": {
+        "en": "Ninja F Boots",
+        "pt": "Botas Ninja F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 124,
+      "name": {
+        "en": "Cumber Boots",
+        "pt": "Botas Cumber"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 125,
+      "name": {
+        "en": "Shibai Otsutsuki Boots",
+        "pt": "Botas Shibai Otsutsuki"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 126,
+      "name": {
+        "en": "Ares Boots",
+        "pt": "Botas Ares"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "name": {
+        "en": "Madara Boots",
+        "pt": "Botas Madara"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 128,
+      "name": {
+        "en": "Gold Black Boots",
+        "pt": "Botas Gold Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +450 max HP",
+            "pt": "Eminence: +450 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +350 max SD",
+            "pt": "Eminence: +350 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +60 defense",
+            "pt": "Eminence: +60 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 129,
+      "name": {
+        "en": "Legacy Boots",
+        "pt": "Botas Legacy"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 130,
+      "name": {
+        "en": "Legacy F Boots",
+        "pt": "Botas Legacy F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 72,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 131,
+      "name": {
+        "en": "Smoke Boots",
+        "pt": "Botas Smoke"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 132,
+      "name": {
+        "en": "Smoke F Boots",
+        "pt": "Botas Smoke F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 72,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +700 max HP",
+            "pt": "Eminence: +700 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +500 max SD",
+            "pt": "Eminence: +500 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +90 defense",
+            "pt": "Eminence: +90 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 240,
+      "name": {
+        "en": "Boots Skull",
+        "pt": "Botas Skull"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 241,
+      "name": {
+        "en": "Boots Knight Love F",
+        "pt": "Botas Knight Love F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 242,
+      "name": {
+        "en": "Boots Knight Love M",
+        "pt": "Botas Knight Love M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 243,
+      "name": {
+        "en": "Boots Poseidon Elf",
+        "pt": "Botas Poseidon Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 244,
+      "name": {
+        "en": "Boots Poseidon SM",
+        "pt": "Botas Poseidon SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 245,
+      "name": {
+        "en": "Boots Poseidon MG",
+        "pt": "Botas Poseidon MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 246,
+      "name": {
+        "en": "Boots Poseidon RF",
+        "pt": "Botas Poseidon RF"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 247,
+      "name": {
+        "en": "Boots Poseidon DL",
+        "pt": "Botas Poseidon DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 248,
+      "name": {
+        "en": "Boots Poseidon Summoner",
+        "pt": "Botas Poseidon Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 249,
+      "name": {
+        "en": "Boots Poseidon BK",
+        "pt": "Botas Poseidon BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 250,
+      "name": {
+        "en": "Boots Diamond",
+        "pt": "Botas Diamond"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 251,
+      "name": {
+        "en": "Boots Supreme",
+        "pt": "Botas Supreme"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 252,
+      "name": {
+        "en": "Boots Vamp M",
+        "pt": "Botas Vamp M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 253,
+      "name": {
+        "en": "Boots Vamp F",
+        "pt": "Botas Vamp F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 254,
+      "name": {
+        "en": "Boots Kronus 2.0 F",
+        "pt": "Botas Kronus 2.0 F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 255,
+      "name": {
+        "en": "Boots Kronus 2.0 M",
+        "pt": "Botas Kronus 2.0 M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 256,
+      "name": {
+        "en": "Boots Black Xmas",
+        "pt": "Botas Black Xmas"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 257,
+      "name": {
+        "en": "Boots Christmas Black M",
+        "pt": "Botas Christmas Black M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 258,
+      "name": {
+        "en": "Boots Christmas Black F",
+        "pt": "Botas Christmas Black F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 259,
+      "name": {
+        "en": "Boots Poison Christmas SM",
+        "pt": "Botas Poison Christmas SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 260,
+      "name": {
+        "en": "Boots Poison Christmas BK",
+        "pt": "Botas Poison Christmas BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 261,
+      "name": {
+        "en": "Boots Poison Christmas Elf",
+        "pt": "Botas Poison Christmas Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 262,
+      "name": {
+        "en": "Boots Poison Christmas MG",
+        "pt": "Botas Poison Christmas MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 263,
+      "name": {
+        "en": "Boots Poison Christmas DL",
+        "pt": "Botas Poison Christmas DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 264,
+      "name": {
+        "en": "Boots Poison Christmas Summoner",
+        "pt": "Botas Poison Christmas Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 265,
+      "name": {
+        "en": "Boots Ancestral Christmas SM",
+        "pt": "Botas Ancestral Christmas SM"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 266,
+      "name": {
+        "en": "Boots Ancestral Christmas BK",
+        "pt": "Botas Ancestral Christmas BK"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 267,
+      "name": {
+        "en": "Boots Ancestral Christmas Elf",
+        "pt": "Botas Ancestral Christmas Elf"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 268,
+      "name": {
+        "en": "Boots Ancestral Christmas MG",
+        "pt": "Botas Ancestral Christmas MG"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 269,
+      "name": {
+        "en": "Boots Ancestral Christmas DL",
+        "pt": "Botas Ancestral Christmas DL"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 270,
+      "name": {
+        "en": "Boots Ancestral Christmas Summoner",
+        "pt": "Botas Ancestral Christmas Summoner"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 271,
+      "name": {
+        "en": "Boots Cobra V2",
+        "pt": "Botas Cobra V2"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 272,
+      "name": {
+        "en": "Boots Gold Black",
+        "pt": "Botas Gold Black"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 273,
+      "name": {
+        "en": "Boots Glory of Divine M",
+        "pt": "Botas Glory of Divine M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 274,
+      "name": {
+        "en": "Boots Glory of Divine F",
+        "pt": "Botas Glory of Divine F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 275,
+      "name": {
+        "en": "Boots Aniversary M",
+        "pt": "Botas Aniversary M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 90,
+      "defense": 79,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 276,
+      "name": {
+        "en": "Boots Aniversary F",
+        "pt": "Botas Aniversary F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 119,
+      "durability": 86,
+      "defense": 66,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}
