@@ -61,8 +61,15 @@ int TipoEmblema(const CHARACTER* c)
 {
     if (c == nullptr || c->Object.Kind != KIND_PLAYER)
         return 0;
-    if (std::wcscmp(c->ID, L"MASTER") == 0)
-        return 2;
+    {
+        // nome do personagem da Staff, sem diferenciar maiusculas ("Master")
+        static const wchar_t* const kStaff = L"MASTER";
+        int i = 0;
+        while (c->ID[i] != 0 && kStaff[i] != 0 && std::towupper(c->ID[i]) == kStaff[i])
+            ++i;
+        if (c->ID[i] == 0 && kStaff[i] == 0)
+            return 2;
+    }
     if (g_isCharacterBuff((&c->Object), eBuff_GMEffect) || c->CtlCode == CTLCODE_20OPERATOR
         || c->CtlCode == CTLCODE_08OPERATOR)
         return 1;
@@ -289,7 +296,7 @@ void Render()
         if (tipo != 0 && Emblema(tipo))
         {
             // emblema GM / Staff acima do nome, pulsando de leve
-            const float tamanho = 78.f + 4.f * static_cast<float>(std::sin(WorldTime * 0.004));
+            const float tamanho = 44.f + 2.f * static_cast<float>(std::sin(WorldTime * 0.004));
             EnableAlphaTest();
             RenderBitmap(tipo == 2 ? kTexturaStaff : kTexturaGM, static_cast<float>(x) - tamanho / 2.f,
                          static_cast<float>(y) - tamanho + 10.f, tamanho, tamanho);
