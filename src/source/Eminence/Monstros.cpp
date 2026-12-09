@@ -29,6 +29,7 @@ const Boss kBosses[] = {
     {715, MONSTER_MODEL_EMINENCE_DIABOLIC, 1.3f},
     {716, MONSTER_MODEL_EMINENCE_CENTAURO, 1.3f},
     {717, MONSTER_MODEL_EMINENCE_ANJO_AZUL, 1.3f},
+    {718, MONSTER_MODEL_EMINENCE_PRINCESA, 1.0f}, // NPC Princesa do Poder (Vila Shinobi)
 };
 // Invasao Naruto (706 a 710): ninjas exclusivos da Vila Shinobi (mapa 94), desenhados como
 // personagens vestindo os sets ninja do Eminence (numero do set igual nos grupos 7 a 11).
