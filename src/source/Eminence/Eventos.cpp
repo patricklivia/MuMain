@@ -158,13 +158,21 @@ long long SegundosDesdeEstado()
 
 bool TryHandleServerMessage(const wchar_t* text)
 {
+    // "#EMEV|" comeca a lista nova; "#EMEV+|" continua a mesma lista (o servidor corta a linha
+    // em pedacos de ate ~230 letras, porque uma mensagem do jogo nao cabe mais que isso).
     static constexpr wchar_t Prefix[] = L"#EMEV|";
-    if (text == nullptr || std::wcsncmp(text, Prefix, 6) != 0)
+    static constexpr wchar_t PrefixMais[] = L"#EMEV+|";
+    if (text == nullptr)
+    {
+        return false;
+    }
+    const bool continuacao = std::wcsncmp(text, PrefixMais, 7) == 0;
+    if (!continuacao && std::wcsncmp(text, Prefix, 6) != 0)
     {
         return false;
     }
 
-    const wchar_t* p = text + 6;
+    const wchar_t* p = text + (continuacao ? 7 : 6);
     long long agora = 0;
     if (std::swscanf(p, L"%lld", &agora) != 1 || agora <= 0)
     {
@@ -173,6 +181,10 @@ bool TryHandleServerMessage(const wchar_t* text)
 
     p = std::wcschr(p, L'|');
     std::map<std::wstring, Estado> novos;
+    if (continuacao)
+    {
+        novos = g_estados;
+    }
     while (p != nullptr && *p != L'\0')
     {
         ++p; // pula '|' ou ';'
