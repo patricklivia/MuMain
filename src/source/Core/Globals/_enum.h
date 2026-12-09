@@ -4499,6 +4499,7 @@ enum EMonsterModelType : int
     MONSTER_MODEL_EMINENCE_DIABOLIC = 227, // Eminence: boss novo
     MONSTER_MODEL_EMINENCE_CENTAURO = 228, // Eminence: boss novo
     MONSTER_MODEL_EMINENCE_ANJO_AZUL = 229, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_PRINCESA = 230, // Eminence: NPC Princesa do Poder (Vila Shinobi)
     MONSTER_MODEL_COUNT,            // keep last: number of monster models
 };
 
