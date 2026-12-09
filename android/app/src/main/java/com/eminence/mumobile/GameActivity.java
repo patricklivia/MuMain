@@ -494,7 +494,7 @@ public class GameActivity extends SDLActivity {
         View[][] tabs = {
                 {menuKey("PERSONAGEM", KeyEvent.KEYCODE_C), menuKey("INVENTÁRIO", KeyEvent.KEYCODE_V),
                         menuKey("MAPA", KeyEvent.KEYCODE_TAB), options, config, pvp},
-                {menuCommand("BANCO\nJOIAS", "/banco"), menuCommand("BAÚ", "/openware"),
+                {menuKey("INVASÕES\nEVENTOS", KeyEvent.KEYCODE_N), menuCommand("BANCO\nJOIAS", "/banco"), menuCommand("BAÚ", "/openware"),
                         menuCommand("RESET", "/reset"), menuCommand("EVOLUÇÃO", "/evo"),
                         menuCommand("PEGAR\nTICKETS", "/tickets pegar"), menuCommand("ARENA\nVIP", "/vip1")},
                 {menuKey("MOVER", KeyEvent.KEYCODE_M), menuKey("PARTY", KeyEvent.KEYCODE_P),
