@@ -264,6 +264,13 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
+    else if (mu::ui::window::IsPress('N') == true)
+    {
+        // Eminence: N abre/fecha o painel Invasoes & Eventos (N nao era usada pelo cliente).
+        g_pNewUISystem->Toggle(mu::ui::window::INTERFACE_EMINENCE_EVENTOS);
+        PlayBuffer(SOUND_CLICK01);
+        return false;
+    }
     else if (mu::ui::window::IsPress('J') == true)
     {
         // Eminence: J abre o banco de joias (os comandos ficam no botao "Comandos" da mesma janela).

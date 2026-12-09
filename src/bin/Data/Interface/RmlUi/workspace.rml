@@ -123,6 +123,8 @@
 		<div class="slot" data-window="cursed_temple_entry"></div>
 		<div class="slot" data-window="cursed_temple_result"></div>
 		<div class="slot" data-window="in_game_shop"></div>
+		<!-- Eminence: painel Invasoes & Eventos (tecla N). -->
+		<div class="slot" data-window="eminence_eventos"></div>
 	</div>
 </body>
 </rml>

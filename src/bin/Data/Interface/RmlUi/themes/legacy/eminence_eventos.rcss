@@ -1,0 +1,69 @@
+/* Eminence: painel Invasoes & Eventos (eminence_eventos.rml). Preto e dourado, inspirado no
+   mockup do projeto. Coordenadas em px de referencia dentro de #panel; a lista (#ev_list) e
+   contra-escalada e mede seus px multiplicando por --root-scale. */
+
+#panel {
+	position: absolute;
+	transform-origin: left top;
+	width: 380px;
+	height: 420px;
+	background-color: #120e0bf2;
+	border: 2px #c9a24a;
+	border-radius: 6px;
+	pointer-events: auto;
+	color: #e8dcc0;
+}
+
+#ev_header { position: absolute; left: 14px; top: 10px; right: 40px; }
+#ev_kicker { display: block; font-size: 7px; letter-spacing: 2px; color: #c9a24a; }
+#ev_title { display: block; font-size: 17px; font-weight: bold; color: #f1e3b8; margin-top: 2px; }
+
+
+#ev_tabs { position: absolute; left: 12px; right: 12px; top: 48px; height: 22px; display: flex; }
+.ev-tab {
+	display: block; flex: 1; height: 20px; margin-right: 6px;
+	border: 1px #6b5430; border-radius: 3px; background-color: #1c150f;
+	text-align: center; line-height: 20px; font-size: 9px; color: #cdbb93;
+	pointer-events: auto;
+}
+.ev-tab:hover { border-color: #c9a24a; }
+.ev-tab.on { background-color: #8a6a2a; color: #fff4d6; border-color: #e0bb62; font-weight: bold; }
+
+#ev_list_box { position: absolute; left: 10px; right: 8px; top: 78px; bottom: 32px; }
+#ev_list { position: absolute; left: 0; top: 0; transform-origin: left top; overflow: hidden scroll; }
+#ev_list { width: calc(100% * var(--root-scale)); height: calc(100% * var(--root-scale)); }
+
+.ev-card {
+	display: block;
+	width: calc(100% - 17px * var(--root-scale));
+	margin-bottom: calc(5px * var(--root-scale));
+	padding: calc(4px * var(--root-scale)) calc(6px * var(--root-scale));
+	border: 1px #4a3a22; border-radius: 4px;
+	background-color: #1a1410;
+	box-sizing: border-box;
+}
+.ev-card.ativo { border-color: #d4553a; background-color: #2a120e; }
+.ev-card.apagado { color: #8c8270; }
+.ev-top { display: block; }
+.ev-nome { font-weight: bold; color: #f1e3b8; }
+.ev-card.ativo .ev-nome { color: #ffd38a; }
+.ev-cont { float: right; font-weight: bold; color: #f0c870; }
+.ev-card.ativo .ev-cont { color: #ff7a5c; }
+.ev-sit { display: block; font-size: 0.85em; letter-spacing: 1px; color: #c9a24a; }
+.ev-card.ativo .ev-sit { color: #ff8a6a; }
+.ev-card.apagado .ev-sit { color: #8c8270; }
+.ev-line { display: block; color: #cfc2a3; }
+.ev-premio { color: #a8c890; }
+.ev-card.apagado .ev-line, .ev-card.apagado .ev-premio { color: #8c8270; }
+
+#ev_footer { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 18px; border-top: 1px #3a2d1a; }
+#ev_nota { display: block; float: left; font-size: 7px; color: #a89874; margin-top: 4px; }
+#ev_keys { display: block; float: right; font-size: 7px; color: #c9a24a; margin-top: 4px; }
+
+/* O X do canto: o base.rcss da a caixa de clique; aqui ela ganha o circulo dourado. */
+#frame_corner_close {
+	top: 9px; right: 9px; width: 20px; height: 20px;
+	border: 1px #c9a24a; border-radius: 10px; background-color: #2a1d12;
+	text-align: center; line-height: 19px; font-size: 10px; font-weight: bold; color: #f1e3b8;
+}
+#frame_corner_close:hover { background-color: #6a2a1a; }

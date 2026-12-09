@@ -1,0 +1,47 @@
+<rml>
+<head>
+	<title>Invasoes e Eventos</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="eminence_eventos.rcss"/>
+</head>
+<body>
+	<!-- Eminence: painel Invasoes & Eventos (tecla N, CEminenceEventosWindow). O workspace coloca
+	     #panel (slot "eminence_eventos" no palco central). Cabecalho e abas em px de referencia;
+	     a lista se contra-escala como a do /move, para o texto ficar no tamanho nativo e caber mais
+	     linhas. C++ manda as linhas prontas (Eminence/Eventos.cpp) e a nota de sincronizacao. -->
+	<div id="panel" data-model="eminence_eventos">
+		<div id="ev_header">
+			<div id="ev_kicker">MU EMINENCE · GUIA DO GUERREIRO</div>
+			<div id="ev_title">INVASÕES &amp; EVENTOS</div>
+		</div>
+		<div id="frame_corner_close" data-event-click="eventos_fechar">X</div>
+
+		<div id="ev_tabs">
+			<div class="ev-tab" data-class-on="filtro == 0" data-event-click="eventos_filtro(0)">Todas</div>
+			<div class="ev-tab" data-class-on="filtro == 1" data-event-click="eventos_filtro(1)">Invasões</div>
+			<div class="ev-tab" data-class-on="filtro == 2" data-event-click="eventos_filtro(2)">Bosses</div>
+			<div class="ev-tab" data-class-on="filtro == 3" data-event-click="eventos_filtro(3)">Eventos</div>
+		</div>
+
+		<div id="ev_list_box">
+			<div id="ev_list" class="scroll-pane counter-scaled" data-style-font-size="text_px + 'px'">
+				<div class="ev-card" data-for="row : rows" data-class-ativo="row.ativo" data-class-apagado="row.apagado">
+					<div class="ev-top">
+						<span class="ev-nome">{{row.nome}}</span>
+						<span class="ev-cont">{{row.contagem}}</span>
+					</div>
+					<div class="ev-sit">{{row.situacao}}</div>
+					<div class="ev-line">{{row.horarios}}</div>
+					<div class="ev-line">{{row.local}}</div>
+					<div class="ev-line ev-premio">{{row.premio}}</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="ev_footer">
+			<div id="ev_nota">{{nota}}</div>
+			<div id="ev_keys">N abre/fecha · ESC fecha</div>
+		</div>
+	</div>
+</body>
+</rml>
