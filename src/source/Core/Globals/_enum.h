@@ -4493,6 +4493,12 @@ enum EMonsterModelType : int
     MONSTER_MODEL_EMINENCE_DARKNESS = 221, // Eminence: boss novo
     MONSTER_MODEL_EMINENCE_ARCANE_GOLEM = 222, // Eminence: boss novo
     MONSTER_MODEL_EMINENCE_SHIFU = 223, // Eminence: NPC Mestre Shifu (Vila Shinobi)
+    MONSTER_MODEL_EMINENCE_TIGR = 224, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_LOBISOMEM = 225, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_ANUBIS = 226, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_DIABOLIC = 227, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_CENTAURO = 228, // Eminence: boss novo
+    MONSTER_MODEL_EMINENCE_ANJO_AZUL = 229, // Eminence: boss novo
     MONSTER_MODEL_COUNT,            // keep last: number of monster models
 };
 
