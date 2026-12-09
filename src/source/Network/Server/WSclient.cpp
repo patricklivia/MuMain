@@ -118,6 +118,7 @@ using namespace mu::ui::window;
 #include "MUHelper/MuHelper.h"
 #include "Network/Server/ServerListManager.h"
 #include "Network/Server/ServerMessageTexts.h"
+#include "Eminence/Eventos.h"
 #include "Eminence/JewelBank.h"
 #include "Eminence/Titulos.h"
 #include "Eminence/Traje.h"
@@ -2056,6 +2057,12 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
 
     // Eminence: saldo do banco de joias para a janela J (nao aparece no chat).
     if (Eminence::JewelBank::TryHandleServerMessage(Text))
+    {
+        return;
+    }
+
+    // Eminence: estado das invasoes e eventos para o painel (tecla N), escondido.
+    if (Eminence::Eventos::TryHandleServerMessage(Text))
     {
         return;
     }

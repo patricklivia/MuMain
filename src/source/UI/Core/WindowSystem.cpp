@@ -62,6 +62,7 @@ CSystem::CSystem()
     m_pNewGuardWindow = nullptr;
     m_pNewGatemanWindow = nullptr;
     m_pNewGateSwitchWindow = nullptr;
+    m_pEminenceEventos = nullptr;
     m_pNewStorageInventory = nullptr;
     m_pNewStorageInventoryExt = nullptr;
     m_pNewGuildInfoWindow = nullptr;
@@ -258,6 +259,10 @@ bool CSystem::LoadMainSceneInterface()
 
     m_pNewGateSwitchWindow = new CGateSwitchWindow;
     if (m_pNewGateSwitchWindow->Create(m_pNewUIMng) == false)
+        return false;
+
+    m_pEminenceEventos = new CEminenceEventosWindow;
+    if (m_pEminenceEventos->Create(m_pNewUIMng) == false)
         return false;
 
     m_pNewStorageInventory = new CStorageInventory;
@@ -572,6 +577,7 @@ bool CSystem::LoadMainSceneInterface()
     slot(INTERFACE_GUARDSMAN, "guard", m_pNewGuardWindow, "guard_window.rml");
     slot(INTERFACE_GATEKEEPER, "gatekeeper", m_pNewGatemanWindow, "gateman.rml");
     slot(INTERFACE_GATESWITCH, "gate_switch", m_pNewGateSwitchWindow, "gate_switch.rml");
+    slot(INTERFACE_EMINENCE_EVENTOS, "eminence_eventos", m_pEminenceEventos, "eminence_eventos.rml");
     slot(INTERFACE_NPCGUILDMASTER, "guild_make", m_pNewGuildMakeWindow, "guild_make.rml");
     slot(INTERFACE_CATAPULT, "catapult", m_pNewCatapultWindow, "catapult.rml");
     slot(INTERFACE_DUELWATCH, "duel_watch", m_pNewDuelWatchWindow, "duel_watch.rml");
@@ -658,6 +664,7 @@ void CSystem::UnloadMainSceneInterface()
     SAFE_DELETE(m_pNewGuardWindow);
     SAFE_DELETE(m_pNewGatemanWindow);
     SAFE_DELETE(m_pNewGateSwitchWindow);
+    SAFE_DELETE(m_pEminenceEventos);
     SAFE_DELETE(m_pNewNPCShop);
     SAFE_DELETE(m_pNewPetInfoWindow);
     SAFE_DELETE(m_pNewMyInventory);
@@ -973,6 +980,10 @@ void CSystem::Show(DWORD dwKey)
     else if (dwKey == INTERFACE_OPTION)
     {
         g_pOption->OpenningProcess();
+    }
+    else if (dwKey == INTERFACE_EMINENCE_EVENTOS)
+    {
+        m_pEminenceEventos->OpeningProcess();
     }
     else if (dwKey == INTERFACE_HELP)
     {
@@ -2084,6 +2095,11 @@ CGatemanWindow* CSystem::GetUI_NewGatemanWindow() const
 CGateSwitchWindow* CSystem::GetUI_NewGateSwitchWindow() const
 {
     return m_pNewGateSwitchWindow;
+}
+
+CEminenceEventosWindow* CSystem::GetUI_EminenceEventos() const
+{
+    return m_pEminenceEventos;
 }
 
 CStorageInventory* CSystem::GetUI_NewStorageInventory() const

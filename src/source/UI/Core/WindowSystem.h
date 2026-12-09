@@ -20,6 +20,7 @@
 #include "UI/Combat/GuardWindow.h"
 #include "UI/NPCs/GatemanWindow.h"
 #include "UI/Events/GateSwitchWindow.h"
+#include "UI/HUD/EminenceEventosWindow.h"
 #include "UI/Inventory/StorageInventory.h"
 #include "UI/Inventory/StorageInventoryExt.h"
 #include "Guild/GuildInfoWindow.h"
@@ -162,6 +163,7 @@ namespace mu::ui::window
         CGuardWindow* m_pNewGuardWindow;
         CGatemanWindow* m_pNewGatemanWindow;
         CGateSwitchWindow* m_pNewGateSwitchWindow;
+        CEminenceEventosWindow* m_pEminenceEventos;
         CStorageInventory* m_pNewStorageInventory;
         CStorageInventoryExt* m_pNewStorageInventoryExt;
         CGuildMakeWindow* m_pNewGuildMakeWindow;
@@ -250,6 +252,7 @@ namespace mu::ui::window
         CGuardWindow* GetUI_NewGuardWindow() const;
         CGatemanWindow* GetUI_NewGatemanWindow() const;
         CGateSwitchWindow* GetUI_NewGateSwitchWindow() const;
+        CEminenceEventosWindow* GetUI_EminenceEventos() const;
         CStorageInventory* GetUI_NewStorageInventory() const;
         CStorageInventoryExt* GetUI_NewStorageInventoryExt() const;
         CGuildInfoWindow* GetUI_NewGuildInfoWindow() const;

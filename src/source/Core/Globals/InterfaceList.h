@@ -131,6 +131,8 @@ enum INTERFACE_LIST
     // a different button model (arbitrary labeled list vs two fixed OK/Cancel slots). Same
     // reasoning as INTERFACE_CREDITS above.
     INTERFACE_GENERIC_MENU_DIALOG,
+    // Eminence: painel Invasoes & Eventos (tecla N).
+    INTERFACE_EMINENCE_EVENTOS,
     INTERFACE_END,
     INTERFACE_COUNT = INTERFACE_END - 2,
 };

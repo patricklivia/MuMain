@@ -110,6 +110,7 @@ body {
 .panel-stage .slot[data-window="cursed_temple_entry"] { margin-top: 80dp; }
 .panel-stage .slot[data-window="cursed_temple_result"] { margin-top: 120dp; }
 .panel-stage .slot[data-window="in_game_shop"] { margin-top: 0; }
+.panel-stage .slot[data-window="eminence_eventos"] { margin-top: 20dp; }
 
 /* The six-line message area; it never collapses between messages. */
 .system-log-stack {
