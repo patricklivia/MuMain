@@ -67,3 +67,15 @@
 	text-align: center; line-height: 19px; font-size: 10px; font-weight: bold; color: #f1e3b8;
 }
 #frame_corner_close:hover { background-color: #6a2a1a; }
+
+/* p156: nesta versao do RmlUi o texto nao herda fonte de um ancestral com data-model
+   (o painel aparecia sem nenhuma letra). Fonte e tamanho declarados em cada elemento de texto. */
+#panel div, #panel span { font-family: "token(font-body)"; }
+#ev_kicker { font-size: 8px; }
+#ev_title { font-size: 17px; }
+.ev-tab { font-size: 10px; }
+.ev-top, .ev-nome, .ev-cont { font-size: 13px; }
+.ev-sit { font-size: 11px; }
+.ev-line { font-size: 12px; }
+#ev_nota, #ev_keys { font-size: 8px; }
+#frame_corner_close { font-size: 10px; }

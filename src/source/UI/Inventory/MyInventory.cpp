@@ -1312,7 +1312,7 @@ void CMyInventory::CreateEquippingEffect(ITEM* pItem)
             ThePetProcess().CreatePet(pItem->Type, MODEL_PET_SKELETON, pHeroObject->Position, Hero);
             break;
         default:
-            if (pItem->Type >= ITEM_HELPER + 200 && pItem->Type <= ITEM_HELPER + 208)
+            if (pItem->Type >= ITEM_HELPER + 200 && pItem->Type <= ITEM_HELPER + 230)
             {
                 ThePetProcess().CreatePet(pItem->Type, Data::Items::ToModelSlot(pItem->Type), pHeroObject->Position, Hero);
             }
