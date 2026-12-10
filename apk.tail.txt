@@ -1,0 +1,137 @@
+'out/build/android-arm64/src/ThirdParty/SDL/libSDL3.so' -> 'android/app/libs/arm64-v8a/libSDL3.so'
+'out/build/android-arm64/src/MUnique.Client.Library.so' -> 'android/app/libs/arm64-v8a/MUnique.Client.Library.so'
+'out/build/android-arm64/src/libmain.so' -> 'android/app/libs/arm64-v8a/libmain.so'
+'out/build/android-arm64/dotnet_out/MUnique.Client.Library.so' -> 'android/app/libs/arm64-v8a/MUnique.Client.Library.so'
+renamed 'android/app/libs/arm64-v8a/MUnique.Client.Library.so' -> 'android/app/libs/arm64-v8a/libMUnique.Client.Library.so'
+'/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so' -> 'android/app/libs/arm64-v8a/libc++_shared.so'
+'src/shaders/compiled/basic_colored.frag.spv' -> 'android/app/src/main/assets/shaders/basic_colored.frag.spv'
+'src/shaders/compiled/basic_colored.vert.spv' -> 'android/app/src/main/assets/shaders/basic_colored.vert.spv'
+'src/shaders/compiled/basic_textured.frag.spv' -> 'android/app/src/main/assets/shaders/basic_textured.frag.spv'
+'src/shaders/compiled/basic_textured.vert.spv' -> 'android/app/src/main/assets/shaders/basic_textured.vert.spv'
+'src/shaders/compiled/basic_textured_fog.frag.spv' -> 'android/app/src/main/assets/shaders/basic_textured_fog.frag.spv'
+'src/shaders/compiled/post_bloom_down.frag.spv' -> 'android/app/src/main/assets/shaders/post_bloom_down.frag.spv'
+'src/shaders/compiled/post_bloom_up.frag.spv' -> 'android/app/src/main/assets/shaders/post_bloom_up.frag.spv'
+'src/shaders/compiled/post_composite.frag.spv' -> 'android/app/src/main/assets/shaders/post_composite.frag.spv'
+'src/shaders/compiled/post_fullscreen.vert.spv' -> 'android/app/src/main/assets/shaders/post_fullscreen.vert.spv'
+'src/shaders/compiled/shadow_volume.vert.spv' -> 'android/app/src/main/assets/shaders/shadow_volume.vert.spv'
+'src/shaders/compiled/skinned_lit.frag.spv' -> 'android/app/src/main/assets/shaders/skinned_lit.frag.spv'
+'src/shaders/compiled/skinned_shadow.vert.spv' -> 'android/app/src/main/assets/shaders/skinned_shadow.vert.spv'
+'src/shaders/compiled/skinned_textured.vert.spv' -> 'android/app/src/main/assets/shaders/skinned_textured.vert.spv'
+'src/shaders/compiled/skinned_weighted.vert.spv' -> 'android/app/src/main/assets/shaders/skinned_weighted.vert.spv'
+'src/shaders/compiled/skinned_weighted_shadow.vert.spv' -> 'android/app/src/main/assets/shaders/skinned_weighted_shadow.vert.spv'
+src/shaders/basic_colored.vert.hlsl
+src/shaders/basic_textured.vert.hlsl
+src/shaders/post_fullscreen.vert.hlsl
+src/shaders/shadow_volume.vert.hlsl
+src/shaders/skinned_shadow.vert.hlsl
+src/shaders/skinned_textured.vert.hlsl
+src/shaders/skinned_weighted.vert.hlsl
+src/shaders/skinned_weighted_shadow.vert.hlsl
+23 index.txt
+total 41512
+drwxr-xr-x 2 runner runner     4096 Dec 10 23:40 .
+drwxr-xr-x 3 runner runner     4096 Dec 10 23:40 ..
+-rw-r--r-- 1 runner runner  3811848 Dec 10 23:40 libMUnique.Client.Library.so
+-rwxr-xr-x 1 runner runner  2115408 Dec 10 23:40 libSDL3.so
+-rwxr-xr-x 1 runner runner  1423696 Dec 10 23:40 libc++_shared.so
+-rwxr-xr-x 1 runner runner 35143472 Dec 10 23:40 libmain.so
+Enter patch applied
+assinatura: chave oficial (arquivo ad7b3c4c2b0acff6, senha com 28 caracteres, alias com 8)
+
+Welcome to Gradle 8.12!
+
+Here are the highlights of this release:
+ - Enhanced error and warning reporting with the Problems API
+ - File-system watching support on Alpine Linux
+ - Build and test Swift 6 libraries and apps
+
+For more details see https://docs.gradle.org/8.12/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 8.12
+------------------------------------------------------------
+
+Build time:    2024-12-20 15:46:53 UTC
+Revision:      a3cacb207fec727859be9354c1937da2e59004c1
+
+Kotlin:        2.0.21
+Groovy:        3.0.22
+Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
+OS:            Linux 7.0.0-1020-azure amd64
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:checkReleaseAarMetadata
+> Task :app:javaPreCompileRelease
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:compressReleaseAssets
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libMUnique.Client.Library.so, libSDL3.so, libc++_shared.so, libmain.so.
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:mergeDexRelease
+> Task :app:sdkReleaseDependencyData
+> Task :app:compileReleaseArtProfile
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:optimizeReleaseResources
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/apk-1796946039670.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/MuMain/MuMain/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 34s
+46 actionable tasks: 46 executed
