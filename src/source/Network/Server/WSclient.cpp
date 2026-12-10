@@ -2653,7 +2653,7 @@ void ReceiveChangePlayer(std::span<const BYTE> ReceiveBuffer)
                 ThePetProcess().CreatePet(Type, c->Helper.Type, o->Position, c);
                 break;
             default:
-                if (Type >= ITEM_HELPER + 200 && Type <= ITEM_HELPER + 208)
+                if (Type >= ITEM_HELPER + 200 && Type <= ITEM_HELPER + 230)
                 {
                     ThePetProcess().CreatePet(Type, c->Helper.Type, o->Position, c);
                 }
