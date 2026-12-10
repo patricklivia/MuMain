@@ -205,7 +205,7 @@ namespace
 {
 bool IsEminencePet(int itemType)
 {
-    return itemType >= ITEM_HELPER + 200 && itemType <= ITEM_HELPER + 208;
+    return itemType >= ITEM_HELPER + 200 && itemType <= ITEM_HELPER + 230;
 }
 
 // Eminence: pets novos andam atras do dono (do lado esquerdo), virados para onde andam,

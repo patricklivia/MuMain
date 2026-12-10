@@ -39,5 +39,5 @@ struct Pet
     float velocidade = 1.f;  // multiplica a velocidade de andar
 };
 const Montaria& GetMontaria(int numero); // 1 a 7
-const Pet& GetPet(int numero);           // 200 a 208
+const Pet& GetPet(int numero);           // 200 a 230
 } // namespace Eminence::Ajustes

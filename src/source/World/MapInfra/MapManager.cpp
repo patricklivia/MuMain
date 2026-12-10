@@ -1535,8 +1535,8 @@ const wchar_t* CMapManager::FindMapName(int iMap)
         return I18N::Game::Karutan;
     case 92: // Eminence: Arenas de Fogo e Gelo (Data/World93)
         return L"Arenas de Fogo e Gelo";
-    case 94: // Eminence: Arena VIP (Data/World95)
-        return L"Arena VIP Eminence";
+    case 94: // Eminence: Vila Shinobi (Data/World95) - Invasao Naruto, Mestre Shifu e Princesa
+        return L"Vila Shinobi";
     default:
         return nullptr;
     }
