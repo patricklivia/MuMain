@@ -61,7 +61,7 @@ public class LauncherActivity extends Activity {
      * was uploaded there; otherwise from the PC's data server on the home network.
      */
     private static final String EMINENCE_URL =
-            "https://github.com/patricklivia/MuMain/releases/download/eminence-dados/Data.zip";
+            "https://www.mueminence.com.br/mobile/Data.zip";
     private static final String EMINENCE_MARKER = "eminence-pc-data.ok";
     /** Sounds and music (Data/Sound, Data/Music), a separate package so the big data zip stays as is. */
     private static final String SOUNDS_URL =
