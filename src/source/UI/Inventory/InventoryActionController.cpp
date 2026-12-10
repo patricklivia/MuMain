@@ -902,15 +902,8 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
     {
         bool bReadBookGem = true;
 
-        if (pItem->Type == ITEM_SCROLL_OF_NOVA || pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE ||
-            pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT || pItem->Type == ITEM_CRYSTAL_OF_RECOVERY ||
-            pItem->Type == ITEM_CRYSTAL_OF_DESTRUCTION)
-        {
-            if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
-            {
-                bReadBookGem = false;
-            }
-        }
+        // Eminence: Nova, Wizardry Enhance e os cristais nao exigem mais a 3a quest de classe aqui no
+        // Main (o servidor confere a classe e avisa no chat o motivo se nao puder aprender).
 
         if (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER)
         {
@@ -922,13 +915,18 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
 
         if (bReadBookGem)
         {
-            const WORD wStrength = CharacterAttribute->Strength + CharacterAttribute->AddStrength;
-            const WORD wEnergy = CharacterAttribute->Energy + CharacterAttribute->AddEnergy;
+            // Eminence: int (nao WORD) - com reset os atributos passam de 65535 e o WORD estourava.
+            const int wStrength = static_cast<int>(CharacterAttribute->Strength) + CharacterAttribute->AddStrength;
+            const int wEnergy = static_cast<int>(CharacterAttribute->Energy) + CharacterAttribute->AddEnergy;
 
             if (CharacterAttribute->Level >= ItemAttribute[pItem->Type].RequireLevel &&
                 wEnergy >= pItem->RequireEnergy && wStrength >= pItem->RequireStrength)
             {
                 SendRequestUse(iIndex, 0);
+            }
+            else
+            {
+                g_pSystemLogBox->AddText(L"Requisito do pergaminho nao atendido (nivel, energia ou forca).", TYPE_ERROR_MESSAGE);
             }
         }
 
