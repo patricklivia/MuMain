@@ -13338,10 +13338,13 @@ void ChangeCharacterExt(int Key, BYTE* Equipment, CHARACTER* pCharacter, OBJECT*
             else
                 CreateMountSub(MODEL_PEGASUS, o->Position, o, pHelper);
         }
-        else if ((Equipment[11] & 0x04) == 0 && (Equipment[15] & 0xE0) == 0 && ((Equipment[15] >> 2) & 0x07) != 0)
+        else if ((Equipment[11] & 0x04) == 0 && (Equipment[15] & 0xE0) == 0
+                 && ((((Equipment[15] >> 2) & 0x07) | ((Equipment[15] & 0x03) << 3)) != 0))
         {
-            // Eminence: pet novo (13/200 em diante), numero nos bits 2-4 do byte 15
-            const int petType = ITEM_HELPER + 199 + ((Equipment[15] >> 2) & 0x07);
+            // Eminence: pet novo (13/200 a 13/230). Codigo = numero - 199: 3 bits baixos nos bits 2-4 do
+            // byte 15 e 2 bits altos nos bits 0-1 (livres quando nao e Fenrir).
+            const int codigo = ((Equipment[15] >> 2) & 0x07) | ((Equipment[15] & 0x03) << 3);
+            const int petType = ITEM_HELPER + 199 + codigo;
             c->Helper.Type = Data::Items::ToModelSlot(petType);
             c->Helper.ExcellentFlags = 0;
             c->Helper.AncientDiscriminator = 0;

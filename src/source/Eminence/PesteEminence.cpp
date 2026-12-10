@@ -464,7 +464,7 @@ namespace
 struct Tabela
 {
     Montaria montarias[8];
-    Pet pets[9];
+    Pet pets[31];
     Tabela()
     {
         // padroes (os cavalos sao mais altos que o Fenrir)
@@ -485,7 +485,7 @@ struct Tabela
             {
                 montarias[n] = {a, b, c, d};
             }
-            else if (sscanf(linha, "pet %d %d %d %f %f", &n, &p, &q, &c, &d) == 5 && n >= 200 && n <= 208)
+            else if (sscanf(linha, "pet %d %d %d %f %f", &n, &p, &q, &c, &d) == 5 && n >= 200 && n <= 230)
             {
                 pets[n - 200] = {p, q, c, d};
             }
@@ -508,6 +508,6 @@ const Montaria& GetMontaria(int numero)
 
 const Pet& GetPet(int numero)
 {
-    return Get().pets[numero >= 200 && numero <= 208 ? numero - 200 : 0];
+    return Get().pets[numero >= 200 && numero <= 230 ? numero - 200 : 0];
 }
 } // namespace Eminence::Ajustes

@@ -270,8 +270,11 @@ bool PetProcess::LoadData()
     {
         // 200 Dragao Branco, 201 Lobo Celestial, 202 Fable, 203 Wolf, 204 Kronus, 205 Poseidon, 206 Robo,
         // 207 Muun (Summoner), 208 Robo Roxo
-        static const float escalas[] = {1.0f, 1.0f, 0.5f, 1.0f, 0.8f, 0.9f, 0.8f, 1.0f, 0.35f};
-        for (int i = 0; i < 9; ++i)
+        // 209-216 pets evo (Ceifador, Dragao de Fogo, Coruja, Lanterna), 217-224 pets Goku/DBZ e Anjo V2
+        static const float escalas[] = {1.0f, 1.0f, 0.5f, 1.0f, 0.8f, 0.9f, 0.8f, 1.0f, 0.35f,
+                                        1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+                                        1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+        for (int i = 0; i < static_cast<int>(sizeof(escalas) / sizeof(escalas[0])); ++i)
         {
             PetInfoPtr info = PetInfo::Make();
             info->SetBlendMesh(-1);
