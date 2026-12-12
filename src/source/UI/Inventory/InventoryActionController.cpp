@@ -528,7 +528,7 @@ bool CInventoryActionController::ApplyJewels(CInventoryCtrl* targetControl, CPic
                               GameLogic::Items::IsRefineStone(pPickItem) || pPickItem->Type == ITEM_POTION + 160 ||
                               pPickItem->Type == ITEM_POTION + 161;
 
-    // Eminence: joias novas (14/200 a 14/205). O servidor confere se servem no item.
+    // Eminence: joias novas (14/200 a 14/208). O servidor confere se servem no item.
     if (Eminence::JewelBank::IsSpecialJewelType(pPickItem->Type))
     {
         ITEM* pTarget = targetControl->FindItem(iTargetIndex);

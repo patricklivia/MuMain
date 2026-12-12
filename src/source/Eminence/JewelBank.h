@@ -38,7 +38,7 @@ void Deposit(const Entry& entry);
 // Abre a caixa "quantas quer tirar?" e saca.
 void AskWithdraw(const Entry& entry);
 
-// Joias novas 14/200 a 14/205, que podem ser arrastadas em cima do item.
+// Joias novas 14/200 a 14/208, que podem ser arrastadas em cima do item.
 bool IsSpecialJewelType(int itemType);
 } // namespace Eminence::JewelBank
 

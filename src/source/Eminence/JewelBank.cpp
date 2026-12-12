@@ -168,7 +168,7 @@ void AskWithdraw(const Entry& entry)
 
 bool IsSpecialJewelType(int itemType)
 {
-    return itemType >= ITEM_POTION + 200 && itemType <= ITEM_POTION + 206; // 206 = Jewel of R. Visual
+    return itemType >= ITEM_POTION + 200 && itemType <= ITEM_POTION + 208; // 206 = R. Visual, 207/208 = Jewel of Ancient 1/2
 }
 } // namespace Eminence::JewelBank
 
