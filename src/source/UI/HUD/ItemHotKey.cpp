@@ -91,7 +91,7 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
     if (g_autoPot && Hero != nullptr && Hero->Object.Live && vida > 0)
     {
         const DWORD agora = GetTickCount();
-        if (agora - g_autoPotUltimo >= 110) // servidor aceita 1 pocao a cada 100 ms
+        if (agora - g_autoPotUltimo >= 55) // servidor aceita 1 pocao a cada 50 ms (p169)
         {
             const int idx = GetHotKeyItemIndex(HOTKEY_Q);
             if (idx != -1)

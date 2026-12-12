@@ -104,7 +104,7 @@ MovementSkill g_MovementSkill;
 
 DWORD g_dwLatestMagicTick;
 
-const   float   AutoMouseLimitTime = (1.f * 60.f * 60.f);
+
 int   LoadingWorld = 0;
 int   ItemHelp = 0;
 int   MouseUpdateTime = 0;
@@ -2671,6 +2671,43 @@ void Attack(CHARACTER* c)
         return;
     }
 
+    // Eminence: alvo travado. Um clique (direito) num monstro e o personagem continua batendo nele, seguindo-o,
+    // ate ele morrer ou o jogador clicar em outro lugar - mesmo que o mouse saia de cima do monstro ou que a skill
+    // perca o alvo por um instante (fora do alcance, caminho bloqueado).
+    {
+        static int s_alvo = -1;
+        static SHORT s_alvoKey = 0;
+        static int s_alvoSkill = -1;
+        const bool autoOk = g_pOption->IsAutoAttack() && gMapManager.WorldActive != WD_6STADIUM && gMapManager.InChaosCastle() == false;
+        const auto ehMonstroVivo = [](int i) {
+            return i >= 0 && i < MAX_CHARACTERS_CLIENT && CharactersClient[i].Object.Live && CharactersClient[i].Dead == 0
+                && CharactersClient[i].Object.Kind == KIND_MONSTER;
+        };
+        if (!autoOk || MouseLButtonPush || MouseLButton || Hero->Dead > 0)
+        {
+            s_alvo = -1; // andou, clicou em outra coisa ou morreu: solta o alvo
+        }
+        else if (Attacking == 2 && ehMonstroVivo(SelectedCharacter))
+        {
+            s_alvo = SelectedCharacter;
+            s_alvoKey = CharactersClient[SelectedCharacter].Key;
+            s_alvoSkill = Hero->CurrentSkill;
+        }
+        else if (s_alvo != -1)
+        {
+            const bool mesmoAlvo = ehMonstroVivo(s_alvo) && CharactersClient[s_alvo].Key == s_alvoKey;
+            if (!mesmoAlvo || Hero->CurrentSkill != s_alvoSkill || ((MouseRButtonPush || MouseRButton) && SelectedCharacter != s_alvo))
+            {
+                s_alvo = -1; // monstro morreu/sumiu, trocou de skill ou mirou em outra coisa
+            }
+            else if (!(MouseRButtonPush || MouseRButton))
+            {
+                SelectedCharacter = s_alvo;
+                Attacking = 2;
+            }
+        }
+    }
+
     OBJECT* o = &c->Object;
 
     if (o->Teleport == TELEPORT_BEGIN)
@@ -2736,12 +2773,7 @@ void Attack(CHARACTER* c)
         {
             RButtonPressTime = ((WorldTime - RButtonPopTime) / CLOCKS_PER_SEC);
 
-            if (RButtonPressTime >= AutoMouseLimitTime)
-            {
-                MouseRButtonPush = false;
-                MouseRButton = false;
-                Success = FALSE;
-            }
+            // Eminence: sem limite de tempo no ataque automatico (antes parava sozinho depois de AutoMouseLimitTime).
         }
         else
         {
@@ -3163,12 +3195,7 @@ void MoveHero()
 
                     LButtonPressTime = ((WorldTime - LButtonPopTime) / CLOCKS_PER_SEC);
 
-                    if (LButtonPressTime >= AutoMouseLimitTime)
-                    {
-                        MouseLButtonPush = false;
-                        MouseLButton = false;
-                        Success = FALSE;
-                    }
+                    // Eminence: sem limite de tempo no ataque automatico.
                 }
                 else
                 {
