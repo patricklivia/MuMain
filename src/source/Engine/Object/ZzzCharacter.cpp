@@ -8,6 +8,7 @@
 #include "stdafx.h"
 #include "Eminence/PesteEminence.h"
 #include "Eminence/Traje.h"
+#include "Eminence/Zodiaco.h"
 #include "Eminence/Monstros.h"
 #include "Core/Utilities/Random.h"
 #include <execution>
@@ -10127,8 +10128,15 @@ void RenderCharacter(const CHARACTER* c, const OBJECT* o, int Select)
         else
 #endif // GUILD_WAR_EVENT
         {
+            // Eminence: o corpo inteiro do Zodiaco (armadura 8/294-319) ja tem cabeca, bracos e pernas.
+            const bool eminenceCorpoInteiro = Eminence::Zodiaco::EhCorpoInteiro(c->BodyPart[BODYPART_ARMOR].Type);
             for (int i = MAX_BODYPART - 1; i >= 0; i--)
             {
+                if (eminenceCorpoInteiro && i != BODYPART_ARMOR)
+                {
+                    continue;
+                }
+
                 const PART_t* p = &c->BodyPart[i];
                 if (p->Type != -1)
                 {
