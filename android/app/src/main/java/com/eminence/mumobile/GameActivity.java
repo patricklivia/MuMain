@@ -491,9 +491,26 @@ public class GameActivity extends SDLActivity {
                 // game library not ready
             }
         });
+        // SAIR: o celular nao tem tecla ESC; pergunta se quer o menu do jogo (trocar personagem /
+        // servidor) ou fechar o app de vez.
+        TextView sair = menuCell("SAIR DO\nJOGO");
+        ((GradientDrawable) sair.getBackground()).setColor(Color.argb(235, 110, 24, 18));
+        sair.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("Sair do MU Eminence")
+                    .setMessage("Trocar de personagem/servidor ou fechar o jogo?")
+                    .setPositiveButton("FECHAR O JOGO", (d, w) -> {
+                        finishAndRemoveTask();
+                        android.os.Process.killProcess(android.os.Process.myPid());
+                    })
+                    .setNeutralButton("TROCAR PERSONAGEM", (d, w) -> tapKeys(new int[]{KeyEvent.KEYCODE_ESCAPE}))
+                    .setNegativeButton("CANCELAR", null)
+                    .show();
+        });
         View[][] tabs = {
                 {menuKey("PERSONAGEM", KeyEvent.KEYCODE_C), menuKey("INVENTÁRIO", KeyEvent.KEYCODE_V),
-                        menuKey("MAPA", KeyEvent.KEYCODE_TAB), options, config, pvp},
+                        menuKey("MAPA", KeyEvent.KEYCODE_TAB), options, config, pvp, sair},
                 {menuKey("INVASÕES\nEVENTOS", KeyEvent.KEYCODE_N), menuCommand("BANCO\nJOIAS", "/banco"), menuCommand("BAÚ", "/openware"),
                         menuCommand("RESET", "/reset"), menuCommand("EVOLUÇÃO", "/evo"),
                         menuCommand("PEGAR\nTICKETS", "/tickets pegar"), menuCommand("ARENA\nVIP", "/vip1")},
