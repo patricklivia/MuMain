@@ -1452,7 +1452,8 @@ void mu::ui::window::COptionWindow::SetAutoAttack(bool bAuto)
 
 bool mu::ui::window::COptionWindow::IsAutoAttack()
 {
-    return m_bAutoAttack;
+    // Eminence: ataque automatico sempre ligado (um clique no monstro e o personagem continua batendo).
+    return true;
 }
 
 void mu::ui::window::COptionWindow::SetWhisperSound(bool bSound)

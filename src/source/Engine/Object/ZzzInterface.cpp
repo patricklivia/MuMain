@@ -2696,12 +2696,14 @@ void Attack(CHARACTER* c)
         else if (s_alvo != -1)
         {
             const bool mesmoAlvo = ehMonstroVivo(s_alvo) && CharactersClient[s_alvo].Key == s_alvoKey;
-            if (!mesmoAlvo || Hero->CurrentSkill != s_alvoSkill || ((MouseRButtonPush || MouseRButton) && SelectedCharacter != s_alvo))
+            const bool outroMonstro = (MouseRButtonPush || MouseRButton) && ehMonstroVivo(SelectedCharacter) && SelectedCharacter != s_alvo;
+            if (!mesmoAlvo || Hero->CurrentSkill != s_alvoSkill || outroMonstro)
             {
-                s_alvo = -1; // monstro morreu/sumiu, trocou de skill ou mirou em outra coisa
+                s_alvo = -1; // monstro morreu/sumiu, trocou de skill ou mirou em outro monstro (o novo trava no proximo quadro)
             }
-            else if (!(MouseRButtonPush || MouseRButton))
+            else
             {
+                // mesmo segurando o botao com o mouse fora do monstro, o foco continua nele
                 SelectedCharacter = s_alvo;
                 Attacking = 2;
             }
