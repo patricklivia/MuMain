@@ -69,45 +69,21 @@ namespace
 {
 // Eminence: Auto Pot (Shift+Q liga/desliga): usa as pocoes de vida, mana, SD (roxa) e complexas que estiverem no
 // Q, W, E e R, revezando entre elas, o mais rapido que o servidor aceita (1 pocao a cada 50 ms, qualquer tipo).
-// Pula a pocao cuja barra ja esta cheia.
 bool g_autoPot = false;
 DWORD g_autoPotUltimo = 0;
 int g_autoPotVez = 0;
 
-bool Cheio(DWORD atual, DWORD maximo)
-{
-    return maximo > 0 && atual >= maximo;
-}
-
-// true se a pocao deste tipo deve ser usada agora (e uma pocao de recuperar e a barra dela nao esta cheia)
+// true se o item do atalho e uma pocao de recuperar (vida, mana, SD ou complexa). O Auto Pot usa sempre,
+// mesmo com a barra cheia (pedido p178: comeca a gastar assim que liga).
 bool PocaoUtil(int tipo)
 {
-    if (CharacterAttribute == nullptr)
-    {
-        return false;
-    }
-    const auto* a = CharacterAttribute;
-    // personagem master: os maximos de verdade ficam em Master_Level_Data (igual a barra de HP/MP/SD da tela)
-    const bool master = Hero != nullptr && gCharacterManager.IsMasterLevel(Hero->Class);
-    const DWORD vidaMax = master ? Master_Level_Data.wMaxLife : a->LifeMax;
-    const DWORD manaMax = master ? Master_Level_Data.wMaxMana : a->ManaMax;
-    const DWORD sdMax = master ? Master_Level_Data.wMaxShield : a->ShieldMax;
     const int n = tipo - ITEM_POTION;
-    if (tipo >= ITEM_POTION && n <= 3)
-        return !Cheio(a->Life, vidaMax); // maca e pocoes de vida
-    if (n >= 4 && n <= 6)
-        return !Cheio(a->Mana, manaMax); // pocoes de mana
-    if (n >= 35 && n <= 37)
-        return !Cheio(a->Shield, sdMax); // pocoes de SD (roxas)
-    if (n >= 38 && n <= 40)
-        return !Cheio(a->Life, vidaMax) || !Cheio(a->Shield, sdMax); // complexas
-    if (tipo == ITEM_ELITE_HEALING_POTION || tipo == ITEM_MEDIUM_ELITE_HEALING_POTION)
-        return !Cheio(a->Life, vidaMax);
-    if (tipo == ITEM_ELITE_MANA_POTION)
-        return !Cheio(a->Mana, manaMax);
-    if (tipo == ITEM_ELITE_SD_POTION)
-        return !Cheio(a->Shield, sdMax);
-    return false;
+    if (tipo >= ITEM_POTION && n <= 6)
+        return true; // maca, pocoes de vida e de mana
+    if (n >= 35 && n <= 40)
+        return true; // SD (roxas) e complexas
+    return tipo == ITEM_ELITE_HEALING_POTION || tipo == ITEM_MEDIUM_ELITE_HEALING_POTION || tipo == ITEM_ELITE_MANA_POTION
+           || tipo == ITEM_ELITE_SD_POTION;
 }
 } // namespace
 
