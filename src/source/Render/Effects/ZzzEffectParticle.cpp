@@ -1730,6 +1730,8 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                     Vector((float)(Random::Rand() % 10 - 5) * 0.03f, (float)(Random::Rand() % 10 - 5) * 0.03f,
                            (float)(Random::Rand() % 10 + 3) * 0.05f, o->Velocity);
                     VectorCopy(Light, o->TurningForce);
+                    if (SubType == 79)
+                        o->TexType = BITMAP_SMOKE; // textura da fumaca escura do jogo (feita para mistura subtrativa)
                 }
                 else if (SubType == 77)
                 {
