@@ -190,7 +190,6 @@ namespace MUHelper
             return;
         }
 
-#ifdef __ANDROID__
         // On the phone the helper holds the spot where it was turned on and only hits what comes into
         // reach. Walking with the joystick (or a tap on the ground) moves that spot with the hero; the
         // helper waits, drinking potions only, until the walk ends.
@@ -210,7 +209,6 @@ namespace MUHelper
             return;
         }
         m_bPlayerWalking = false;
-#endif
 
         // Helper seconds follow the clock; timer callbacks run late or not at all when frames are slow.
         const bool bAway = ComputeDistanceBetween({Hero->PositionX, Hero->PositionY}, m_posOriginal) > 1;

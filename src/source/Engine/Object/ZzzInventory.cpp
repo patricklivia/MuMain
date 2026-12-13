@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "Eminence/PesteEminence.h"
+#include <unordered_map>
 #include "Engine/Object/ZzzOpenData.h"
 #include "UI/Placement/WindowPlacement.h"
 #include "UI/Core/UIManager.h"
@@ -2427,6 +2428,76 @@ std::vector<ItemTooltipLine> BuildItemTooltipLines(ITEM* ip, bool Sell, int Inve
 }
 
 // (sx, sy) in the screen's 640x480 stretch, `screen`.
+namespace
+{
+// Eminence: linhas extras na descricao dos itens (Data\Eminence\descricao.txt, UTF-8).
+// Cada linha: grupo numero cor texto   (cor: 1 azul, 3 amarelo, 4 verde, 6 roxo, 0 branco)
+// Usado para mostrar os adicionais que o servidor da aos itens novos (pets, sets...).
+struct LinhaExtra
+{
+    int cor;
+    std::wstring texto;
+};
+
+const std::unordered_map<int, std::vector<LinhaExtra>>& DescricoesEminence()
+{
+    static const std::unordered_map<int, std::vector<LinhaExtra>> tabela = []
+    {
+        std::unordered_map<int, std::vector<LinhaExtra>> t;
+#ifdef _WIN32
+        FILE* f = ::_wfopen(L"Data\\Eminence\\descricao.txt", L"rb");
+#else
+        FILE* f = std::fopen("Data/Eminence/descricao.txt", "rb");
+#endif
+        if (f == nullptr)
+            return t;
+        char linha[512];
+        while (std::fgets(linha, sizeof(linha), f) != nullptr)
+        {
+            int g = 0, n = 0, cor = 0, lido = 0;
+            if (linha[0] == '#' || std::sscanf(linha, "%d %d %d %n", &g, &n, &cor, &lido) < 3 || lido <= 0)
+                continue;
+            std::string resto(linha + lido);
+            while (!resto.empty() && (resto.back() == '\n' || resto.back() == '\r'))
+                resto.pop_back();
+            if (resto.empty() || g < 0 || g >= MAX_ITEM_TYPE || n < 0 || n >= MAX_ITEM_INDEX)
+                continue;
+            const int len = ::MultiByteToWideChar(CP_UTF8, 0, resto.c_str(), static_cast<int>(resto.size()), nullptr, 0);
+            std::wstring w(static_cast<size_t>(std::max(0, len)), L'\0');
+            if (len > 0)
+                ::MultiByteToWideChar(CP_UTF8, 0, resto.c_str(), static_cast<int>(resto.size()), w.data(), len);
+            t[ITEMINDEX(g, n)].push_back({cor, w});
+        }
+        std::fclose(f);
+        return t;
+    }();
+    return tabela;
+}
+
+void AcrescentarDescricaoEminence(const ITEM* ip)
+{
+    const auto& tabela = DescricoesEminence();
+    const auto it = tabela.find(ip->Type);
+    if (it == tabela.end())
+        return;
+    if (TextNum < MaxTextListRows - 1)
+    {
+        mu_swprintf(TextList[TextNum], L"\n");
+        TextNum++;
+        SkipNum++;
+    }
+    for (const auto& l : it->second)
+    {
+        if (TextNum >= MaxTextListRows - 1)
+            break;
+        mu_swprintf(TextList[TextNum], L"%.*ls", static_cast<int>(std::size(TextList[0]) - 1), l.texto.c_str());
+        TextListColor[TextNum] = l.cor;
+        TextBold[TextNum] = false;
+        TextNum++;
+    }
+}
+} // namespace
+
 static void RenderItemInfo(const UI::Scaling::Transform& screen, int sx, int sy, const ITEM* ip, bool Sell,
                            int Inventype, bool bItemTextListBoxUse)
 {
@@ -2459,6 +2530,8 @@ static void RenderItemInfo(const UI::Scaling::Transform& screen, int sx, int sy,
         giPetManager::RenderPetItemInfo(screen, sx, sy, ip, Inventype);
         return;
     }
+
+    AcrescentarDescricaoEminence(ip);
 
     ITEM_ATTRIBUTE* p = &ItemAttribute[ip->Type];
     if (!bItemTextListBoxUse)

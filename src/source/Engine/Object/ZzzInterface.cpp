@@ -104,7 +104,7 @@ MovementSkill g_MovementSkill;
 
 DWORD g_dwLatestMagicTick;
 
-const   float   AutoMouseLimitTime = (1.f * 60.f * 60.f);
+
 int   LoadingWorld = 0;
 int   ItemHelp = 0;
 int   MouseUpdateTime = 0;
@@ -131,6 +131,41 @@ int   SelectedNpc = -1;
 int   SelectedCharacter = -1;
 int   SelectedOperate = -1;
 int   Attacking = -1;
+
+// Eminence: dois toques rapidos no Ctrl travam o modo PK (atacar jogadores sem segurar o Ctrl);
+// mais dois toques destravam.
+void EminenceGarantirPetDoHeroi(); // UI/Inventory/MyInventory.cpp
+static bool g_pkTravado = false;
+static bool PkForcado()
+{
+    return g_pkTravado || Core::Input::IsKeyDown(VK_CONTROL);
+}
+static void AtualizarPkTravado()
+{
+    static bool s_ctrlAntes = false;
+    static DWORD s_ultimoToque = 0;
+    const bool ctrl = Core::Input::IsKeyDown(VK_CONTROL);
+    if (ctrl && !s_ctrlAntes)
+    {
+        const DWORD agora = GetTickCount();
+        if (s_ultimoToque != 0 && agora - s_ultimoToque <= 400)
+        {
+            g_pkTravado = !g_pkTravado;
+            s_ultimoToque = 0;
+            if (g_pChatListBox != nullptr)
+            {
+                g_pChatListBox->AddText(L"", g_pkTravado ? L"[PK] TRAVADO: ataca jogadores sem segurar o Ctrl (2x Ctrl para soltar)"
+                                                         : L"[PK] DESTRAVADO",
+                                        mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
+        }
+        else
+        {
+            s_ultimoToque = agora;
+        }
+    }
+    s_ctrlAntes = ctrl;
+}
 
 int   g_iFollowCharacter = -1;
 
@@ -668,7 +703,7 @@ bool CheckAttack_Fenrir(CHARACTER* c)
                 return false;
             }
         }
-        else if (c->PK >= PVP_MURDERER2 || (Core::Input::IsKeyDown(VK_CONTROL) && c != Hero))
+        else if (c->PK >= PVP_MURDERER2 || (PkForcado() && c != Hero))
         {
             return true;
         }
@@ -728,7 +763,7 @@ bool CheckAttack()
             return false;
         }
 
-        if (Core::Input::IsKeyDown(VK_CONTROL))
+        if (PkForcado())
         {
             if (EnableGuildWar)
             {
@@ -907,7 +942,7 @@ bool CheckAttack()
                 return false;
             }
         }
-        else if (c->PK >= PVP_MURDERER2 || (Core::Input::IsKeyDown(VK_CONTROL) && c != Hero))
+        else if (c->PK >= PVP_MURDERER2 || (PkForcado() && c != Hero))
         {
             return true;
         }
@@ -1001,7 +1036,7 @@ int	getTargetCharacterKey(CHARACTER* c, int selected)
         }
     }
 
-    if ((sc->PK >= PVP_MURDERER2 && sc->Object.Kind == KIND_PLAYER) || (Core::Input::IsKeyDown(VK_CONTROL) && sc != Hero))
+    if ((sc->PK >= PVP_MURDERER2 && sc->Object.Kind == KIND_PLAYER) || (PkForcado() && sc != Hero))
     {
         return sc->Key;
     }
@@ -2671,6 +2706,45 @@ void Attack(CHARACTER* c)
         return;
     }
 
+    // Eminence: alvo travado. Um clique (direito) num monstro e o personagem continua batendo nele, seguindo-o,
+    // ate ele morrer ou o jogador clicar em outro lugar - mesmo que o mouse saia de cima do monstro ou que a skill
+    // perca o alvo por um instante (fora do alcance, caminho bloqueado).
+    {
+        static int s_alvo = -1;
+        static SHORT s_alvoKey = 0;
+        static int s_alvoSkill = -1;
+        const bool autoOk = g_pOption->IsAutoAttack() && gMapManager.WorldActive != WD_6STADIUM && gMapManager.InChaosCastle() == false;
+        const auto ehMonstroVivo = [](int i) {
+            return i >= 0 && i < MAX_CHARACTERS_CLIENT && CharactersClient[i].Object.Live && CharactersClient[i].Dead == 0
+                && CharactersClient[i].Object.Kind == KIND_MONSTER;
+        };
+        if (!autoOk || MouseLButtonPush || MouseLButton || Hero->Dead > 0)
+        {
+            s_alvo = -1; // andou, clicou em outra coisa ou morreu: solta o alvo
+        }
+        else if (Attacking == 2 && ehMonstroVivo(SelectedCharacter))
+        {
+            s_alvo = SelectedCharacter;
+            s_alvoKey = CharactersClient[SelectedCharacter].Key;
+            s_alvoSkill = Hero->CurrentSkill;
+        }
+        else if (s_alvo != -1)
+        {
+            const bool mesmoAlvo = ehMonstroVivo(s_alvo) && CharactersClient[s_alvo].Key == s_alvoKey;
+            const bool outroMonstro = (MouseRButtonPush || MouseRButton) && ehMonstroVivo(SelectedCharacter) && SelectedCharacter != s_alvo;
+            if (!mesmoAlvo || Hero->CurrentSkill != s_alvoSkill || outroMonstro)
+            {
+                s_alvo = -1; // monstro morreu/sumiu, trocou de skill ou mirou em outro monstro (o novo trava no proximo quadro)
+            }
+            else
+            {
+                // mesmo segurando o botao com o mouse fora do monstro, o foco continua nele
+                SelectedCharacter = s_alvo;
+                Attacking = 2;
+            }
+        }
+    }
+
     OBJECT* o = &c->Object;
 
     if (o->Teleport == TELEPORT_BEGIN)
@@ -2736,12 +2810,7 @@ void Attack(CHARACTER* c)
         {
             RButtonPressTime = ((WorldTime - RButtonPopTime) / CLOCKS_PER_SEC);
 
-            if (RButtonPressTime >= AutoMouseLimitTime)
-            {
-                MouseRButtonPush = false;
-                MouseRButton = false;
-                Success = FALSE;
-            }
+            // Eminence: sem limite de tempo no ataque automatico (antes parava sozinho depois de AutoMouseLimitTime).
         }
         else
         {
@@ -2943,6 +3012,8 @@ void FillAddFriendName()
 
 void MoveHero()
 {
+    AtualizarPkTravado();
+    EminenceGarantirPetDoHeroi();
     CHARACTER* c = Hero;
     OBJECT* o = &c->Object;
 
@@ -3163,12 +3234,7 @@ void MoveHero()
 
                     LButtonPressTime = ((WorldTime - LButtonPopTime) / CLOCKS_PER_SEC);
 
-                    if (LButtonPressTime >= AutoMouseLimitTime)
-                    {
-                        MouseLButtonPush = false;
-                        MouseLButton = false;
-                        Success = FALSE;
-                    }
+                    // Eminence: sem limite de tempo no ataque automatico.
                 }
                 else
                 {

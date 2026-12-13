@@ -101,6 +101,7 @@ public:
     bool LoadData();
     std::size_t CountPets(CHARACTER* owner) const;
     bool IsPet(int itemType);
+    bool HasPet(CHARACTER* Owner); // Eminence: o dono ja tem algum pet seguindo?
     bool CreatePet(int itemType, int modelType, vec3_t Position, CHARACTER* Owner, int SubType = 0, int LinkBone = 0);
     void DeletePet(CHARACTER* Owner, int itemType = -1, bool allDelete = false);
     void UpdatePets();

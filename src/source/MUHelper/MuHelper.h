@@ -33,14 +33,10 @@ public:
     void Toggle();
     void TriggerStart();
     void TriggerStop();
-    // The phone helper never walks to a monster: it fights from where it stands.
+    // Eminence: o helper nunca anda ate o monstro (celular e PC): luta de onde foi ligado.
     static bool StaysInPlace()
     {
-#ifdef __ANDROID__
         return true;
-#else
-        return false;
-#endif
     }
     bool IsActive()
     {

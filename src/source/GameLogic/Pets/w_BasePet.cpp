@@ -213,19 +213,15 @@ bool IsEminencePet(int itemType)
 void SeguirDono(OBJECT* o, const OBJECT* dono, int numero)
 {
     const auto& aj = Eminence::Ajustes::GetPet(numero);
-    // fica a ~110 de distancia do dono, do lado onde ja esta (assim vai ficando para tras quando ele anda)
-    float rx = o->Position[0] - dono->Position[0];
-    float ry = o->Position[1] - dono->Position[1];
-    float r = sqrtf(rx * rx + ry * ry);
-    if (r < 1.f)
-    {
-        rx = 1.f;
-        ry = 0.f;
-        r = 1.f;
-    }
+    // p157: o pet fica num lugar fixo em relacao ao dono (atras e a esquerda, olhando para onde o dono
+    // olha) e ANDA ate la com velocidade propria - antes o alvo era calculado a partir do proprio pet,
+    // entao ele andava "grudado" e parecia arrastado pela tela.
+    const float ang = dono->Angle[2] * 3.141592f / 180.f;
+    const float frenteX = sinf(ang), frenteY = -cosf(ang);   // direcao para onde o dono olha (MU: 0 graus = -Y)
+    const float ladoX = -frenteY, ladoY = frenteX;
     vec3_t alvo;
-    alvo[0] = dono->Position[0] + rx / r * 110.f;
-    alvo[1] = dono->Position[1] + ry / r * 110.f;
+    alvo[0] = dono->Position[0] - frenteX * 90.f - ladoX * 70.f;
+    alvo[1] = dono->Position[1] - frenteY * 90.f - ladoY * 70.f;
     alvo[2] = dono->Position[2];
     const float dx = alvo[0] - o->Position[0];
     const float dy = alvo[1] - o->Position[1];
@@ -235,9 +231,10 @@ void SeguirDono(OBJECT* o, const OBJECT* dono, int numero)
     {
         VectorCopy(alvo, o->Position);
     }
-    else if (dist > 25.f)
+    else if (dist > 18.f)
     {
-        const float passo = std::min(dist, (8.f + dist * 0.12f) * aj.velocidade * FPS_ANIMATION_FACTOR);
+        // anda no maximo um pouco mais rapido que um personagem correndo; longe acelera para alcancar
+        const float passo = std::min(dist, std::clamp(dist * 0.06f, 4.f, 22.f) * aj.velocidade * FPS_ANIMATION_FACTOR);
         o->Position[0] += dx / dist * passo;
         o->Position[1] += dy / dist * passo;
         o->Angle[2] = CreateAngle2D(o->Position, alvo);
@@ -251,7 +248,7 @@ void SeguirDono(OBJECT* o, const OBJECT* dono, int numero)
     }
     else
     {
-        o->Angle[2] = CreateAngle2D(o->Position, dono->Position);
+        o->Angle[2] = dono->Angle[2]; // parado: olha para o mesmo lado que o dono
         const int parar = std::clamp(aj.parado, 0, std::max(0, b->NumActions - 1));
         if (o->CurrentAction != parar)
         {

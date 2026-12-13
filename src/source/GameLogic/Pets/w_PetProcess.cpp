@@ -334,6 +334,18 @@ bool PetProcess::CreatePet(int itemType, int modelType, vec3_t Position, CHARACT
     return FALSE;
 }
 
+bool PetProcess::HasPet(CHARACTER* Owner)
+{
+    if (NULL == Owner) return false;
+    for (auto& pet : m_petsList)
+    {
+        Weak_Ptr(PetObject) basepet = pet;
+        if (basepet.expired() == FALSE && basepet.lock()->IsSameOwner(&Owner->Object))
+            return true;
+    }
+    return false;
+}
+
 void PetProcess::DeletePet(CHARACTER* Owner, int itemType, bool allDelete)
 {
     if (NULL == Owner) return;

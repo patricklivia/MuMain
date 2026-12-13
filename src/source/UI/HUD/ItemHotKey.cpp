@@ -67,9 +67,24 @@ mu::ui::window::CItemHotKey::~CItemHotKey()
 
 namespace
 {
-// Eminence: Auto Pot (Shift+Q liga/desliga): usa a pocao do slot Q sem parar, o mais rapido que o servidor aceita.
+// Eminence: Auto Pot (Shift+Q liga/desliga): usa as pocoes de vida, mana, SD (roxa) e complexas que estiverem no
+// Q, W, E e R, revezando entre elas, o mais rapido que o servidor aceita (1 pocao a cada 50 ms, qualquer tipo).
 bool g_autoPot = false;
 DWORD g_autoPotUltimo = 0;
+int g_autoPotVez = 0;
+
+// true se o item do atalho e uma pocao de recuperar (vida, mana, SD ou complexa). O Auto Pot usa sempre,
+// mesmo com a barra cheia (pedido p178: comeca a gastar assim que liga).
+bool PocaoUtil(int tipo)
+{
+    const int n = tipo - ITEM_POTION;
+    if (tipo >= ITEM_POTION && n <= 6)
+        return true; // maca, pocoes de vida e de mana
+    if (n >= 35 && n <= 40)
+        return true; // SD (roxas) e complexas
+    return tipo == ITEM_ELITE_HEALING_POTION || tipo == ITEM_MEDIUM_ELITE_HEALING_POTION || tipo == ITEM_ELITE_MANA_POTION
+           || tipo == ITEM_ELITE_SD_POTION;
+}
 } // namespace
 
 bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
@@ -81,7 +96,7 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
         g_autoPot = !g_autoPot;
         if (g_pChatListBox != nullptr)
         {
-            g_pChatListBox->AddText(L"", g_autoPot ? L"[AUTO POT] LIGADO (pocao do Q sem limite, velocidade maxima)" : L"[AUTO POT] DESLIGADO",
+            g_pChatListBox->AddText(L"", g_autoPot ? L"[AUTO POT] LIGADO (pocoes do Q, W, E e R, velocidade maxima)" : L"[AUTO POT] DESLIGADO",
                                     mu::ui::window::TYPE_SYSTEM_MESSAGE);
         }
         return false;
@@ -91,13 +106,23 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
     if (g_autoPot && Hero != nullptr && Hero->Object.Live && vida > 0)
     {
         const DWORD agora = GetTickCount();
-        if (agora - g_autoPotUltimo >= 110) // servidor aceita 1 pocao a cada 100 ms
+        if (agora - g_autoPotUltimo >= 55) // servidor aceita 1 pocao a cada 50 ms (p169/p174)
         {
-            const int idx = GetHotKeyItemIndex(HOTKEY_Q);
-            if (idx != -1)
+            const int slots[4] = {HOTKEY_Q, HOTKEY_W, HOTKEY_E, HOTKEY_R};
+            for (int k = 0; k < 4; ++k)
             {
+                const int slot = slots[(g_autoPotVez + k) % 4];
+                const int idx = GetHotKeyItemIndex(slot);
+                if (idx == -1)
+                    continue;
+                // tipo do item que o jogador colocou no atalho (p177: FindItem nao achava o item pelo indice
+                // do atalho, entao nenhuma pocao era usada)
+                if (!PocaoUtil(m_iHotKeyItemType[slot]))
+                    continue;
                 g_autoPotUltimo = agora;
+                g_autoPotVez = (g_autoPotVez + k + 1) % 4; // a proxima vez comeca pelo slot seguinte
                 SendRequestUse(idx, 0);
+                break;
             }
         }
     }
