@@ -1333,6 +1333,27 @@ void CMyInventory::CreateEquippingEffect(ITEM* pItem)
     }
 }
 
+// Eminence: o pet equipado (13/200-230 e os pets classicos que andam: Demon, Spirit, Rudolf, Panda, Unicorn,
+// Skeleton) sempre volta a seguir o heroi. Ao trocar de mapa, relogar ou carregar o mundo o pet podia sumir
+// e so voltava desequipando e equipando de novo. Confere 2 vezes por segundo.
+void EminenceGarantirPetDoHeroi()
+{
+    static DWORD s_ultimo = 0;
+    const DWORD agora = GetTickCount();
+    if (agora - s_ultimo < 500)
+        return;
+    s_ultimo = agora;
+    if (Hero == nullptr || CharacterMachine == nullptr || !Hero->Object.Live || gMapManager.InChaosCastle())
+        return;
+    const int tipo = CharacterMachine->Equipment[EQUIPMENT_HELPER].Type;
+    const bool petQueAnda = (tipo >= ITEM_HELPER + 200 && tipo <= ITEM_HELPER + 230) || tipo == ITEM_DEMON
+                            || tipo == ITEM_SPIRIT_OF_GUARDIAN || tipo == ITEM_PET_RUDOLF || tipo == ITEM_PET_PANDA
+                            || tipo == ITEM_PET_UNICORN || tipo == ITEM_PET_SKELETON;
+    if (!petQueAnda || ThePetProcess().HasPet(Hero))
+        return;
+    ThePetProcess().CreatePet(tipo, Data::Items::ToModelSlot(tipo), Hero->Object.Position, Hero);
+}
+
 void CMyInventory::DeleteEquippingEffectBug(ITEM* pItem)
 {
     if (ThePetProcess().IsPet(pItem->Type) == true)

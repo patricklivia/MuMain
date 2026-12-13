@@ -13695,6 +13695,18 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
         // offset += 2;
     }
 
+    // Eminence: pets novos (13/200 a 13/230) voltam a seguir o dono ao trocar de mapa, relogar ou reaparecer
+    // na tela (antes so apareciam ao equipar).
+    if (c->Helper.Type != -1)
+    {
+        const int petItem = Data::Items::ToItemType(c->Helper.Type);
+        if (petItem >= ITEM_HELPER + 200 && petItem <= ITEM_HELPER + 230)
+        {
+            ThePetProcess().DeletePet(c, petItem); // sem pet duplicado
+            ThePetProcess().CreatePet(petItem, c->Helper.Type, o->Position, c);
+        }
+    }
+
     switch (c->Helper.Type)
     {
     case MODEL_GUARDIAN_ANGEL:

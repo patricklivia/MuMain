@@ -67,9 +67,43 @@ mu::ui::window::CItemHotKey::~CItemHotKey()
 
 namespace
 {
-// Eminence: Auto Pot (Shift+Q liga/desliga): usa a pocao do slot Q sem parar, o mais rapido que o servidor aceita.
+// Eminence: Auto Pot (Shift+Q liga/desliga): usa as pocoes de vida, mana, SD (roxa) e complexas que estiverem no
+// Q, W, E e R, revezando entre elas, o mais rapido que o servidor aceita (1 pocao a cada 50 ms, qualquer tipo).
+// Pula a pocao cuja barra ja esta cheia.
 bool g_autoPot = false;
 DWORD g_autoPotUltimo = 0;
+int g_autoPotVez = 0;
+
+bool Cheio(DWORD atual, DWORD maximo)
+{
+    return maximo > 0 && atual >= maximo;
+}
+
+// true se a pocao deste tipo deve ser usada agora (e uma pocao de recuperar e a barra dela nao esta cheia)
+bool PocaoUtil(int tipo)
+{
+    if (CharacterAttribute == nullptr)
+    {
+        return false;
+    }
+    const auto* a = CharacterAttribute;
+    const int n = tipo - ITEM_POTION;
+    if (tipo >= ITEM_POTION && n <= 3)
+        return !Cheio(a->Life, a->LifeMax); // maca e pocoes de vida
+    if (n >= 4 && n <= 6)
+        return !Cheio(a->Mana, a->ManaMax); // pocoes de mana
+    if (n >= 35 && n <= 37)
+        return !Cheio(a->Shield, a->ShieldMax); // pocoes de SD (roxas)
+    if (n >= 38 && n <= 40)
+        return !Cheio(a->Life, a->LifeMax) || !Cheio(a->Shield, a->ShieldMax); // complexas
+    if (tipo == ITEM_ELITE_HEALING_POTION || tipo == ITEM_MEDIUM_ELITE_HEALING_POTION)
+        return !Cheio(a->Life, a->LifeMax);
+    if (tipo == ITEM_ELITE_MANA_POTION)
+        return !Cheio(a->Mana, a->ManaMax);
+    if (tipo == ITEM_ELITE_SD_POTION)
+        return !Cheio(a->Shield, a->ShieldMax);
+    return false;
+}
 } // namespace
 
 bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
@@ -81,7 +115,7 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
         g_autoPot = !g_autoPot;
         if (g_pChatListBox != nullptr)
         {
-            g_pChatListBox->AddText(L"", g_autoPot ? L"[AUTO POT] LIGADO (pocao do Q sem limite, velocidade maxima)" : L"[AUTO POT] DESLIGADO",
+            g_pChatListBox->AddText(L"", g_autoPot ? L"[AUTO POT] LIGADO (pocoes do Q, W, E e R, velocidade maxima)" : L"[AUTO POT] DESLIGADO",
                                     mu::ui::window::TYPE_SYSTEM_MESSAGE);
         }
         return false;
@@ -91,13 +125,22 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
     if (g_autoPot && Hero != nullptr && Hero->Object.Live && vida > 0)
     {
         const DWORD agora = GetTickCount();
-        if (agora - g_autoPotUltimo >= 55) // servidor aceita 1 pocao a cada 50 ms (p169)
+        if (agora - g_autoPotUltimo >= 55) // servidor aceita 1 pocao a cada 50 ms (p169/p174)
         {
-            const int idx = GetHotKeyItemIndex(HOTKEY_Q);
-            if (idx != -1)
+            const int slots[4] = {HOTKEY_Q, HOTKEY_W, HOTKEY_E, HOTKEY_R};
+            for (int k = 0; k < 4; ++k)
             {
+                const int slot = slots[(g_autoPotVez + k) % 4];
+                const int idx = GetHotKeyItemIndex(slot);
+                if (idx == -1)
+                    continue;
+                const ITEM* item = g_pMyInventory->FindItem(idx);
+                if (item == nullptr || !PocaoUtil(item->Type))
+                    continue;
                 g_autoPotUltimo = agora;
+                g_autoPotVez = (g_autoPotVez + k + 1) % 4; // a proxima vez comeca pelo slot seguinte
                 SendRequestUse(idx, 0);
+                break;
             }
         }
     }

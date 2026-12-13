@@ -132,6 +132,41 @@ int   SelectedCharacter = -1;
 int   SelectedOperate = -1;
 int   Attacking = -1;
 
+// Eminence: dois toques rapidos no Ctrl travam o modo PK (atacar jogadores sem segurar o Ctrl);
+// mais dois toques destravam.
+void EminenceGarantirPetDoHeroi(); // UI/Inventory/MyInventory.cpp
+static bool g_pkTravado = false;
+static bool PkForcado()
+{
+    return g_pkTravado || Core::Input::IsKeyDown(VK_CONTROL);
+}
+static void AtualizarPkTravado()
+{
+    static bool s_ctrlAntes = false;
+    static DWORD s_ultimoToque = 0;
+    const bool ctrl = Core::Input::IsKeyDown(VK_CONTROL);
+    if (ctrl && !s_ctrlAntes)
+    {
+        const DWORD agora = GetTickCount();
+        if (s_ultimoToque != 0 && agora - s_ultimoToque <= 400)
+        {
+            g_pkTravado = !g_pkTravado;
+            s_ultimoToque = 0;
+            if (g_pChatListBox != nullptr)
+            {
+                g_pChatListBox->AddText(L"", g_pkTravado ? L"[PK] TRAVADO: ataca jogadores sem segurar o Ctrl (2x Ctrl para soltar)"
+                                                         : L"[PK] DESTRAVADO",
+                                        mu::ui::window::TYPE_SYSTEM_MESSAGE);
+            }
+        }
+        else
+        {
+            s_ultimoToque = agora;
+        }
+    }
+    s_ctrlAntes = ctrl;
+}
+
 int   g_iFollowCharacter = -1;
 
 bool g_bAutoGetItem = false;
@@ -668,7 +703,7 @@ bool CheckAttack_Fenrir(CHARACTER* c)
                 return false;
             }
         }
-        else if (c->PK >= PVP_MURDERER2 || (Core::Input::IsKeyDown(VK_CONTROL) && c != Hero))
+        else if (c->PK >= PVP_MURDERER2 || (PkForcado() && c != Hero))
         {
             return true;
         }
@@ -728,7 +763,7 @@ bool CheckAttack()
             return false;
         }
 
-        if (Core::Input::IsKeyDown(VK_CONTROL))
+        if (PkForcado())
         {
             if (EnableGuildWar)
             {
@@ -907,7 +942,7 @@ bool CheckAttack()
                 return false;
             }
         }
-        else if (c->PK >= PVP_MURDERER2 || (Core::Input::IsKeyDown(VK_CONTROL) && c != Hero))
+        else if (c->PK >= PVP_MURDERER2 || (PkForcado() && c != Hero))
         {
             return true;
         }
@@ -1001,7 +1036,7 @@ int	getTargetCharacterKey(CHARACTER* c, int selected)
         }
     }
 
-    if ((sc->PK >= PVP_MURDERER2 && sc->Object.Kind == KIND_PLAYER) || (Core::Input::IsKeyDown(VK_CONTROL) && sc != Hero))
+    if ((sc->PK >= PVP_MURDERER2 && sc->Object.Kind == KIND_PLAYER) || (PkForcado() && sc != Hero))
     {
         return sc->Key;
     }
@@ -2977,6 +3012,8 @@ void FillAddFriendName()
 
 void MoveHero()
 {
+    AtualizarPkTravado();
+    EminenceGarantirPetDoHeroi();
     CHARACTER* c = Hero;
     OBJECT* o = &c->Object;
 
