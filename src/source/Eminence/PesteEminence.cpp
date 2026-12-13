@@ -450,17 +450,17 @@ void ZodiacoNegro(const OBJECT* o, int pecas, bool andando)
     const float forca = std::min(0.85f, 0.5f + 0.07f * static_cast<float>(pecas));
     vec3_t negra;
     Vector(forca, forca, forca, negra);
-    const int nuvens = completo ? 3 : (pecas >= 3 ? 2 : 1);
+    const int nuvens = completo ? 2 : 1;
     for (int i = 0; i < nuvens; ++i)
     {
         if (rand_fps_check(andando ? 2 : 3))
         {
-            Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 180 + 20), 45.f, negra, 2.4f, 79);
+            Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 180 + 20), 40.f, negra, 2.0f, 79);
         }
     }
-    if (rand_fps_check(andando ? 2 : 4))
+    if (rand_fps_check(andando ? 3 : 5))
     {
-        Puff(o, 0.f, 0.f, 6.f, 50.f, negra, 3.0f, 79); // nevoa negra nos pes
+        Puff(o, 0.f, 0.f, 6.f, 45.f, negra, 2.4f, 79); // nevoa negra nos pes
     }
 
     // brasas vermelhas subindo de dentro da fumaca
@@ -495,23 +495,23 @@ void ZodiacoOuro(const OBJECT* o, int pecas, bool andando)
     auto* dono = const_cast<OBJECT*>(o);
     const bool completo = pecas >= 5;
     const float pulso = (std::sin(static_cast<float>(WorldTime) * 0.003f) + 1.f) * 0.5f;
-    const float forca = 0.35f + 0.06f * static_cast<float>(pecas) + pulso * 0.15f;
+    const float forca = 0.22f + 0.04f * static_cast<float>(pecas) + pulso * 0.10f;
 
     // coluna de brilho dourado: pes, cintura, peito e cabeca
     const float alturas[4] = {20.f, 80.f, 130.f, 180.f};
-    const float tamanhos[4] = {2.6f, 2.8f, 3.0f, 2.2f};
+    const float tamanhos[4] = {1.8f, 2.0f, 2.2f, 1.6f};
     for (int k = 0; k < 4; ++k)
     {
         VectorCopy(o->Position, a);
         a[2] += alturas[k];
         Vector(forca, forca * 0.78f, forca * 0.25f, luz);
-        CreateSprite(BITMAP_LIGHT, a, tamanhos[k] + pulso * 0.6f + (completo ? 0.6f : 0.f), luz, dono);
+        CreateSprite(BITMAP_LIGHT, a, tamanhos[k] + pulso * 0.4f + (completo ? 0.3f : 0.f), luz, dono);
     }
     // vapor dourado subindo (fumaca clara)
-    if (rand_fps_check(completo ? 3 : (pecas >= 3 ? 4 : 6)))
+    if (rand_fps_check(completo ? 10 : 16)) // vapor dourado leve (pouco, para nao poluir o mapa cheio)
     {
-        Vector(0.9f, 0.68f, 0.18f, luz);
-        Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 60 + 10), 35.f, luz, 1.6f, 78);
+        Vector(0.55f, 0.42f, 0.12f, luz);
+        Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 60 + 10), 25.f, luz, 0.9f, 78);
     }
 }
 } // namespace

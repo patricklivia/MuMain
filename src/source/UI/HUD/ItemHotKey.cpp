@@ -139,8 +139,9 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
                 const int idx = GetHotKeyItemIndex(slot);
                 if (idx == -1)
                     continue;
-                const ITEM* item = g_pMyInventory->FindItem(idx);
-                if (item == nullptr || !PocaoUtil(item->Type))
+                // tipo do item que o jogador colocou no atalho (p177: FindItem nao achava o item pelo indice
+                // do atalho, entao nenhuma pocao era usada)
+                if (!PocaoUtil(m_iHotKeyItemType[slot]))
                     continue;
                 g_autoPotUltimo = agora;
                 g_autoPotVez = (g_autoPotVez + k + 1) % 4; // a proxima vez comeca pelo slot seguinte
