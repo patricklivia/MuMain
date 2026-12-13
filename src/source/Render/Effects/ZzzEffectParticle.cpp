@@ -1721,9 +1721,9 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                            (float)(Random::Rand() % 10 + 22) * 0.1f, o->Velocity);
                     VectorCopy(Light, o->TurningForce);
                 }
-                else if (SubType == 76)
+                else if (SubType == 76 || SubType == 79)
                 {
-                    // Eminence: rastro dos sets; quase parado no lugar, para ficar para tras quando o
+                    // Eminence: rastro dos sets (79 = fumaca negra de verdade, desenhada escurecendo a tela); quase parado no lugar, para ficar para tras quando o
                     // personagem anda.
                     o->LifeTime = 60;
                     o->Scale = (float)(Random::Rand() % 40 + 50) * 0.01f * Scale;
@@ -7101,7 +7101,7 @@ void MoveParticles()
 
             case BITMAP_SMOKE + 1:
             case BITMAP_SMOKE + 4:
-                if (o->Type == BITMAP_SMOKE + 1 && (o->SubType == 76 || o->SubType == 77 || o->SubType == 78))
+                if (o->Type == BITMAP_SMOKE + 1 && (o->SubType == 76 || o->SubType == 77 || o->SubType == 78 || o->SubType == 79))
                 {
                     // Eminence: fumaca negra; cresce, sobe e some encolhendo.
                     VectorCopy(o->TurningForce, o->Light);
@@ -7110,7 +7110,7 @@ void MoveParticles()
                     if (o->SubType == 78)
                         o->Position[0] += sinf(WorldTime * 0.002f + o->Rotation) * 0.4f * FPS_ANIMATION_FACTOR;
                     if (o->LifeTime > 14)
-                        o->Scale += FPS_ANIMATION_FACTOR * (o->SubType == 78 ? 0.02f : (o->SubType == 76 ? 0.012f : 0.015f));
+                        o->Scale += FPS_ANIMATION_FACTOR * (o->SubType == 78 ? 0.02f : ((o->SubType == 76 || o->SubType == 79) ? 0.012f : 0.015f));
                     else
                         o->Scale = std::max(0.f, o->Scale - FPS_ANIMATION_FACTOR * 0.06f);
                     break;
@@ -9141,7 +9141,9 @@ void DescribeParticle(const PARTICLE& particle, int i, float Width, float Height
         break;
     case BITMAP_SMOKE + 1:
     case BITMAP_SMOKE + 4:
-        out.SetState({.blend = Blend::Blend3});
+        // Eminence: subtipo 79 = fumaca negra que escurece o que esta atras (preto de verdade). Com a mistura
+        // normal a cor preta tambem zera a transparencia e a fumaca some.
+        out.SetState({.blend = (o->Type == BITMAP_SMOKE + 1 && o->SubType == 79) ? Blend::Subtract : Blend::Blend3});
         out.DrawSprite(Sprite(o->TexType, o->Position, Width, Height, o->Light, o->Rotation));
         break;
     case BITMAP_ADV_SMOKE + 1:

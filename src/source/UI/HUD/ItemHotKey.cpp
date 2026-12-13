@@ -87,21 +87,26 @@ bool PocaoUtil(int tipo)
         return false;
     }
     const auto* a = CharacterAttribute;
+    // personagem master: os maximos de verdade ficam em Master_Level_Data (igual a barra de HP/MP/SD da tela)
+    const bool master = Hero != nullptr && gCharacterManager.IsMasterLevel(Hero->Class);
+    const DWORD vidaMax = master ? Master_Level_Data.wMaxLife : a->LifeMax;
+    const DWORD manaMax = master ? Master_Level_Data.wMaxMana : a->ManaMax;
+    const DWORD sdMax = master ? Master_Level_Data.wMaxShield : a->ShieldMax;
     const int n = tipo - ITEM_POTION;
     if (tipo >= ITEM_POTION && n <= 3)
-        return !Cheio(a->Life, a->LifeMax); // maca e pocoes de vida
+        return !Cheio(a->Life, vidaMax); // maca e pocoes de vida
     if (n >= 4 && n <= 6)
-        return !Cheio(a->Mana, a->ManaMax); // pocoes de mana
+        return !Cheio(a->Mana, manaMax); // pocoes de mana
     if (n >= 35 && n <= 37)
-        return !Cheio(a->Shield, a->ShieldMax); // pocoes de SD (roxas)
+        return !Cheio(a->Shield, sdMax); // pocoes de SD (roxas)
     if (n >= 38 && n <= 40)
-        return !Cheio(a->Life, a->LifeMax) || !Cheio(a->Shield, a->ShieldMax); // complexas
+        return !Cheio(a->Life, vidaMax) || !Cheio(a->Shield, sdMax); // complexas
     if (tipo == ITEM_ELITE_HEALING_POTION || tipo == ITEM_MEDIUM_ELITE_HEALING_POTION)
-        return !Cheio(a->Life, a->LifeMax);
+        return !Cheio(a->Life, vidaMax);
     if (tipo == ITEM_ELITE_MANA_POTION)
-        return !Cheio(a->Mana, a->ManaMax);
+        return !Cheio(a->Mana, manaMax);
     if (tipo == ITEM_ELITE_SD_POTION)
-        return !Cheio(a->Shield, a->ShieldMax);
+        return !Cheio(a->Shield, sdMax);
     return false;
 }
 } // namespace

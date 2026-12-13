@@ -434,8 +434,9 @@ void EfeitosExtras(const OBJECT* o, int armadura, int pecas, bool andando)
         CreateSprite(BITMAP_LIGHT, peito, 3.0f, b, dono);
     }
 }
-// Zodiaco negro (Surplice): aura NEGRA forte em volta do corpo todo (o principal), com poucas brasas vermelhas
-// subindo e um brilho vermelho escuro de fundo. Sem estrelas/faiscas brilhantes. Mais forte a cada peca.
+// Zodiaco negro (Surplice): fumaca NEGRA de verdade (subtipo 79, escurece o que esta atras) envolvendo o corpo
+// todo, algumas brasas vermelhas subindo de dentro dela e um brilho vermelho escuro fraco no peito.
+// Sem estrelas. Mais forte a cada peca.
 void ZodiacoNegro(const OBJECT* o, int pecas, bool andando)
 {
     vec3_t a, luz, peito, angle;
@@ -445,70 +446,73 @@ void ZodiacoNegro(const OBJECT* o, int pecas, bool andando)
     auto* dono = const_cast<OBJECT*>(o);
     const bool completo = pecas >= 5;
 
-    // aura negra: varias nuvens negras opacas por quadro, do pe a cabeca, bem grossas
+    // forca da escuridao (quanto maior, mais preto): 0.55 com 1 peca ate 0.85 com o set completo
+    const float forca = std::min(0.85f, 0.5f + 0.07f * static_cast<float>(pecas));
     vec3_t negra;
-    Vector(0.0f, 0.0f, 0.0f, negra);
-    const int nuvens = completo ? 5 : (pecas >= 3 ? 4 : 3);
+    Vector(forca, forca, forca, negra);
+    const int nuvens = completo ? 3 : (pecas >= 3 ? 2 : 1);
     for (int i = 0; i < nuvens; ++i)
     {
-        if (rand_fps_check(andando ? 1 : 2))
+        if (rand_fps_check(andando ? 2 : 3))
         {
-            Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 190 + 10), 50.f, negra, 3.0f, 76);
+            Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 180 + 20), 45.f, negra, 2.4f, 79);
         }
     }
-    if (rand_fps_check(andando ? 1 : 2))
+    if (rand_fps_check(andando ? 2 : 4))
     {
-        Puff(o, 0.f, 0.f, 4.f, 55.f, negra, 3.6f, 76); // nevoa negra rastejando nos pes
+        Puff(o, 0.f, 0.f, 6.f, 50.f, negra, 3.0f, 79); // nevoa negra nos pes
     }
 
-    // brasas vermelhas: poucas, pequenas, subindo de dentro da fumaca
-    const int brasas = completo ? 2 : 1;
+    // brasas vermelhas subindo de dentro da fumaca
+    const int brasas = completo ? 3 : 2;
     for (int i = 0; i < brasas; ++i)
     {
-        if (rand_fps_check(4))
+        if (rand_fps_check(3))
         {
-            Vector(0.9f, 0.08f + static_cast<float>(Random::Rand() % 10) * 0.01f, 0.02f, luz);
-            PontoNoCorpo(o, 10.f, 200.f, 45.f, a);
-            CreateParticle(BITMAP_FIRE, a, angle, luz, 17, 0.22f + static_cast<float>(Random::Rand() % 12) * 0.01f);
+            Vector(1.f, 0.1f + static_cast<float>(Random::Rand() % 10) * 0.01f, 0.03f, luz);
+            PontoNoCorpo(o, 10.f, 200.f, 40.f, a);
+            CreateParticle(BITMAP_FIRE, a, angle, luz, 17, 0.26f + static_cast<float>(Random::Rand() % 12) * 0.01f);
         }
     }
-    // flash: clarao vermelho escuro rapido num ponto do corpo (sem estrelas)
-    if (rand_fps_check(completo ? 16 : 26))
+    // flash vermelho rapido de vez em quando (sem estrelas)
+    if (rand_fps_check(completo ? 18 : 30))
     {
         PontoNoCorpo(o, 40.f, 190.f, 35.f, a);
-        Vector(0.7f, 0.04f, 0.02f, luz);
-        CreateSprite(BITMAP_LIGHT, a, 3.0f, luz, dono);
+        Vector(0.8f, 0.05f, 0.02f, luz);
+        CreateSprite(BITMAP_LIGHT, a, 2.6f, luz, dono);
     }
-    // fundo vermelho escuro pulsando (bem fraco, so para a fumaca negra se destacar)
     const float pulso = (std::sin(static_cast<float>(WorldTime) * 0.004f) + 1.f) * 0.5f;
-    Vector(0.28f + pulso * 0.18f, 0.02f, 0.01f, luz);
+    Vector(0.3f + pulso * 0.2f, 0.02f, 0.01f, luz);
     CreateSprite(BITMAP_LIGHT, peito, 1.8f + pulso * 0.8f + (completo ? 0.6f : 0.f), luz, dono);
 }
 
-// Zodiaco de ouro (Cloth): brilho dourado + estrelinhas douradas subindo.
+// Zodiaco de ouro (Cloth): AURA dourada envolvendo o corpo (brilhos dourados do pe a cabeca pulsando juntos)
+// + vapor dourado subindo devagar. Sem estrelas/faiscas. Mais forte a cada peca.
 void ZodiacoOuro(const OBJECT* o, int pecas, bool andando)
 {
-    vec3_t a, luz, peito, angle;
-    VectorCopy(o->Angle, angle);
-    VectorCopy(o->Position, peito);
-    peito[2] += 120.f;
+    (void)andando;
+    vec3_t a, luz;
     auto* dono = const_cast<OBJECT*>(o);
     const bool completo = pecas >= 5;
-
-    Vector(1.f, 0.82f, 0.35f, luz);
-    if (rand_fps_check(completo ? 2 : (pecas >= 3 ? 3 : 5)))
-    {
-        PontoNoCorpo(o, 20.f, 210.f, 50.f, a);
-        CreateParticle(BITMAP_SHINY, a, angle, luz, 4, 0.9f);
-    }
-    if (pecas >= 3 && rand_fps_check(andando ? 4 : 6))
-    {
-        PontoNoCorpo(o, 40.f, 190.f, 40.f, a);
-        CreateParticle(BITMAP_SPARK, a, angle, luz);
-    }
     const float pulso = (std::sin(static_cast<float>(WorldTime) * 0.003f) + 1.f) * 0.5f;
-    Vector(0.55f + pulso * 0.2f, 0.42f + pulso * 0.15f, 0.12f, luz);
-    CreateSprite(BITMAP_LIGHT, peito, 2.0f + pulso * 0.6f + (completo ? 0.8f : 0.f), luz, dono);
+    const float forca = 0.35f + 0.06f * static_cast<float>(pecas) + pulso * 0.15f;
+
+    // coluna de brilho dourado: pes, cintura, peito e cabeca
+    const float alturas[4] = {20.f, 80.f, 130.f, 180.f};
+    const float tamanhos[4] = {2.6f, 2.8f, 3.0f, 2.2f};
+    for (int k = 0; k < 4; ++k)
+    {
+        VectorCopy(o->Position, a);
+        a[2] += alturas[k];
+        Vector(forca, forca * 0.78f, forca * 0.25f, luz);
+        CreateSprite(BITMAP_LIGHT, a, tamanhos[k] + pulso * 0.6f + (completo ? 0.6f : 0.f), luz, dono);
+    }
+    // vapor dourado subindo (fumaca clara)
+    if (rand_fps_check(completo ? 3 : (pecas >= 3 ? 4 : 6)))
+    {
+        Vector(0.9f, 0.68f, 0.18f, luz);
+        Puff(o, 0.f, 0.f, static_cast<float>(Random::Rand() % 60 + 10), 35.f, luz, 1.6f, 78);
+    }
 }
 } // namespace
 
