@@ -71,7 +71,6 @@ namespace
 // Q, W, E e R, revezando entre elas, o mais rapido que o servidor aceita (1 pocao a cada 50 ms, qualquer tipo).
 bool g_autoPot = false;
 DWORD g_autoPotUltimo = 0;
-int g_autoPotVez = 0;
 
 // true se o item do atalho e uma pocao de recuperar (vida, mana, SD ou complexa). O Auto Pot usa sempre,
 // mesmo com a barra cheia (pedido p178: comeca a gastar assim que liga).
@@ -108,21 +107,22 @@ bool mu::ui::window::CItemHotKey::UpdateKeyEvent()
         const DWORD agora = GetTickCount();
         if (agora - g_autoPotUltimo >= 55) // servidor aceita 1 pocao a cada 50 ms (p169/p174)
         {
+            // p186: usa as pocoes do Q, W, E e R ao mesmo tempo (o servidor tem uma espera separada por tipo)
             const int slots[4] = {HOTKEY_Q, HOTKEY_W, HOTKEY_E, HOTKEY_R};
             for (int k = 0; k < 4; ++k)
             {
-                const int slot = slots[(g_autoPotVez + k) % 4];
+                const int slot = slots[k];
                 const int idx = GetHotKeyItemIndex(slot);
                 if (idx == -1)
                     continue;
-                // tipo do item que o jogador colocou no atalho (p177: FindItem nao achava o item pelo indice
-                // do atalho, entao nenhuma pocao era usada)
                 if (!PocaoUtil(m_iHotKeyItemType[slot]))
                     continue;
                 g_autoPotUltimo = agora;
-                g_autoPotVez = (g_autoPotVez + k + 1) % 4; // a proxima vez comeca pelo slot seguinte
-                SendRequestUse(idx, 0);
-                break;
+                // direto no servidor: o SendRequestUse trava os outros usos ate a resposta (EnableUse)
+                if (IsCanUseItem() && SocketClient != nullptr)
+                {
+                    SocketClient->ToGameServer()->SendConsumeItemRequest(idx, 0, FruitUsage::AddPoints);
+                }
             }
         }
     }
