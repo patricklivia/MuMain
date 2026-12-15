@@ -9,7 +9,6 @@
 #include "UI/Core/WindowSystem.h"
 #include "UI/RmlBridge/RmlDocumentVisibility.h"
 #include "UI/RmlBridge/RmlElementBox.h"
-#include "UI/RmlBridge/RmlNativeTextSize.h"
 #include "UI/RmlBridge/RmlPointer.h"
 #include "UI/RmlBridge/RmlSyncField.h"
 
@@ -228,7 +227,6 @@ void CEminenceRoletaWindow::DesenharItens(const Rml::Vector2f&, const Rml::Vecto
 
 void CEminenceRoletaWindow::BindRmlModel(Rml::DataModelConstructor& c, EminenceRoletaRmlModel& model)
 {
-    c.Bind("text_px", &model.textPx);
     c.Bind("temporada", &model.temporada);
     c.Bind("sub", &model.sub);
     c.Bind("saldo", &model.saldo);
@@ -271,8 +269,6 @@ void CEminenceRoletaWindow::SyncRmlModel()
     {
         return;
     }
-
-    UI::RmlBridge::SyncNativeTextSize(m_RmlView.Binder());
 
     const auto& d = Eminence::Roleta::Atual();
     auto& model = m_RmlView.GetModel();

@@ -1,4 +1,5 @@
 <rml>
+	<!-- bound-geometry: the roulette houses sit on a circle whose size follows the season (the C++ spreads N houses around the wheel) -->
 <head>
 	<title>Roleta Eminence</title>
 	<link type="text/rcss" href="base.rcss"/>

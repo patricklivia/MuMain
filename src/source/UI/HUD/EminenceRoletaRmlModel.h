@@ -24,7 +24,6 @@ struct EminenceRoletaCasaRow
 
 struct EminenceRoletaRmlModel
 {
-    float textPx = 0.f;
     Rml::String temporada;
     Rml::String sub;
     Rml::String saldo;
