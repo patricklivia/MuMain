@@ -1,0 +1,45 @@
+<rml>
+<head>
+	<title>Roleta Eminence</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="eminence_roleta.rcss"/>
+</head>
+<body>
+	<!-- Eminence: roleta por temporada (tecla Y, CEminenceRoletaWindow). O workspace coloca #panel
+	     (slot "eminence_roleta" no palco central). As casas vem prontas do C++ (nome, chance, posicao
+	     na roda, luz); os itens em 3D sao desenhados pelo C++ dentro de #rl_itens, um em cada
+	     .rl-item-box. O sorteio e do servidor: a luz so anda ate a casa que ele mandou. -->
+	<div id="panel" data-model="eminence_roleta">
+		<div id="rl_header">
+			<div id="rl_kicker">MU EMINENCE · ROLETA</div>
+			<div id="rl_title">{{temporada}}</div>
+			<div id="rl_sub">{{sub}}</div>
+		</div>
+		<div id="frame_corner_close" data-event-click="roleta_fechar">X</div>
+
+		<div id="rl_roda">
+			<div class="rl-casa" data-for="casa : casas"
+			     data-style-left="casa.x + 'px'" data-style-top="casa.y + 'px'"
+			     data-class-luz="casa.luz" data-class-premio="casa.premio"
+			     data-class-ganho="casa.ganho" data-class-vazio="casa.vazio">
+				<div class="rl-item-box"></div>
+				<div class="rl-nome">{{casa.nome}}</div>
+				<div class="rl-chance">{{casa.chance}}</div>
+				<div class="rl-check" data-if="casa.ganho">JÁ TEM</div>
+			</div>
+
+			<div id="rl_centro">
+				<div id="rl_saldo">{{saldo}}</div>
+				<div id="rl_girar" data-class-off="girando || !pronto" data-event-click="roleta_girar">GIRAR</div>
+			</div>
+		</div>
+		<img id="rl_itens"/>
+
+		<div id="rl_resultado">{{resultado}}</div>
+		<div id="rl_footer">
+			<div id="rl_nota">JÁ TEM = repetida vira joia custom · prêmios +15 full</div>
+			<div id="rl_keys">Y abre/fecha · ESC fecha</div>
+		</div>
+	</div>
+</body>
+</rml>

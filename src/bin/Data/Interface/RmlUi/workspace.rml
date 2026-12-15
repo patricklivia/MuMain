@@ -125,6 +125,8 @@
 		<div class="slot" data-window="in_game_shop"></div>
 		<!-- Eminence: painel Invasoes & Eventos (tecla N). -->
 		<div class="slot" data-window="eminence_eventos"></div>
+		<!-- Eminence: roleta da temporada (tecla Y). -->
+		<div class="slot" data-window="eminence_roleta"></div>
 	</div>
 </body>
 </rml>
