@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "group": 12,
+  "models": [
+    {
+      "number": 220,
+      "file": "Data/Eminence/capas/glory/Wing427.bmd",
+      "textureFolders": [
+        "Eminence/capas/glory"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      },
+      "cloth": true
+    },
+    {
+      "number": 221,
+      "file": "Data/Eminence/capas/aniversary/Wing424.bmd",
+      "textureFolders": [
+        "Eminence/capas/aniversary"
+      ],
+      "inventory": {
+        "scale": 0.002
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          45
+        ]
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      },
+      "cloth": true
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "group": 8,
+  "models": [
+    {
+      "number": 273,
+      "file": "Data/Eminence/kits/glory-m/armormale138.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.8
+        ],
+        "offset": [
+          0,
+          0.07
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 274,
+      "file": "Data/Eminence/kits/glory-f/ArmorMale139.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.8
+        ],
+        "offset": [
+          0,
+          0.07
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 275,
+      "file": "Data/Eminence/kits/aniversary-m/ArmorMale141.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.8
+        ],
+        "offset": [
+          0,
+          0.07
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 276,
+      "file": "Data/Eminence/kits/aniversary-f/ArmorMale140.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.8
+        ],
+        "offset": [
+          0,
+          0.07
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    }
+  ]
+}

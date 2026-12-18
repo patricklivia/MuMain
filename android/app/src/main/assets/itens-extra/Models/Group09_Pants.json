@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "group": 9,
+  "models": [
+    {
+      "number": 273,
+      "file": "Data/Eminence/kits/glory-m/pantmale138.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0033,
+        "bodyHeight": -50
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -50
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 274,
+      "file": "Data/Eminence/kits/glory-f/PantMale139.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0033,
+        "bodyHeight": -50
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -50
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 275,
+      "file": "Data/Eminence/kits/aniversary-m/PantMale141.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0033,
+        "bodyHeight": -50
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -50
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 276,
+      "file": "Data/Eminence/kits/aniversary-f/PantMale140.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0033,
+        "bodyHeight": -50
+      },
+      "ground": {
+        "rotation": [
+          270,
+          0,
+          -45
+        ],
+        "bodyHeight": -50
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    }
+  ]
+}

@@ -327,6 +327,9 @@ bool PetProcess::CreatePet(int itemType, int modelType, vec3_t Position, CHARACT
         {
             _tempPet->SetActions((PetObject::ActionType)i, Find(action[i]), speed[i]);
         }
+        // Eminence: um pet por dono. Aparencia, inventario e troca de item criam o pet cada um por si, e o anterior
+        // ficava na tela como um segundo personagem.
+        GameLogic::Pets::RemovePetObjects(m_petsList, Owner, -1, true);
         Register(_tempPet);
         return TRUE;
     }
