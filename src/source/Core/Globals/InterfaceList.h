@@ -133,6 +133,8 @@ enum INTERFACE_LIST
     INTERFACE_GENERIC_MENU_DIALOG,
     // Eminence: painel Invasoes & Eventos (tecla N).
     INTERFACE_EMINENCE_EVENTOS,
+    // Eminence: roleta por temporada (tecla Y).
+    INTERFACE_EMINENCE_ROLETA,
     INTERFACE_END,
     INTERFACE_COUNT = INTERFACE_END - 2,
 };

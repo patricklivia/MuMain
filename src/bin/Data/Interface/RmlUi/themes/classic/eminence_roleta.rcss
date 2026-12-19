@@ -1,0 +1,80 @@
+/* Eminence: roleta por temporada (eminence_roleta.rml). Preto e dourado como o painel de eventos.
+   Coordenadas em px de referencia dentro de #panel; as casas recebem left/top do C++. */
+
+#panel {
+	position: absolute;
+	transform-origin: left top;
+	width: 440px;
+	height: 500px;
+	background-color: #120e0bf2;
+	border: 2px #c9a24a;
+	border-radius: 6px;
+	pointer-events: auto;
+	color: #e8dcc0;
+}
+
+#rl_header { position: absolute; left: 14px; top: 10px; right: 40px; }
+#rl_kicker { display: block; letter-spacing: 2px; color: #c9a24a; }
+#rl_title { display: block; font-weight: bold; color: #f1e3b8; margin-top: 2px; }
+#rl_sub { display: block; color: #cdbb93; margin-top: 2px; }
+
+#rl_roda { position: absolute; left: 0px; top: 70px; width: 440px; height: 380px; }
+
+.rl-casa {
+	position: absolute;
+	width: 84px; height: 96px;
+	border: 1px #4a3a22; border-radius: 6px;
+	background-color: #1a1410;
+	text-align: center;
+}
+.rl-casa.ganho { border-color: #5f7a3a; }
+.rl-casa.vazio { background-color: #15110d; color: #8c8270; }
+.rl-casa.luz { border: 2px #ffd38a; background-color: #3a2a12; }
+.rl-casa.premio { border: 2px #ff7a5c; background-color: #4a1a10; }
+.rl-item-box { position: absolute; left: 10px; top: 4px; width: 64px; height: 58px; }
+.rl-nome { position: absolute; left: 3px; right: 3px; top: 62px; height: 20px; overflow: hidden; color: #f1e3b8; }
+.rl-chance { position: absolute; left: 0; right: 0; bottom: 2px; color: #c9a24a; }
+.rl-check { position: absolute; right: 3px; top: 2px; color: #a8c890; font-weight: bold; }
+
+#rl_centro {
+	position: absolute; left: 150px; top: 130px; width: 140px; height: 120px;
+	text-align: center;
+}
+#rl_saldo { display: block; color: #f0c870; font-weight: bold; margin-top: 10px; }
+#rl_girar {
+	display: block; margin: 12px auto 0 auto; width: 110px; height: 44px; line-height: 44px;
+	border: 2px #e0bb62; border-radius: 22px; background-color: #8a6a2a;
+	color: #fff4d6; font-weight: bold; letter-spacing: 2px;
+	pointer-events: auto;
+}
+#rl_girar:hover { background-color: #a8822f; }
+#rl_girar.off { background-color: #3a2d1a; border-color: #6b5430; color: #8c8270; }
+
+#rl_itens { position: absolute; left: 0px; top: 0px; width: 440px; height: 500px; pointer-events: none; }
+
+#rl_resultado { position: absolute; left: 12px; right: 12px; bottom: 30px; text-align: center; color: #ffd38a; font-weight: bold; }
+#rl_footer { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 18px; border-top: 1px #3a2d1a; }
+#rl_nota { display: block; float: left; color: #a89874; margin-top: 4px; }
+#rl_keys { display: block; float: right; color: #c9a24a; margin-top: 4px; }
+
+#frame_corner_close {
+	top: 9px; right: 9px; width: 20px; height: 20px;
+	border: 1px #c9a24a; border-radius: 10px; background-color: #2a1d12;
+	text-align: center; line-height: 19px; font-weight: bold; color: #f1e3b8;
+}
+#frame_corner_close:hover { background-color: #6a2a1a; }
+
+/* Nesta versao do RmlUi o texto nao herda fonte de um ancestral com data-model (p156):
+   fonte e tamanho em cada elemento de texto. */
+#panel div, #panel span { font-family: "token(font-body)"; }
+#rl_kicker { font-size: 8px; }
+#rl_title { font-size: 17px; }
+#rl_sub { font-size: 9px; }
+.rl-nome { font-size: 8px; }
+.rl-chance { font-size: 9px; }
+.rl-check { font-size: 7px; }
+#rl_saldo { font-size: 12px; }
+#rl_girar { font-size: 14px; }
+#rl_resultado { font-size: 12px; }
+#rl_nota, #rl_keys { font-size: 8px; }
+#frame_corner_close { font-size: 10px; }

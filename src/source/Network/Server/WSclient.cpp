@@ -119,6 +119,7 @@ using namespace mu::ui::window;
 #include "Network/Server/ServerListManager.h"
 #include "Network/Server/ServerMessageTexts.h"
 #include "Eminence/Eventos.h"
+#include "Eminence/Roleta.h"
 #include "Eminence/JewelBank.h"
 #include "Eminence/Titulos.h"
 #include "Eminence/Traje.h"
@@ -2063,6 +2064,12 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
 
     // Eminence: estado das invasoes e eventos para o painel (tecla N), escondido.
     if (Eminence::Eventos::TryHandleServerMessage(Text))
+    {
+        return;
+    }
+
+    // Eminence: roleta da temporada (tecla Y), escondida.
+    if (Eminence::Roleta::TryHandleServerMessage(Text))
     {
         return;
     }
