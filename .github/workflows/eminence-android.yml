@@ -98,6 +98,15 @@ jobs:
           set -o pipefail
           cmake --build "$BUILD_DIR" --target Main -- -k 0 2>&1 | tee ci-logs/build.log
 
+      - name: Telas do Eminence iguais às deste código
+        run: |
+          # Copiadas na hora de compilar (não ficam guardadas no app), para as telas nunca ficarem mais velhas que o jogo.
+          cd src/bin/Data/Interface/RmlUi
+          out="$GITHUB_WORKSPACE/android/app/src/main/assets/dados/Data/Interface/RmlUi"
+          cp --parents workspace.rml eminence_eventos.rml eminence_roleta.rml \
+            themes/*/workspace.rcss themes/*/eminence_*.rcss "$out/"
+          find "$out" -type f
+
       - name: Montar o APK
         id: apk
         env:
