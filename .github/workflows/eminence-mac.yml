@@ -50,7 +50,7 @@ jobs:
       - name: Compilar
         run: |
           set -o pipefail
-          cmake --build out/build/mac --config Release 2>&1 | tee build.log | grep -vE 'warning:|^\s' | tail -300
+          cmake --build out/build/mac --config Release -- -k 0 2>&1 | tee build.log | grep -vE 'warning:|^\s' | tail -300
 
       - name: Erros da compilacao
         if: failure()

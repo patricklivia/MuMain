@@ -13,7 +13,10 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
+#include <cstdlib>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 namespace Eminence::Peste
 {
@@ -166,8 +169,12 @@ bool ModoLeve()
 {
     static const bool leve = []
     {
+#ifdef _WIN32
         wchar_t v[8] = {};
         return GetEnvironmentVariableW(L"EMINENCE_LEVE", v, 8) > 0;
+#else
+        return std::getenv("EMINENCE_LEVE") != nullptr;
+#endif
     }();
     return leve;
 }
