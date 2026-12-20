@@ -45,7 +45,7 @@ jobs:
           export MU_PASTA="$HOME/MU Eminence" MU_NAO_ABRIR=1
           export MU_APP_URL="file://$PWD/app/MU-Eminence-Mac-${{ matrix.macos }}.tar.gz"
           bash mac/instalar.sh > instalar.bruto 2>&1; rc=$?
-          tr '\r' '\n' < instalar.bruto | grep -vE '^[#=O -]*[0-9.]*%?$' | tail -60 | tee "$P/instalar.txt"
+          tr '\r' '\n' < instalar.bruto | LC_ALL=C grep -avE '^[#=O -]*[0-9.]*%?$' | tail -60 | tee "$P/instalar.txt"
           echo "instalador: codigo $rc" | tee -a "$P/instalar.txt"
           [ $rc -eq 0 ] || exit 1
           grep -E '^(ServerIP|ServerPort|Locale)=' "$MU_PASTA/config.ini" | tee "$P/itens.txt"

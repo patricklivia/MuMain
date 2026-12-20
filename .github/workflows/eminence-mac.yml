@@ -1,10 +1,11 @@
 # MU Eminence para Mac (chip Apple): compila, monta o app com as bibliotecas dentro e publica so na
-# Release de teste "mac-teste". Depois instala e abre o jogo no proprio Mac do GitHub e guarda a foto da tela.
+# Release de teste "mac-teste", depois de instalar e abrir o jogo no Mac do GitHub (eminence-mac-teste.yml).
 name: Eminence Mac
 
 on:
   push:
     branches: [eminence-mac]
+    paths-ignore: ['mac/**', '.github/workflows/eminence-mac-teste.yml']
   workflow_dispatch:
 
 concurrency:
@@ -13,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   build:
@@ -87,63 +89,8 @@ jobs:
           path: MU-Eminence-Mac-*.tar.gz
           if-no-files-found: error
 
-      - name: Instalar e abrir o jogo aqui mesmo
-        timeout-minutes: 25
-        run: |
-          set -uo pipefail
-          mkdir -p prova
-          sudo mv /opt/homebrew/opt /opt/homebrew/opt-fora   # o Mac do jogador nao tem essas bibliotecas
-          export MU_PASTA="$HOME/MU Eminence" MU_NAO_ABRIR=1
-          export MU_APP_URL="file://$GITHUB_WORKSPACE/MU-Eminence-Mac-${{ matrix.macos }}.tar.gz"
-          bash mac/instalar.sh > prova/instalar.txt 2>&1; rc=$?
-          tr '\r' '\n' < prova/instalar.txt | grep -v '#' | tail -30
-          [ $rc -eq 0 ] || exit 1
-          grep -E '^(ServerIP|ServerPort|Locale)=' "$MU_PASTA/config.ini"
-          python3 -c "
-          import json,sys
-          d=json.load(open(sys.argv[1],encoding='utf-8-sig'));l=d if isinstance(d,list) else next(v for v in d.values() if isinstance(v,list))
-          n=[i['number'] for i in l];print('armaduras:',len(n),'maior',max(n),'zodiaco(294-319):',sum(294<=x<=319 for x in n))" "$MU_PASTA/Data/Items/Group08_Armor.json" | tee prova/itens.txt
-          cd "$MU_PASTA/MU Eminence.app/Contents/MacOS"
-          ./Main > "$GITHUB_WORKSPACE/prova/saida.txt" 2>&1 & pid=$!
-          for s in 20 45 75; do
-            sleep $([ $s = 20 ] && echo 20 || echo 27)
-            screencapture -x "$GITHUB_WORKSPACE/prova/tela-$s.png" || true
-          done
-          if kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$GITHUB_WORKSPACE/prova/resultado.txt"; kill $pid
-          else wait $pid; echo "FECHOU sozinho, codigo $?" | tee "$GITHUB_WORKSPACE/prova/resultado.txt"; fi
-          sleep 2
-          find . -maxdepth 2 \( -iname '*.log' -o -iname 'MuError*' \) -type f -exec cp {} "$GITHUB_WORKSPACE/prova/" \; || true
-          tail -40 "$GITHUB_WORKSPACE/prova/saida.txt"
-          for r in "$HOME"/Library/Logs/DiagnosticReports/Main*; do [ -e "$r" ] && cp "$r" "$GITHUB_WORKSPACE/prova/"; done
-          grep -q ABERTO "$GITHUB_WORKSPACE/prova/resultado.txt"
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: prova-${{ matrix.macos }}
-          path: prova
-          if-no-files-found: ignore
-
-  publicar:
-    name: Publicar o teste (Releases -> mac-teste)
+  testar:
     needs: build
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          path: baixado
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          find baixado -type f | head -40
-          # So entra o que abriu de verdade no Mac do GitHub
-          arquivos=()
-          for v in 15 26; do
-            if grep -q ABERTO "baixado/prova-$v/resultado.txt" 2>/dev/null; then arquivos+=("baixado/mac-$v/MU-Eminence-Mac-$v.tar.gz"); fi
-          done
-          if [ "${#arquivos[@]}" -eq 0 ]; then echo "nenhuma versao abriu; nada publicado"; exit 1; fi
-          gh release delete mac-teste --yes --cleanup-tag 2>/dev/null || true
-          gh release create mac-teste "${arquivos[@]}" mac/instalar.sh --target "$GITHUB_SHA" --prerelease \
-            --title "MU Eminence Mac (teste $GITHUB_RUN_NUMBER)" --notes "Versao de teste para Mac com chip Apple (commit $GITHUB_SHA)."
+    uses: ./.github/workflows/eminence-mac-teste.yml
+    with:
+      run: ${{ github.run_id }}

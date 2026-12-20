@@ -25,7 +25,7 @@ tamanho() { curl -fsSLI "$1" | tr -d '\r' | awk 'tolower($1)=="content-length:"{
 
 # pacote <nome> <endereco>: baixa (continuando de onde parou) e junta em Data/ e fonts/
 pacote() {
-  local nome="$1" url="$2" marca=".baixados/$1.ok" zip=".baixados/$1.zip" tmp=".baixados/$1.tmp" novo rc
+  local nome="$1" url="$2" marca=".baixados/$1.ok" zip=".baixados/$1.zip" tmp=".baixados/$1.tmp" novo rc esperado veio
   novo="$(tamanho "$url")" || novo=""
   [ -n "$novo" ] || erro "nao consegui acessar $url"
   if [ -f "$marca" ] && [ "$(cat "$marca")" = "$novo" ]; then echo "$nome: ja esta atualizado."; return; fi
@@ -38,8 +38,15 @@ pacote() {
   fi
   echo "Instalando $nome..."
   rm -rf "$tmp"; mkdir -p "$tmp"
-  rc=0; unzip -oq "$zip" -d "$tmp" || rc=$?
-  [ "$rc" -le 1 ] || erro "o pacote $nome veio com defeito. Rode o instalador de novo."   # 1 = so avisos
+  # tar, e nao unzip: o pacote e feito no Windows e tem nomes com acento que o unzip nao consegue criar no Mac
+  rc=0; LC_ALL=en_US.UTF-8 /usr/bin/tar -xf "$zip" --options 'zip:hdrcharset=CP437' -C "$tmp" 2>"$tmp.erros" || rc=$?
+  esperado="$(/usr/bin/unzip -Z1 "$zip" | LC_ALL=C grep -vc '[/\\]$' || true)"
+  veio="$(find "$tmp" -type f | LC_ALL=C grep -c '' || true)"
+  echo "$nome: $veio de $esperado arquivos"
+  if [ "$rc" -ne 0 ] || [ "$veio" -lt "$esperado" ]; then head -5 "$tmp.erros"; fi
+  # nomes que so mudam em maiusculas viram um arquivo so no Mac; mais falta que isso e defeito
+  [ "$veio" -gt 0 ] && [ "$((esperado - veio))" -le 100 ] || erro "o pacote $nome veio com defeito. Rode o instalador de novo."
+  rm -f "$tmp.erros"
   if [ -d "$tmp/Data" ]; then ditto "$tmp" "$JOGO"; else mkdir -p Data; ditto "$tmp" "$JOGO/Data"; fi
   rm -rf "$tmp" "$zip" "$zip.tam"
   echo "$novo" > "$marca"
