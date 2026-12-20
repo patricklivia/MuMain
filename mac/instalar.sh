@@ -75,6 +75,10 @@ for item in Data fonts config.ini; do
   ln -s "../../../$item" "$DENTRO/$item"
 done
 
+# O video procura os shaders em Resources, e a compilacao deixa eles ao lado do programa.
+[ -e "MU Eminence.app/Contents/Resources/shaders" ] ||
+  ln -s ../MacOS/shaders "MU Eminence.app/Contents/Resources/shaders"
+
 echo
 echo "Pronto! O jogo esta em: $JOGO/MU Eminence.app"
 [ -n "${MU_NAO_ABRIR:-}" ] || open "MU Eminence.app"

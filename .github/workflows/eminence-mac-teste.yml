@@ -56,7 +56,8 @@ jobs:
           cd "$MU_PASTA/MU Eminence.app/Contents/MacOS"
           ./Main > "$P/saida.txt" 2>&1 & pid=$!
           for s in 20 47 75; do sleep 25; screencapture -x "$P/tela-$s.png"; done
-          if kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$P/resultado.txt"; kill $pid
+          if grep -qaE 'renderer init failed|FATAL' MuError.log; then echo "ERRO DE VIDEO" | tee "$P/resultado.txt"; kill $pid 2>/dev/null
+          elif kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$P/resultado.txt"; kill $pid
           else wait $pid; echo "FECHOU sozinho, codigo $?" | tee "$P/resultado.txt"; fi
           sleep 3
           find . -maxdepth 2 \( -iname '*.log' -o -iname 'MuError*' \) -type f -size -3M -exec cp {} "$P/" \;
