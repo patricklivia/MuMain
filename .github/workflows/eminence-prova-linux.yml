@@ -1,0 +1,53 @@
+# Comparacao: o mesmo jogo e os mesmos arquivos abertos no Linux (video por processador), para separar
+# defeito do Mac de defeito dos arquivos. Nao publica nada para jogadores.
+name: Eminence prova Linux
+
+on:
+  push:
+    branches: [eminence-mac]
+    paths: ['.github/workflows/eminence-prova-linux.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  prova:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy ninja-build g++ clang zlib1g-dev pkg-config libturbojpeg0-dev libjpeg-dev libssl-dev \
+            libcurl4-openssl-dev libcrypto++-dev libgl1-mesa-dev libglu1-mesa-dev libglew-dev libx11-dev libxext-dev libxrandr-dev \
+            libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev \
+            libdbus-1-dev libudev-dev libasound2-dev libpulse-dev libsecret-1-dev libfreetype-dev libharfbuzz-dev \
+            mesa-vulkan-drivers xvfb imagemagick libarchive-tools
+      - name: Compilar
+        run: |
+          set -o pipefail
+          cmake --preset linux-x64 -B out/build/l -DENABLE_EDITOR=OFF -DMU_WARNINGS_AS_ERRORS=OFF -DMU_COPY_RUNTIME_ASSETS=OFF -DBUILD_TESTING=OFF
+          cmake --build out/build/l --config Release 2>&1 | tee build.log | tail -5 || { grep -nE 'error:|undefined ref' -A3 build.log | head -80; exit 1; }
+      - name: Abrir
+        shell: bash {0}
+        run: |
+          R=https://github.com/patricklivia/MuMain/releases/download; P=$PWD/prova; mkdir -p $P j/Data
+          curl -fsSLo b.zip $R/android-dados/MU-Eminence-Data.zip && bsdtar -xf b.zip -C j
+          curl -fsSLo e.zip https://www.mueminence.com.br/mobile/Data.zip && bsdtar -tf e.zip | head -3
+          if bsdtar -tf e.zip | grep -qm1 '^Data/'; then bsdtar -xf e.zip -C j; else bsdtar -xf e.zip -C j/Data; fi
+          ls -la j/Data | head -80 > $P/dados.txt; ls -la j/Data/World1 >> $P/dados.txt
+          cp -r src/bin/Data/Interface/RmlUi/. j/Data/Interface/RmlUi/
+          cp -rL out/build/l/src/Release/* j/; cd j
+          sed -e 's/^ServerIP=.*/ServerIP=179.199.147.193/' config.ini.template > config.ini
+          xvfb-run -a -s '-screen 0 1280x960x24' bash -c './Main > '$P'/saida.txt 2>&1 & for s in 40 80 120 160; do sleep 40; import -window root '$P'/linux-$s.png; done; kill %1'
+          cp MuError*.log $P/
+      - name: Guardar
+        if: always()
+        run: |
+          cd prova; git init -q -b l; git config user.name eminence-ci; git config user.email eminence-ci@users.noreply.github.com
+          git add -A; git commit -qm "prova Linux"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/eminence-mac-prova-linux
