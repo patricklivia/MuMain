@@ -1,0 +1,4 @@
+ServerIP=179.199.147.193
+ServerPort=44406
+Locale=pt
+armaduras: 182 maior 319 zodiaco(294-319): 26

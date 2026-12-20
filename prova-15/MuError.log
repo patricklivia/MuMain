@@ -1,0 +1,154 @@
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] ###### Log Begin ######
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] Mu online unknown (Eng) executed. (0.0.0.0)
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] Release 		: none (not a release download)
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] Build commit 		: f641f14653a22d32e2ace3c1c22995d193c006ab
+[2026-12-20 12:59:41.243] [core] [info] [ErrorReport.cpp:66] Build 			: Release NoEditor Clang arm64, built 2026-12-20 12:56:15 UTC
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] Data 			: data-a8a8c37a9e13253e, but this client expects data-6d478b6b5bfc66b5
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] 2026/12/20 12:59
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] <System information>
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] OS 			: macOS 15.8.3
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] CPU 			: Apple M1 (Virtual) (3 threads)
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] RAM 			: 7168 MB
+[2026-12-20 12:59:41.244] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:41.245] [core] [info] [ErrorReport.cpp:66] ClientLibrary 		: 1.0.0+f641f14653a22d32e2ace3c1c22995d193c006ab (OpenMU packets 0.11.0)
+[2026-12-20 12:59:41.245] [core] [info] [ErrorReport.cpp:66] > To read config.ini.
+[2026-12-20 12:59:41.247] [core] [info] [ErrorReport.cpp:66] > Server = a public IPv4 address:44406, from config.ini.
+[2026-12-20 12:59:41.247] [core] [info] [ErrorReport.cpp:66] > Data language = Eng.
+[2026-12-20 12:59:41.247] [core] [info] [ErrorReport.cpp:66] > Screen size = 1024 x 768.
+[2026-12-20 12:59:41.867] [platform] [info] PLAT: signal handler -- installed for SIGABRT, SIGBUS (SIGSEGV left to .NET AOT)
+[2026-12-20 12:59:41.942] [core] [info] [ErrorReport.cpp:66] > Start window success.
+[2026-12-20 12:59:41.943] [render] [info] SDL_gpu -- validation: disabled, requested backend: (SDL auto-pick)
+[2026-12-20 12:59:41.943] [render] [info] SDL_gpu -- device driver: metal
+[2026-12-20 12:59:42.775] [render] [info] SDL_gpu -- shaders loaded for driver: metal
+[2026-12-20 12:59:42.775] [render] [info] Anti-aliasing at start-up: off (this GPU supports up to 4x)
+[2026-12-20 12:59:42.819] [render] [info] SDL_gpu -- Enhanced lighting pipelines ready for driver metal
+[2026-12-20 12:59:42.823] [render] [info] SDL_gpu -- post-processing available at 1x
+[2026-12-20 12:59:42.823] [render] [info] SDL_gpu -- vertex buffers resized to 67108864 bytes
+[2026-12-20 12:59:42.828] [render] [info] SDL_ttf -- bundled family='DejaVu Sans' role='normal' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans.ttf'
+[2026-12-20 12:59:42.830] [render] [info] SDL_ttf -- bundled family='DejaVu Sans' role='bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans-Bold.ttf'
+[2026-12-20 12:59:42.830] [render] [info] SDL_ttf -- bundled family='DejaVu Sans' role='big-bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans-Bold.ttf'
+[2026-12-20 12:59:42.830] [render] [info] SDL_ttf -- bundled family='Cousine' role='fixed' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/Cousine-Regular.ttf'
+[2026-12-20 12:59:42.831] [render] [info] SDL_ttf -- bundled fallback family='DejaVu Sans' role='fixed' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans.ttf'
+[2026-12-20 12:59:42.837] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans TC' role='normal' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansTC-Regular.otf'
+[2026-12-20 12:59:42.843] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans TC' role='bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansTC-Bold.otf'
+[2026-12-20 12:59:42.845] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans TC' role='big-bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansTC-Bold.otf'
+[2026-12-20 12:59:42.848] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans TC' role='fixed' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansTC-Regular.otf'
+[2026-12-20 12:59:42.849] [render] [info] SDL_ttf -- bundled fallback family='Nanum Gothic' role='normal' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NanumGothic-Regular.ttf'
+[2026-12-20 12:59:42.849] [render] [info] SDL_ttf -- bundled fallback family='Nanum Gothic' role='bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NanumGothic-Regular.ttf'
+[2026-12-20 12:59:42.849] [render] [info] SDL_ttf -- bundled fallback family='Nanum Gothic' role='big-bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NanumGothic-Regular.ttf'
+[2026-12-20 12:59:42.849] [render] [info] SDL_ttf -- bundled fallback family='Nanum Gothic' role='fixed' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NanumGothic-Regular.ttf'
+[2026-12-20 12:59:42.855] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans SC' role='normal' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansSC-Regular.otf'
+[2026-12-20 12:59:42.861] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans SC' role='bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansSC-Bold.otf'
+[2026-12-20 12:59:42.864] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans SC' role='big-bold' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansSC-Bold.otf'
+[2026-12-20 12:59:42.866] [render] [info] SDL_ttf -- bundled fallback family='Noto Sans SC' role='fixed' path='/Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/NotoSansSC-Regular.otf'
+[2026-12-20 12:59:42.882] [render] [info] SDL_gpu -- Init complete
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] > SDL_gpu init success.
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] GPU 			: Apple Paravirtual device
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] GPU API 		: metal
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] GPU driver 		: unknown
+[2026-12-20 12:59:42.898] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:42.901] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Liberation Sans' [regular] from 'fonts/LiberationSans-Regular.ttf'.
+[2026-12-20 12:59:42.907] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Liberation Sans' [bold] from 'fonts/LiberationSans-Bold.ttf'.
+[2026-12-20 12:59:42.932] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Liberation Sans' [italic] from 'fonts/LiberationSans-Italic.ttf'.
+[2026-12-20 12:59:42.933] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Liberation Sans' [italic, bold] from 'fonts/LiberationSans-BoldItalic.ttf'.
+[2026-12-20 12:59:42.937] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Noto Sans TC' [regular] from 'fonts/NotoSansTC-Regular.otf'.
+[2026-12-20 12:59:42.942] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Noto Sans TC' [bold] from 'fonts/NotoSansTC-Bold.otf'.
+[2026-12-20 12:59:42.944] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'NanumGothic' [regular] from 'fonts/NanumGothic-Regular.ttf'.
+[2026-12-20 12:59:42.950] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Noto Sans SC' [regular] from 'fonts/NotoSansSC-Regular.otf'.
+[2026-12-20 12:59:42.955] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Noto Sans SC' [bold] from 'fonts/NotoSansSC-Bold.otf'.
+[2026-12-20 12:59:42.957] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'DejaVu Sans' [regular] from 'fonts/DejaVuSans.ttf'.
+[2026-12-20 12:59:42.958] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'DejaVu Sans' [bold] from 'fonts/DejaVuSans-Bold.ttf'.
+[2026-12-20 12:59:42.959] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'DejaVu Sans' [italic] from 'fonts/DejaVuSans-Oblique.ttf'.
+[2026-12-20 12:59:42.960] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'DejaVu Sans' [italic, bold] from 'fonts/DejaVuSans-BoldOblique.ttf'.
+[2026-12-20 12:59:42.964] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Noto Sans JP' [regular] from 'fonts/NotoSansJP-Regular.otf'.
+[2026-12-20 12:59:42.964] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'Cousine' [regular] from 'fonts/Cousine-Regular.ttf'.
+[2026-12-20 12:59:42.965] [ui] [info] [RmlUiSystemInterface.cpp:32] [RmlUi] Loaded font face 'MU Map Name' [italic] from 'fonts/MuMapName-Italic.otf'.
+[2026-12-20 12:59:42.965] [core] [info] [ErrorReport.cpp:66] <Sound device information>
+[2026-12-20 12:59:43.042] [core] [info] [ErrorReport.cpp:66] Description 		: Apple Virtual Sound Device
+[2026-12-20 12:59:43.042] [core] [info] [ErrorReport.cpp:66] Description 		: Null Audio Device
+[2026-12-20 12:59:43.043] [core] [info] [ReadingLanguageLog.cpp:48] > UI language = pt, item names translated.
+[2026-12-20 12:59:43.043] [core] [info] [ErrorReport.cpp:66] <Text input information>
+[2026-12-20 12:59:43.043] [core] [info] [ErrorReport.cpp:66] Backend		: SDL3
+[2026-12-20 12:59:43.043] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:43.055] [render] [info] Light mood set in world -1 (off, strength 100%): base 1 figures 1 dynamic gain 1 background 1 sun 1 highlight knee 1 shadow keep 0 shade cool 0 bright 1
+[2026-12-20 12:59:43.055] [render] [info] Light mood rebuilt the static map light in 1.80 ms
+[2026-12-20 12:59:43.062] [render] [info] Enhanced lighting off
+[2026-12-20 12:59:43.062] [render] [info] Enhanced dynamic lights off
+[2026-12-20 12:59:43.062] [render] [info] Post-processing off
+[2026-12-20 12:59:43.062] [render] [info] Look Classic
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] <UI font>
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] regular: bundled /Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans.ttf
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] bold:    bundled /Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/DejaVuSans-Bold.ttf
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] regular: bundled /Users/runner/MU Eminence/MU Eminence.app/Contents/MacOS/fonts/Cousine-Regular.ttf
+[2026-12-20 12:59:43.062] [core] [info] [ErrorReport.cpp:66] -------------------------------------------------------------------------------------
+[2026-12-20 12:59:43.322] [render] [info] Anti-aliasing switched: off (this GPU supports up to 4x)
+[2026-12-20 12:59:43.357] [data] [warning] [DataIssueReport.cpp:29] Sound files warning: Data/Audio/SoundFiles.json: sounds[162].file: Data/Sound/BattleCastle/oProtectionDis.wav is not in the client folder: the sound is silent
+[2026-12-20 12:59:43.357] [data] [warning] [DataIssueReport.cpp:29] Sound files warning: Data/Audio/SoundFiles.json: sounds[167].file: Data/Sound/BattleCastle/mGMercAttack.wav is not in the client folder: the sound is silent
+[2026-12-20 12:59:43.357] [data] [warning] [DataIssueReport.cpp:29] Sound files warning: Data/Audio/SoundFiles.json: sounds[257].file: Data/Sound/BattleCastle/sDStunCancel.wav is not in the client folder: the sound is silent
+[2026-12-20 12:59:43.357] [data] [warning] [DataIssueReport.cpp:29] Sound files warning: Data/Audio/SoundFiles.json: sounds[260].file: Data/Sound/BattleCastle/sDStunCancel.wav is not in the client folder: the sound is silent
+[2026-12-20 12:59:43.357] [data] [info] [SoundFileStorage.cpp:75] Loaded 389 sound files from Data/Audio/SoundFiles.json in 21.9 ms
+[2026-12-20 12:59:43.366] [data] [info] [SoundEventStorage.cpp:64] Loaded 4 sound events from Data/Audio/SoundEvents.json
+[2026-12-20 12:59:43.793] [core] [info] [ErrorReport.cpp:66] > First Load Files OK.
+[2026-12-20 12:59:43.953] [data] [info] [LookDataHandler.cpp:53] Loaded 98 render styles from Data/Effects in 2.0 ms
+[2026-12-20 12:59:43.975] [data] [info] [ItemDataHandler.cpp:344] Loaded 1713 item models from Data/Items/Models in 22.4 ms
+[2026-12-20 12:59:44.772] [data] [info] [EffectDataHandler.cpp:39] Loaded 646 effect type names from Data/Effects in 2.8 ms
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,36) description: its wing lines are not those of the other third-tier wings of group 12: it has 3 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,37) description: its wing lines are not those of the other third-tier wings of group 12: it has 3 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,38) description: its wing lines are not those of the other third-tier wings of group 12: it has 3 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,39) description: its wing lines are not those of the other third-tier wings of group 12: it has 3 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,43) description: its wing lines are not those of the other third-tier wings of group 12: it has 3 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,200) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,201) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,202) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,203) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,204) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,205) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,206) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,207) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,208) description: its wing lines are not those of the other third-tier wings of group 12: it has 7 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,212) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,240) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,241) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,242) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,243) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,244) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,245) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,246) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,247) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,248) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,249) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,250) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,251) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,252) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,253) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,254) description: its wing lines are not those of the other third-tier wings of group 12: it has 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, they have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.751] [data] [warning] [DataIssueReport.cpp:29] Item data warning: item (12,40) description: the third-tier capes of group 12 don't agree on their wing lines: 2 have 3 lines naming {table:capeDamageAbsorb3rd}, {table:wingDamageIncrease3rd}, 2 have 6 lines naming {table:wingDamageAbsorb3rd}, {table:wingDamageIncrease3rd}
+[2026-12-20 12:59:49.755] [data] [info] [ItemDataHandler.cpp:308] Loaded 1731 items from Data/Items in 54.3 ms (item database build 3.16 ms)
+[2026-12-20 12:59:49.761] [data] [warning] [DataIssueReport.cpp:29] Monster data warning: Data/Monsters/Monsters.json: monster 252 name: the English name is empty: the game shows no name
+[2026-12-20 12:59:49.761] [data] [info] [MonsterDataHandler.cpp:142] Loaded 566 monsters from Data/Monsters/Monsters.json in 5.4 ms
+[2026-12-20 12:59:49.766] [data] [warning] [DataIssueReport.cpp:29] Monster models warning: Data/Monsters/Models.json: model MONSTER_MODEL_MOLT file: Data/Monster/Monster50.bmd is not in the client folder; the model has no body
+[2026-12-20 12:59:49.766] [data] [info] [MonsterDataHandler.cpp:160] Loaded 309 monster models from Data/Monsters/Models.json in 5.1 ms
+[2026-12-20 12:59:49.771] [data] [info] [MonsterDataHandler.cpp:182] Loaded 157 monster sound sets from Data/Monsters/Sounds.json in 4.5 ms
+[2026-12-20 12:59:49.772] [data] [info] [MapObjectSoundStorage.cpp:76] Loaded 9 map object sounds from Data/Maps/ObjectSounds.json in 0.5 ms
+[2026-12-20 12:59:49.877] [ui] [warning] [RmlUiSystemInterface.cpp:30] [RmlUi] Syntax error parsing property declaration 'border: 1px solid #8b6b43;' in Data/Interface/RmlUi/themes/legacy/my_inventory.rcss: 196.
+[2026-12-20 12:59:49.903] [core] [info] [ErrorReport.cpp:66] > [RmlTheme] No stacking depth for 'eminence_eventos.rml'.
+[2026-12-20 12:59:49.907] [core] [info] [ErrorReport.cpp:66] > [RmlTheme] No stacking depth for 'eminence_roleta.rml'.
+[2026-12-20 12:59:50.077] [core] [info] [ErrorReport.cpp:66] > Loading ok.
+[2026-12-20 12:59:50.549] [render] [info] Texture filtering (world loaded): Classic, anisotropy 8; 1685 world textures (0 mipmapped), 1301 screen-space; 829.7 MiB on the GPU; texture loading 4556 ms, of which mip chains 0 ms
+[2026-12-20 12:59:50.575] [dotnet] [info] NET: connecting to a public IPv4 address:44406 (encrypted=0)
+[2026-12-20 12:59:50.757] [dotnet] [info] NET: dotnet_connect returned handle=1 (encrypted=0)
+[2026-12-20 12:59:50.757] [dotnet] [info] NET: BeginReceive started for handle=1
+[2026-12-20 12:59:50.757] [core] [info] [ErrorReport.cpp:66] > Login Scene init success.
+[2026-12-20 12:59:50.801] [render] [info] SDL_gpu -- terrain heights uploaded (version 2)
+[2026-12-20 12:59:50.801] [render] [info] Colour grading: map 0 has no table (Data/Grading/World1.png); not graded
+[2026-12-20 12:59:50.952] [dotnet] [info] NET: First packet received -- handle=1 size=4 (callback path working)
+[2026-12-20 12:59:51.123] [core] [info] [ErrorReport.cpp:66] Send Request Server List.
+[2026-12-20 12:59:51.628] [core] [info] [ErrorReport.cpp:66] Success Receive Server List.
+[2026-12-20 13:00:21.477] [core] [info] [ErrorReport.cpp:66] Success Receive Server List.
+[2026-12-20 13:00:51.670] [core] [info] [ErrorReport.cpp:66] Success Receive Server List.
+[2026-12-20 13:00:57.229] [core] [info] [ErrorReport.cpp:66] Destroy
+[2026-12-20 13:00:57.833] [render] [info] SDL_gpu -- Shutdown complete
