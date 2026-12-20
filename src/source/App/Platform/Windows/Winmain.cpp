@@ -2212,6 +2212,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
         }
         return ok;
     };
+#ifdef _WIN32
     // Eminence: ordem de video
     //  1) placa (o que estiver no config, depois DirectX 12 e Vulkan);
     //  2) DirectX 12 compativel (placas Intel antigas, shaders montados na hora);
@@ -2308,6 +2309,19 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
             }
         }
     }
+#else
+    // Fora do Windows nao ha "modo leve": usa o que esta no config e, se falhar, o video do sistema.
+#ifdef __APPLE__
+    constexpr const char* videoDoSistema = "metal";
+#else
+    constexpr const char* videoDoSistema = "vulkan";
+#endif
+    bool rendererReady = tryRenderer(renderBackend);
+    if (!rendererReady && renderBackend != videoDoSistema)
+    {
+        rendererReady = tryRenderer(videoDoSistema);
+    }
+#endif
     if (!rendererReady)
     {
         g_ErrorReport.Write(L"SDL_gpu renderer init failed.\r\n");
