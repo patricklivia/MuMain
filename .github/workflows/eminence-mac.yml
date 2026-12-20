@@ -1,0 +1,149 @@
+# MU Eminence para Mac (chip Apple): compila, monta o app com as bibliotecas dentro e publica so na
+# Release de teste "mac-teste". Depois instala e abre o jogo no proprio Mac do GitHub e guarda a foto da tela.
+name: Eminence Mac
+
+on:
+  push:
+    branches: [eminence-mac]
+  workflow_dispatch:
+
+concurrency:
+  group: eminence-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compilar (macOS ${{ matrix.macos }})
+    runs-on: macos-${{ matrix.macos }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        macos: [15, 26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Ferramentas
+        run: |
+          missing=()
+          for formula in cmake ninja openssl@3 curl brotli glslang spirv-cross cryptopp jpeg-turbo pkgconf dylibbundler; do
+            brew list --formula "$formula" >/dev/null 2>&1 || missing+=("$formula")
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then brew install --quiet "${missing[@]}"; fi
+          sw_vers; clang --version | head -1
+
+      - name: Configurar
+        run: >
+          cmake --preset macos-arm64 -B out/build/mac
+          -DENABLE_EDITOR=OFF
+          -DMU_WARNINGS_AS_ERRORS=OFF
+          -DMU_COPY_RUNTIME_ASSETS=OFF
+          -DBUILD_TESTING=OFF
+          -DOPENSSL_ROOT_DIR=$(brew --prefix openssl@3)
+
+      - name: Compilar
+        run: |
+          set -o pipefail
+          cmake --build out/build/mac --config Release 2>&1 | tee build.log | grep -vE 'warning:|^\s' | tail -300
+
+      - name: Erros da compilacao
+        if: failure()
+        run: grep -nE 'error:|FAILED|Undefined|ld:' -A4 build.log | head -150 || true
+
+      - name: Montar o app
+        run: |
+          set -euo pipefail
+          app="pacote/MU Eminence.app"; dentro="$app/Contents/MacOS"
+          mkdir -p pacote
+          ditto out/build/mac/src/Release/Main.app "$app"
+          rm -rf "$dentro/config.ini" "$dentro/Data" "$dentro/fonts"
+          ls -la "$dentro"
+          plutil -replace CFBundleName -string "MU Eminence" "$app/Contents/Info.plist"
+          plutil -replace CFBundleIdentifier -string "br.com.mueminence.mac" "$app/Contents/Info.plist"
+          alvos=(-x "$dentro/Main")
+          for lib in "$dentro"/*.dylib; do [ -e "$lib" ] && alvos+=(-x "$lib"); done
+          dylibbundler -of -cd -b "${alvos[@]}" -d "$app/Contents/libs/" -p @executable_path/../libs/ </dev/null
+          find "$app" \( -name '*.dylib' -o -name Main \) -type f -print0 | while IFS= read -r -d '' f; do
+            codesign --force -s - "$f"
+            if otool -L "$f" | tail -n +2 | grep -E '/opt/homebrew|/usr/local|/Users/'; then echo "biblioteca de fora em $f"; exit 1; fi
+          done
+          ( cd src/bin/Data/Interface/RmlUi
+            for f in workspace.rml eminence_*.rml themes/*/workspace.rcss themes/*/eminence_*.rcss; do
+              mkdir -p "$GITHUB_WORKSPACE/pacote/Data/Interface/RmlUi/$(dirname "$f")"
+              cp "$f" "$GITHUB_WORKSPACE/pacote/Data/Interface/RmlUi/$f"
+            done )
+          tar -czf "MU-Eminence-Mac-${{ matrix.macos }}.tar.gz" -C pacote "MU Eminence.app" Data
+          ls -la *.tar.gz
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac-${{ matrix.macos }}
+          path: MU-Eminence-Mac-*.tar.gz
+          if-no-files-found: error
+
+      - name: Instalar e abrir o jogo aqui mesmo
+        timeout-minutes: 25
+        run: |
+          set -uo pipefail
+          mkdir -p prova
+          sudo mv /opt/homebrew/opt /opt/homebrew/opt-fora   # o Mac do jogador nao tem essas bibliotecas
+          export MU_PASTA="$HOME/MU Eminence" MU_NAO_ABRIR=1
+          export MU_APP_URL="file://$GITHUB_WORKSPACE/MU-Eminence-Mac-${{ matrix.macos }}.tar.gz"
+          bash mac/instalar.sh > prova/instalar.txt 2>&1; rc=$?
+          tr '\r' '\n' < prova/instalar.txt | grep -v '#' | tail -30
+          [ $rc -eq 0 ] || exit 1
+          grep -E '^(ServerIP|ServerPort|Locale)=' "$MU_PASTA/config.ini"
+          python3 -c "
+          import json,sys
+          d=json.load(open(sys.argv[1],encoding='utf-8-sig'));l=d if isinstance(d,list) else next(v for v in d.values() if isinstance(v,list))
+          n=[i['number'] for i in l];print('armaduras:',len(n),'maior',max(n),'zodiaco(294-319):',sum(294<=x<=319 for x in n))" "$MU_PASTA/Data/Items/Group08_Armor.json" | tee prova/itens.txt
+          cd "$MU_PASTA/MU Eminence.app/Contents/MacOS"
+          ./Main > "$GITHUB_WORKSPACE/prova/saida.txt" 2>&1 & pid=$!
+          for s in 20 45 75; do
+            sleep $([ $s = 20 ] && echo 20 || echo 27)
+            screencapture -x "$GITHUB_WORKSPACE/prova/tela-$s.png" || true
+          done
+          if kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$GITHUB_WORKSPACE/prova/resultado.txt"; kill $pid
+          else wait $pid; echo "FECHOU sozinho, codigo $?" | tee "$GITHUB_WORKSPACE/prova/resultado.txt"; fi
+          sleep 2
+          find . -maxdepth 2 \( -iname '*.log' -o -iname 'MuError*' \) -type f -exec cp {} "$GITHUB_WORKSPACE/prova/" \; || true
+          tail -40 "$GITHUB_WORKSPACE/prova/saida.txt"
+          for r in "$HOME"/Library/Logs/DiagnosticReports/Main*; do [ -e "$r" ] && cp "$r" "$GITHUB_WORKSPACE/prova/"; done
+          grep -q ABERTO "$GITHUB_WORKSPACE/prova/resultado.txt"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prova-${{ matrix.macos }}
+          path: prova
+          if-no-files-found: ignore
+
+  publicar:
+    name: Publicar o teste (Releases -> mac-teste)
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          path: baixado
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          find baixado -type f | head -40
+          # So entra o que abriu de verdade no Mac do GitHub
+          arquivos=()
+          for v in 15 26; do
+            if grep -q ABERTO "baixado/prova-$v/resultado.txt" 2>/dev/null; then arquivos+=("baixado/mac-$v/MU-Eminence-Mac-$v.tar.gz"); fi
+          done
+          if [ "${#arquivos[@]}" -eq 0 ]; then echo "nenhuma versao abriu; nada publicado"; exit 1; fi
+          gh release delete mac-teste --yes --cleanup-tag 2>/dev/null || true
+          gh release create mac-teste "${arquivos[@]}" mac/instalar.sh --target "$GITHUB_SHA" --prerelease \
+            --title "MU Eminence Mac (teste $GITHUB_RUN_NUMBER)" --notes "Versao de teste para Mac com chip Apple (commit $GITHUB_SHA)."
