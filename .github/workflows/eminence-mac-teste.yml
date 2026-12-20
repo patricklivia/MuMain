@@ -1,0 +1,106 @@
+# Instala o ultimo app de Mac compilado do jeito que o jogador instala, abre o jogo e guarda as provas
+# (ramo eminence-mac-logs). So publica na Release "mac-teste" o que abriu.
+name: Eminence Mac (instalar e abrir)
+
+on:
+  push:
+    branches: [eminence-mac]
+    paths: ['mac/**', '.github/workflows/eminence-mac-teste.yml']
+  workflow_call:
+    inputs:
+      run:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  abrir:
+    name: Abrir o jogo (macOS ${{ matrix.macos }})
+    runs-on: macos-${{ matrix.macos }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        macos: [15, 26]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pegar o app compilado
+        run: |
+          run="${{ inputs.run }}"
+          [ -n "$run" ] || run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=mac-${{ matrix.macos }}&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$run" -n "mac-${{ matrix.macos }}" -D app && ls -la app
+
+      - name: Instalar e abrir
+        shell: bash {0}
+        run: |
+          mkdir -p prova; P="$PWD/prova"
+          # o Mac do jogador nao tem as bibliotecas do Homebrew
+          sudo mv /opt/homebrew/opt /opt/homebrew/opt-fora
+          trap 'sudo mv /opt/homebrew/opt-fora /opt/homebrew/opt' EXIT
+          export MU_PASTA="$HOME/MU Eminence" MU_NAO_ABRIR=1
+          export MU_APP_URL="file://$PWD/app/MU-Eminence-Mac-${{ matrix.macos }}.tar.gz"
+          bash mac/instalar.sh > instalar.bruto 2>&1; rc=$?
+          tr '\r' '\n' < instalar.bruto | grep -vE '^[#=O -]*[0-9.]*%?$' | tail -60 | tee "$P/instalar.txt"
+          echo "instalador: codigo $rc" | tee -a "$P/instalar.txt"
+          [ $rc -eq 0 ] || exit 1
+          grep -E '^(ServerIP|ServerPort|Locale)=' "$MU_PASTA/config.ini" | tee "$P/itens.txt"
+          python3 -c "
+          import json,sys
+          d=json.load(open(sys.argv[1],encoding='utf-8-sig'));l=d if isinstance(d,list) else next(v for v in d.values() if isinstance(v,list))
+          n=[i['number'] for i in l];print('armaduras:',len(n),'maior',max(n),'zodiaco(294-319):',sum(294<=x<=319 for x in n))" "$MU_PASTA/Data/Items/Group08_Armor.json" | tee -a "$P/itens.txt"
+          cd "$MU_PASTA/MU Eminence.app/Contents/MacOS"
+          ./Main > "$P/saida.txt" 2>&1 & pid=$!
+          for s in 20 47 75; do sleep 25; screencapture -x "$P/tela-$s.png"; done
+          if kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$P/resultado.txt"; kill $pid
+          else wait $pid; echo "FECHOU sozinho, codigo $?" | tee "$P/resultado.txt"; fi
+          sleep 3
+          find . -maxdepth 2 \( -iname '*.log' -o -iname 'MuError*' \) -type f -size -3M -exec cp {} "$P/" \;
+          for r in "$HOME"/Library/Logs/DiagnosticReports/Main*; do [ -e "$r" ] && cp "$r" "$P/"; done
+          for f in "$P"/*.png; do sips -Z 1400 "$f" >/dev/null; done
+          tail -40 "$P/saida.txt"
+          grep -q ABERTO "$P/resultado.txt"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: prova-${{ matrix.macos }}
+          path: prova
+          if-no-files-found: ignore
+
+  publicar:
+    name: Guardar provas e publicar o teste
+    needs: abrir
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: prova-*
+          path: provas
+      - name: Provas no ramo eminence-mac-logs
+        run: |
+          rm -rf /tmp/l; cp -r provas /tmp/l; cd /tmp/l; echo "$GITHUB_SHA run $GITHUB_RUN_NUMBER" > commit.txt
+          git init -q -b l; git config user.name eminence-ci; git config user.email eminence-ci@users.noreply.github.com
+          git add -A; git commit -qm "provas do Mac"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/eminence-mac-logs
+      - name: Publicar so o que abriu
+        run: |
+          arquivos=()
+          for v in 15 26; do
+            grep -q ABERTO "provas/prova-$v/resultado.txt" 2>/dev/null || continue
+            run="${{ inputs.run }}"
+            [ -n "$run" ] || run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=mac-$v&per_page=1" --jq '.artifacts[0].workflow_run.id')
+            gh run download "$run" -n "mac-$v" -D app && arquivos+=("app/MU-Eminence-Mac-$v.tar.gz")
+          done
+          [ "${#arquivos[@]}" -gt 0 ] || { echo "nenhuma versao abriu; nada publicado"; exit 1; }
+          gh release delete mac-teste --yes --cleanup-tag 2>/dev/null || true
+          gh release create mac-teste "${arquivos[@]}" mac/instalar.sh --target "$GITHUB_SHA" --prerelease \
+            --title "MU Eminence Mac (teste $GITHUB_RUN_NUMBER)" --notes "Versao de teste para Mac com chip Apple (commit $GITHUB_SHA)."
