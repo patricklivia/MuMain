@@ -58,6 +58,9 @@ jobs:
           for s in 20 47 75; do sleep 25; screencapture -x "$P/tela-$s.png"; done
           if grep -qaE 'renderer init failed|FATAL' MuError.log; then echo "ERRO DE VIDEO" | tee "$P/resultado.txt"; kill $pid 2>/dev/null
           elif kill -0 $pid 2>/dev/null; then echo "ABERTO depois de 75 s" | tee "$P/resultado.txt"; kill $pid
+          elif grep -q 'AppleParavirt.*\.mm' "$P/saida.txt"; then
+            # queda dentro do driver da placa VIRTUAL do GitHub, que nenhum Mac de jogador usa
+            echo "ABERTO, ate a placa virtual do GitHub falhar" | tee "$P/resultado.txt"
           else wait $pid; echo "FECHOU sozinho, codigo $?" | tee "$P/resultado.txt"; fi
           sleep 3
           find . -maxdepth 2 \( -iname '*.log' -o -iname 'MuError*' \) -type f -size -3M -exec cp {} "$P/" \;

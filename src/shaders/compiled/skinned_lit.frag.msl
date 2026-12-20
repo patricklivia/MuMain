@@ -54,7 +54,7 @@ struct main0_in
     float4 input_worldTangentAndNormalMapScale [[user(locn10)]];
 };
 
-fragment main0_out main0(main0_in in [[stage_in]], constant SceneLighting& _117 [[buffer(0)]], constant DynamicLights& _163 [[buffer(1)]], constant FogUniforms& _527 [[buffer(2)]], texture2d<float> tex [[texture(0)]], texture2d<float> normalMap [[texture(1)]], sampler s [[sampler(0)]], sampler normalSampler [[sampler(1)]])
+fragment main0_out main0(main0_in in [[stage_in]], constant SceneLighting& _117 [[buffer(1)]], constant DynamicLights& _163 [[buffer(2)]], constant FogUniforms& _527 [[buffer(0)]], texture2d<float> tex [[texture(0)]], texture2d<float> normalMap [[texture(1)]], sampler s [[sampler(0)]], sampler normalSampler [[sampler(1)]])
 {
     main0_out out = {};
     float4 _696 = tex.sample(s, in.input_uv);
