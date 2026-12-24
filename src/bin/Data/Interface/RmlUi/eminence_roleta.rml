@@ -1,5 +1,4 @@
 <rml>
-	<!-- bound-geometry: as casas ficam em lugares fixos (1 anel, ate 17 casas), escolhidos pelo indice -->
 <head>
 	<title>Roleta Eminence</title>
 	<link type="text/rcss" href="base.rcss"/>
