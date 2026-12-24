@@ -903,14 +903,16 @@ void CMyInventory::SyncRmlModel()
     };
 
     syncWide(&MyInventoryRmlModel::title, "title", Eminence::Traje::ModoTraje() ? L"Traje (visual)" : I18N::Game::Inventory);
-    // Eminence: botao Traje aceso no modo traje (direto no elemento, sem variavel nova no rml)
-    if (Rml::Element* botaoTraje = m_RmlView.Document()->GetElementById("btn_traje"))
+    // Eminence: setas do traje (como as do bau) acesas no modo traje; o titulo diz qual inventario esta aberto
+    for (const char* idSeta : { "btn_traje", "btn_traje_prox" })
     {
-        const bool modo = Eminence::Traje::ModoTraje();
-        if (botaoTraje->IsClassSet("traje-on") != modo)
+        if (Rml::Element* seta = m_RmlView.Document()->GetElementById(idSeta))
         {
-            botaoTraje->SetClass("traje-on", modo);
-            botaoTraje->SetInnerRML(modo ? "Equip." : "Traje");
+            const bool modo = Eminence::Traje::ModoTraje();
+            if (seta->IsClassSet("traje-on") != modo)
+            {
+                seta->SetClass("traje-on", modo);
+            }
         }
     }
 

@@ -86,7 +86,8 @@
 			</div>
 		</div>
 
-		<button id="btn_traje" class="inventory-visual-arrow" data-event-click="my_inventory_visual_click">Traje</button>
+		<button id="btn_traje" class="inventory-visual-arrow" data-event-click="my_inventory_visual_click">&#9664;</button>
+		<button id="btn_traje_prox" class="inventory-visual-arrow" data-event-click="my_inventory_visual_click">&#9654;</button>
 		<div id="btn_exit" class="modern-icon-btn-px inv-btn-exit" data-event-click="my_inventory_exit_click" data-attr-data-hint="exit_tooltip">
 			<span class="modern-icon-btn-glyph-px">&#215;</span>
 		</div>

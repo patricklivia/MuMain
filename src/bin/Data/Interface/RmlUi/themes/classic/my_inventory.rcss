@@ -192,3 +192,23 @@
 .em-moeda.gold .em-moeda-label, .em-moeda.gold .em-moeda-valor { color: rgb(255, 210, 90); }
 .em-moeda.cash .em-moeda-label, .em-moeda.cash .em-moeda-valor { color: rgb(120, 230, 140); }
 .em-moeda.tickets .em-moeda-label, .em-moeda.tickets .em-moeda-valor { color: rgb(130, 190, 255); }
+
+/* Eminence: setas que trocam entre o inventario comum e o visual (traje), como as do bau. */
+.inventory-visual-arrow {
+	position: absolute;
+	left: 8px;
+	top: 6px;
+	width: 22px;
+	height: 16px;
+	line-height: 16px;
+	background-color: #1e1a17;
+	border: 1px solid #8b6b43;
+	color: #f2d5ad;
+	font-size: 10px;
+	text-align: center;
+	pointer-events: auto;
+	z-index: 3;
+}
+.inventory-visual-arrow:hover { background-color: #51392b; }
+.inventory-visual-arrow.traje-on { background-color: #7a1e12; border-color: #e0a050; color: #ffe8b0; }
+#btn_traje_prox { left: auto; right: 30px; }

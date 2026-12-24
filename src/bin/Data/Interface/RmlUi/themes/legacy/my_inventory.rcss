@@ -189,7 +189,7 @@
 	position: absolute;
 	left: 8px;
 	top: 6px;
-	width: 40px;
+	width: 22px;
 	height: 16px;
 	line-height: 16px;
 	background-color: #1e1a17;
@@ -202,6 +202,8 @@
 }
 .inventory-visual-arrow:hover { background-color: #51392b; }
 .inventory-visual-arrow.traje-on { background-color: #7a1e12; border-color: #e0a050; color: #ffe8b0; }
+/* Eminence: setas como as do bau; as duas trocam entre o inventario comum e o visual (traje). */
+#btn_traje_prox { left: auto; right: 30px; }
 
 /* Eminence: Gold, Cash e Tickets abaixo do Zen (como o mubeast). A janela cresceu 24 px para caber. */
 #em_moedas {
