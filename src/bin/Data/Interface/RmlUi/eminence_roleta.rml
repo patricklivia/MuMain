@@ -1,44 +1,54 @@
 <rml>
-	<!-- bound-geometry: the roulette houses sit on a circle whose size follows the season (the C++ spreads N houses around the wheel) -->
+	<!-- bound-geometry: as casas ficam em lugares fixos (1 anel, ate 17 casas), escolhidos pelo indice -->
 <head>
 	<title>Roleta Eminence</title>
 	<link type="text/rcss" href="base.rcss"/>
 	<link type="text/rcss" href="eminence_roleta.rcss"/>
 </head>
 <body>
-	<!-- Eminence: roleta por temporada (tecla Y, CEminenceRoletaWindow). O workspace coloca #panel
-	     (slot "eminence_roleta" no palco central). As casas vem prontas do C++ (nome, chance, posicao
-	     na roda, luz); os itens em 3D sao desenhados pelo C++ dentro de #rl_itens, um em cada
-	     .rl-item-box. O sorteio e do servidor: a luz so anda ate a casa que ele mandou. -->
+	<!-- Eminence (p202): veu escuro sobre o jogo inteiro enquanto a roleta esta aberta. -->
+	<div id="rl_veu"></div>
+	<!-- Eminence: roleta por temporada (tecla Y, CEminenceRoletaWindow). Layout p193b:
+	     fundo pintado (Data/Interface/eminence_roleta_fundo.jpg) com 1 anel de 17 casas (set M, set F,
+	     armas e asas da temporada, 1 de cada). Cada casa vai para o seu lugar
+	     pela classe sN (indice); o left/top que o C++ manda (roda de raio 140) nao e usado aqui.
+	     Os itens 3D sao desenhados pelo C++ em cada .rl-item-box, na ordem das casas. -->
 	<div id="panel" data-model="eminence_roleta">
-		<div id="rl_header">
-			<div id="rl_kicker">MU EMINENCE · ROLETA</div>
-			<div id="rl_title">{{temporada}}</div>
-			<div id="rl_sub">{{sub}}</div>
-		</div>
+		<img id="rl_fundo" src="../eminence_roleta_fundo.jpg"/>
 		<div id="frame_corner_close" data-event-click="roleta_fechar">X</div>
 
 		<div id="rl_roda">
-			<div class="rl-casa" data-for="casa : casas"
-			     data-style-left="casa.x + 'px'" data-style-top="casa.y + 'px'"
+			<div class="rl-casa" data-for="casa, i : casas" data-class-s0="i == 0" data-class-s1="i == 1" data-class-s2="i == 2" data-class-s3="i == 3" data-class-s4="i == 4" data-class-s5="i == 5" data-class-s6="i == 6" data-class-s7="i == 7" data-class-s8="i == 8" data-class-s9="i == 9" data-class-s10="i == 10" data-class-s11="i == 11" data-class-s12="i == 12" data-class-s13="i == 13" data-class-s14="i == 14" data-class-s15="i == 15" data-class-s16="i == 16"
 			     data-class-luz="casa.luz" data-class-premio="casa.premio"
 			     data-class-ganho="casa.ganho" data-class-vazio="casa.vazio">
 				<div class="rl-item-box"></div>
-				<div class="rl-nome">{{casa.nome}}</div>
-				<div class="rl-chance">{{casa.chance}}</div>
-				<div class="rl-check" data-if="casa.ganho">JÁ TEM</div>
+				<div class="rl-check" data-if="casa.ganho"></div>
 			</div>
+		</div>
 
-			<div id="rl_centro">
-				<div id="rl_saldo">{{saldo}}</div>
-				<div id="rl_girar" data-class-off="girando || !pronto" data-event-click="roleta_girar">GIRAR</div>
-			</div>
+		<div id="rl_centro">
+			<div id="rl_girar" data-class-off="girando || !pronto" data-event-click="roleta_girar">GIRAR</div>
 		</div>
 		<img id="rl_itens"/>
 
+		<div id="rl_header">
+			<div id="rl_title">{{temporada}}</div>
+			<div id="rl_sub">{{sub}}</div>
+		</div>
+
+		<div id="rl_destaque">
+			<div id="rl_dq_rotulo">NA LUZ AGORA</div>
+			<div class="rl-dq" data-for="casa : casas" data-if="casa.luz || casa.premio">
+				<div class="rl-dq-nome">{{casa.nome}}</div>
+				<div class="rl-dq-chance">chance {{casa.chance}}<span data-if="casa.ganho"> · JÁ TEM</span></div>
+			</div>
+		</div>
+		<div id="rl_legenda">Set M e set F completos · 5 armas · 2 asas<br/>Cada prêmio sai 1 vez: repetido vira joia</div>
+
+		<div id="rl_saldo">{{saldo}}</div>
 		<div id="rl_resultado">{{resultado}}</div>
 		<div id="rl_footer">
-			<div id="rl_nota">JÁ TEM = repetida vira joia custom · prêmios +15 full</div>
+			<div id="rl_nota">Prêmios +15 full</div>
 			<div id="rl_keys">Y abre/fecha · ESC fecha</div>
 		</div>
 	</div>
