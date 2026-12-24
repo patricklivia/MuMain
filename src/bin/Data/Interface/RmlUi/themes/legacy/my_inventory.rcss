@@ -193,7 +193,7 @@
 	height: 16px;
 	line-height: 16px;
 	background-color: #1e1a17;
-	border: 1px solid #8b6b43;
+	border: 1px #8b6b43;
 	color: #f2d5ad;
 	font-size: 10px;
 	text-align: center;
