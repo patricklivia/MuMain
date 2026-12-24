@@ -77,6 +77,9 @@
 		     data-event-click="storage_expand_click" data-attr-data-hint="expand_tooltip">
 			<span class="modern-icon-btn-glyph-px">+</span>
 		</div>
+		<!-- Eminence: setas do bau (1..100); o titulo mostra "Bau N/limite". -->
+		<div id="bau_anterior" class="em-bau-seta" data-event-click="storage_bau_anterior">&#9664;</div>
+		<div id="bau_proximo" class="em-bau-seta" data-event-click="storage_bau_proximo">&#9654;</div>
 	</div>
 </body>
 </rml>

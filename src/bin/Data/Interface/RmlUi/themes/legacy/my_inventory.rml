@@ -63,6 +63,22 @@
 		      data-class-gold-ten-million="gold_tier == 'ten-million'"
 		      data-style-font-size="text_px + 'px'">{{gold_text}}</span>
 
+		<!-- Eminence: Gold (ganho online), Cash (site) e Tickets, abaixo do Zen. -->
+		<div id="em_moedas">
+			<div class="em-moeda gold">
+				<span class="native-text em-moeda-label counter-scaled" data-style-font-size="text_px + 'px'">G</span>
+				<span class="native-text em-moeda-valor counter-scaled" data-style-font-size="text_px + 'px'">{{em_gold}}</span>
+			</div>
+			<div class="em-moeda cash">
+				<span class="native-text em-moeda-label counter-scaled" data-style-font-size="text_px + 'px'">C</span>
+				<span class="native-text em-moeda-valor counter-scaled" data-style-font-size="text_px + 'px'">{{em_cash}}</span>
+			</div>
+			<div class="em-moeda tickets">
+				<span class="native-text em-moeda-label counter-scaled" data-style-font-size="text_px + 'px'">T</span>
+				<span class="native-text em-moeda-valor counter-scaled" data-style-font-size="text_px + 'px'">{{em_tickets}}</span>
+			</div>
+		</div>
+
 		<button id="btn_traje" class="inventory-visual-arrow" data-event-click="my_inventory_visual_click">Traje</button>
 		<div id="btn_exit" class="inv-btn inv-btn-exit" data-event-click="my_inventory_exit_click" data-attr-data-hint="exit_tooltip"></div>
 

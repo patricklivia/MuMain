@@ -14,17 +14,17 @@
 	pointer-events: none;
 }
 
-.bg-fill   { left: 0;    top: 0;   width: 190px; height: 429px; decorator: image(inv-bg-fill); }
+.bg-fill   { left: 0;    top: 0;   width: 190px; height: 453px; decorator: image(inv-bg-fill); }
 .bg-top    { left: 0;    top: 0;   width: 190px; height: 64px;  decorator: image(inv-bg-top); }
-.bg-left   { left: 0;    top: 64px; width: 21px; height: 320px; decorator: image(inv-bg-left); }
-.bg-right  { left: 169px; top: 64px; width: 21px; height: 320px; decorator: image(inv-bg-right); }
-.bg-bottom { left: 0;    top: 384px; width: 190px; height: 45px; decorator: image(inv-bg-bottom); }
+.bg-left   { left: 0;    top: 64px; width: 21px; height: 344px; decorator: image(inv-bg-left); }
+.bg-right  { left: 169px; top: 64px; width: 21px; height: 344px; decorator: image(inv-bg-right); }
+.bg-bottom { left: 0;    top: 408px; width: 190px; height: 45px; decorator: image(inv-bg-bottom); }
 
 #panel {
 	position: absolute;
 	transform-origin: left top;
 	width: 190px;
-	height: 429px;
+	height: 453px;
 	font-family: "token(font-body)";
 }
 
@@ -80,7 +80,7 @@
 
 .inv-btn {
 	position: absolute;
-	top: 391px;
+	top: 415px;
 	width: 36px;
 	height: 29px;
 	cursor: pointer;
@@ -202,3 +202,35 @@
 }
 .inventory-visual-arrow:hover { background-color: #51392b; }
 .inventory-visual-arrow.traje-on { background-color: #7a1e12; border-color: #e0a050; color: #ffe8b0; }
+
+/* Eminence: Gold, Cash e Tickets abaixo do Zen (como o mubeast). A janela cresceu 24 px para caber. */
+#em_moedas {
+	position: absolute;
+	left: 11px;
+	top: 391px;
+	width: 170px;
+	height: 20px;
+	pointer-events: none;
+}
+.em-moeda {
+	position: absolute;
+	top: 0;
+	width: 56px;
+	height: 18px;
+	border: 1px rgb(92, 72, 40);
+	background-color: rgba(0, 0, 0, 150);
+}
+.em-moeda.gold { left: 0; }
+.em-moeda.cash { left: 57px; }
+.em-moeda.tickets { left: 114px; }
+.em-moeda-label, .em-moeda-valor {
+	position: absolute;
+	top: 3px;
+	transform-origin: left top;
+	font-weight: bold;
+}
+.em-moeda-label { left: 3px; }
+.em-moeda-valor { left: 13px; }
+.em-moeda.gold .em-moeda-label, .em-moeda.gold .em-moeda-valor { color: rgb(255, 210, 90); }
+.em-moeda.cash .em-moeda-label, .em-moeda.cash .em-moeda-valor { color: rgb(120, 230, 140); }
+.em-moeda.tickets .em-moeda-label, .em-moeda.tickets .em-moeda-valor { color: rgb(130, 190, 255); }

@@ -120,6 +120,7 @@ using namespace mu::ui::window;
 #include "Network/Server/ServerMessageTexts.h"
 #include "Eminence/Eventos.h"
 #include "Eminence/Roleta.h"
+#include "Eminence/Moedas.h"
 #include "Eminence/JewelBank.h"
 #include "Eminence/Titulos.h"
 #include "Eminence/Traje.h"
@@ -2064,6 +2065,12 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
 
     // Eminence: estado das invasoes e eventos para o painel (tecla N), escondido.
     if (Eminence::Eventos::TryHandleServerMessage(Text))
+    {
+        return;
+    }
+
+    // Eminence: moedas do inventario e numero do bau, escondidos.
+    if (Eminence::Moedas::TryHandleServerMessage(Text))
     {
         return;
     }

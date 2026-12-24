@@ -1,5 +1,6 @@
 ﻿
 #include "stdafx.h"
+#include "Eminence/Moedas.h"
 #include "Eminence/Traje.h"
 #include "Data/GameData/ItemData/ItemModelSlots.h"
 #include "Engine/Object/ZzzOpenData.h"
@@ -151,6 +152,9 @@ void CMyInventory::BindRmlModel(Rml::DataModelConstructor& c, MyInventoryRmlMode
     c.Bind("title", &model.title);
     c.Bind("gold_text", &model.goldText);
     c.Bind("gold_tier", &model.goldTier);
+    c.Bind("em_gold", &model.emGold);
+    c.Bind("em_cash", &model.emCash);
+    c.Bind("em_tickets", &model.emTickets);
 
     c.Bind("repair_visible", &model.repairVisible);
     c.Bind("repair_tooltip", &model.repairTooltip);
@@ -917,6 +921,30 @@ void CMyInventory::SyncRmlModel()
 
     syncText(&MyInventoryRmlModel::goldTier, "gold_tier",
              UI::RmlBridge::GoldTierKey(GameLogic::Items::ClassifyGoldAmount(dwZen)));
+
+    // Eminence: Gold, Cash e Tickets. Pede ao servidor quando a janela abre e a cada 20 s aberta.
+    const bool visivel = IsVisible();
+    if (visivel)
+    {
+        Eminence::Moedas::PedirMoedas(!m_EminenceEraVisivel);
+    }
+    m_EminenceEraVisivel = visivel;
+    {
+        const auto& moedas = Eminence::Moedas::Atual();
+        auto numero = [&](long long valor) -> std::wstring
+        {
+            if (!moedas.Tem)
+            {
+                return L"...";
+            }
+            wchar_t buf[64] = { 0, };
+            ConvertGold(static_cast<double>(valor), buf);
+            return buf;
+        };
+        syncWide(&MyInventoryRmlModel::emGold, "em_gold", numero(moedas.Gold).c_str());
+        syncWide(&MyInventoryRmlModel::emCash, "em_cash", numero(moedas.Cash).c_str());
+        syncWide(&MyInventoryRmlModel::emTickets, "em_tickets", numero(moedas.Tickets).c_str());
+    }
 
     // One flag now covers both visibility and interactivity via RmlUi's data-class-hidden.
     const bool otherWindowOpen = g_pNewUISystem->IsVisible(INTERFACE_NPCSHOP)

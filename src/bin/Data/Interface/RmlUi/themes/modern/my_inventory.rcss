@@ -6,7 +6,7 @@
 	position: absolute;
 	transform-origin: left top;
 	width: 190px;
-	height: 429px;
+	height: 453px;
 	font-family: "token(font-body)";
 }
 
@@ -105,7 +105,7 @@
 	left: 0;
 	top: 0;
 	width: 190px;
-	height: 429px;
+	height: 453px;
 	pointer-events: none;
 	border-radius: token(radius-sm)px;
 	background-color: #080a08;
@@ -212,3 +212,16 @@
 }
 .inventory-visual-arrow:hover { background-color: #51392b; }
 .inventory-visual-arrow.traje-on { background-color: #7a1e12; border-color: #e0a050; color: #ffe8b0; }
+
+/* Eminence: Gold, Cash e Tickets abaixo do Zen. A janela cresceu 24 px para caber. */
+#em_moedas { position: absolute; left: 15px; top: 390px; width: 160px; height: 20px; pointer-events: none; }
+.em-moeda { position: absolute; top: 0; width: 52px; height: 18px; border: 1px #3a3424; background-color: #0d0e0a; }
+.em-moeda.gold { left: 0; }
+.em-moeda.cash { left: 54px; }
+.em-moeda.tickets { left: 108px; }
+.em-moeda-label, .em-moeda-valor { position: absolute; top: 3px; transform-origin: left top; font-weight: bold; }
+.em-moeda-label { left: 3px; }
+.em-moeda-valor { left: 13px; }
+.em-moeda.gold .em-moeda-label, .em-moeda.gold .em-moeda-valor { color: #e8c46a; }
+.em-moeda.cash .em-moeda-label, .em-moeda.cash .em-moeda-valor { color: #8fdc8f; }
+.em-moeda.tickets .em-moeda-label, .em-moeda.tickets .em-moeda-valor { color: #8fbfff; }

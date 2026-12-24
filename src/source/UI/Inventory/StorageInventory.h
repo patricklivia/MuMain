@@ -29,6 +29,7 @@ namespace mu::ui::window
         CInventoryCtrl* m_pNewInventoryCtrl;
 
         bool					m_bLock;
+        bool					m_EminenceEraVisivel = false;
         bool					m_bCorrectPassword;
 
         bool					m_bItemAutoMove;

@@ -88,6 +88,7 @@ namespace mu::ui::window
         bool m_bRepairEnableLevel;
         bool m_bMyShopOpen;
         bool m_bMyShopLocked = false;
+        bool m_EminenceEraVisivel = false;
 
         // The whole window is RmlUi: the equipped and the grid's items are live 3D, drawn into the
         // document's #item_view (m_ItemTarget).
@@ -100,6 +101,10 @@ namespace mu::ui::window
             Rml::String title;
             Rml::String goldText;
             Rml::String goldTier; // UI::RmlBridge::GoldTierKey() of the amount
+            // Eminence: Gold (ganho online), Cash (site) e Tickets, abaixo do Zen.
+            Rml::String emGold;
+            Rml::String emCash;
+            Rml::String emTickets;
 
             bool repairVisible = false;
             Rml::String repairTooltip;

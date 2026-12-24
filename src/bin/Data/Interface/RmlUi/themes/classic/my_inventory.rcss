@@ -160,3 +160,35 @@
 /* The grid's clicks are native (CInventoryCtrl), so the placed panel takes no pointer events; its
    controls take their own. (Legacy's rule, which this copy predated.) */
 #panel.slot-placed { pointer-events: none; }
+
+/* Eminence: Gold, Cash e Tickets abaixo do Zen (como o mubeast). A janela cresceu 24 px para caber. */
+#em_moedas {
+	position: absolute;
+	left: 11px;
+	top: 391px;
+	width: 170px;
+	height: 20px;
+	pointer-events: none;
+}
+.em-moeda {
+	position: absolute;
+	top: 0;
+	width: 56px;
+	height: 18px;
+	border: 1px rgb(92, 72, 40);
+	background-color: rgba(0, 0, 0, 150);
+}
+.em-moeda.gold { left: 0; }
+.em-moeda.cash { left: 57px; }
+.em-moeda.tickets { left: 114px; }
+.em-moeda-label, .em-moeda-valor {
+	position: absolute;
+	top: 3px;
+	transform-origin: left top;
+	font-weight: bold;
+}
+.em-moeda-label { left: 3px; }
+.em-moeda-valor { left: 13px; }
+.em-moeda.gold .em-moeda-label, .em-moeda.gold .em-moeda-valor { color: rgb(255, 210, 90); }
+.em-moeda.cash .em-moeda-label, .em-moeda.cash .em-moeda-valor { color: rgb(120, 230, 140); }
+.em-moeda.tickets .em-moeda-label, .em-moeda.tickets .em-moeda-valor { color: rgb(130, 190, 255); }
