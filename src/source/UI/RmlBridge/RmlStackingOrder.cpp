@@ -115,6 +115,9 @@ constexpr DocumentPlacement Placements[] = {
     {"crywolf.rml", 10.0f, MainScene},
     // CInGameShop::GetLayerDepth(): the shop sits above crywolf and below kanturu_enter.
     {"in_game_shop.rml", 10.08f, MainScene},
+    // Eminence: a roleta (tecla Y) e o painel de eventos ficam por cima do chat e dos nomes, como a loja.
+    {"eminence_roleta.rml", 10.08f, MainScene},
+    {"eminence_eventos.rml", 10.08f, MainScene},
     // The shop's own buy dialog, above the shop it opens from.
     {"igs_buy_package.rml", 10.09f, MainScene},
     {"igs_buy_select.rml", 10.09f, MainScene},

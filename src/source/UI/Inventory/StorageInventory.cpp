@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "UI/Inventory/StorageInventory.h"
+#include "Eminence/Moedas.h"
 #include "I18N/All.h"
 
 #include "Audio/DSPlaySound.h"
@@ -367,6 +368,11 @@ void CStorageInventory::BindRmlModel(Rml::DataModelConstructor& c, StorageRmlMod
             else
                 ShowStorageLockPinDialog();
         });
+    // Eminence: setas para trocar de bau (1..100). O servidor fecha, troca e abre de novo.
+    c.BindEventCallback("storage_bau_anterior",
+        [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { Eminence::Moedas::TrocarBau(-1); });
+    c.BindEventCallback("storage_bau_proximo",
+        [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { Eminence::Moedas::TrocarBau(1); });
     c.BindEventCallback("storage_expand_click",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
         {
@@ -503,8 +509,22 @@ void CStorageInventory::SyncRmlModel()
     };
 
     // "Storage (open/close)" title text, red when locked.
+    // Eminence: o numero do bau vem do servidor (#EMBA), pedido quando a janela abre.
+    const bool visivel = IsVisible();
+    if (visivel && !m_EminenceEraVisivel)
+    {
+        Eminence::Moedas::PedirBau();
+    }
+    m_EminenceEraVisivel = visivel;
     wchar_t titleBuf[128];
-    mu_swprintf(titleBuf, L"%ls (%ls)", I18N::Game::Storage, m_bLock ? I18N::Game::Close : I18N::Game::Open);
+    if (const auto& bau = Eminence::Moedas::BauAtual(); bau.Tem)
+    {
+        mu_swprintf(titleBuf, L"Ba\u00fa %d/%d (%ls)", bau.Atual, bau.Limite, m_bLock ? I18N::Game::Close : I18N::Game::Open);
+    }
+    else
+    {
+        mu_swprintf(titleBuf, L"%ls (%ls)", I18N::Game::Storage, m_bLock ? I18N::Game::Close : I18N::Game::Open);
+    }
     syncWide(&StorageRmlModel::title, "title", titleBuf);
     syncBool(&StorageRmlModel::titleLocked, "title_locked", m_bLock);
 
