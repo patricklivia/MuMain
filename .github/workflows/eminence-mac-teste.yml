@@ -89,6 +89,14 @@ jobs:
         with:
           pattern: prova-*
           path: provas
+      - name: Uma prova so tambem vai para a pasta da versao dela
+        run: |
+          # com um artefato so, o download nao cria a pasta prova-NN
+          if [ -f provas/resultado.txt ]; then
+            v=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[].name|select(startswith("prova-"))][0]')
+            mkdir "provas/$v"; find provas -maxdepth 1 -type f -exec mv -t "provas/$v" {} +
+          fi
+          ls -R provas
       - name: Provas no ramo eminence-mac-logs
         run: |
           rm -rf /tmp/l; cp -r provas /tmp/l; cd /tmp/l; echo "$GITHUB_SHA run $GITHUB_RUN_NUMBER" > commit.txt
@@ -105,6 +113,11 @@ jobs:
             gh run download "$run" -n "mac-$v" -D app && arquivos+=("app/MU-Eminence-Mac-$v.tar.gz")
           done
           [ "${#arquivos[@]}" -gt 0 ] || { echo "nenhuma versao abriu; nada publicado"; exit 1; }
-          gh release delete mac-teste --yes --cleanup-tag 2>/dev/null || true
-          gh release create mac-teste "${arquivos[@]}" mac/instalar.sh --target "$GITHUB_SHA" --prerelease \
-            --title "MU Eminence Mac (teste $GITHUB_RUN_NUMBER)" --notes "Versao de teste para Mac com chip Apple (commit $GITHUB_SHA)."
+          # troca so as versoes que abriram; a outra continua com o ultimo pacote que abriu
+          titulo="MU Eminence Mac (teste $GITHUB_RUN_NUMBER)"; notas="Versao de teste para Mac com chip Apple (commit $GITHUB_SHA)."
+          if gh release view mac-teste >/dev/null 2>&1; then
+            gh release upload mac-teste "${arquivos[@]}" mac/instalar.sh --clobber
+            gh release edit mac-teste --title "$titulo" --notes "$notas"
+          else
+            gh release create mac-teste "${arquivos[@]}" mac/instalar.sh --target "$GITHUB_SHA" --prerelease --title "$titulo" --notes "$notas"
+          fi
