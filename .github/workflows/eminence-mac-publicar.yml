@@ -1,0 +1,29 @@
+name: Eminence Mac publicar provado
+# Publica na release mac-teste um pacote de uma compilacao anterior cuja prova diz ABERTO.
+# Para quando o GitHub fica sem Mac livre e a etapa de publicar nao roda.
+on:
+  push:
+    branches: [eminence-mac-publicar]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: "52424401411"
+      COMMIT: a9429bfc3aa6afd540ab06066615ef96527d4458
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set -e
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha)" = "$COMMIT" ]
+          gh run download "$RUN" -n prova-26 -D prova
+          cat prova/resultado.txt; grep -q ABERTO prova/resultado.txt
+          gh run download "$RUN" -n mac-26 -D app
+          f=app/MU-Eminence-Mac-26.tar.gz
+          tar tzf "$f" > lista.txt; wc -l lista.txt; grep -E 'eminence_roleta_fundo|my_inventory|Contents/MacOS/' lista.txt | head
+          grep -q eminence_roleta_fundo lista.txt
+          gh release upload mac-teste "$f" mac/instalar.sh --clobber
+          gh release edit mac-teste --title "MU Eminence Mac (teste 29/12)" --notes "Versao de teste para Mac com chip Apple. macOS 26: commit $COMMIT. macOS 15: ainda a de 20/12."
