@@ -104,7 +104,11 @@ jobs:
           cd src/bin/Data/Interface/RmlUi
           out="$GITHUB_WORKSPACE/android/app/src/main/assets/dados/Data/Interface/RmlUi"
           cp --parents workspace.rml eminence_eventos.rml eminence_roleta.rml \
-            themes/*/workspace.rcss themes/*/eminence_*.rcss "$out/"
+            themes/*/workspace.rcss themes/*/eminence_*.rcss \
+            themes/*/my_inventory.* themes/*/storage.* "$out/"
+          # fundo da roleta: nos dois lugares onde o jogo procura (os mesmos do launcher do PC)
+          cp ../eminence_roleta_fundo.OZJ "$out/../"
+          cp ../eminence_roleta_fundo.OZJ "$out/themes/"
           find "$out" -type f
 
       - name: Montar o APK
