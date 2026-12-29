@@ -1,0 +1,140 @@
+{
+  "formatVersion": 1,
+  "group": 12,
+  "items": [
+    {
+      "number": 220,
+      "name": {
+        "en": "Cape of Glory of Divine",
+        "pt": "Capa Glory of Divine"
+      },
+      "options": [
+        "luck"
+      ],
+      "description": [
+        {
+          "text": "@damageIncrease",
+          "values": {
+            "percent": "table:wingDamageIncrease3rd"
+          }
+        },
+        {
+          "text": "@damageAbsorb",
+          "values": {
+            "percent": "table:wingDamageAbsorb3rd"
+          }
+        },
+        {
+          "text": "@increaseSpeed"
+        },
+        {
+          "text": {
+            "en": "Eminence: +1000 max HP",
+            "pt": "Eminence: +1000 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +200 damage",
+            "pt": "Eminence: +200 de dano"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +5% double damage rate",
+            "pt": "Eminence: +5% de chance de dano duplo"
+          },
+          "color": "blue"
+        }
+      ],
+      "width": 4,
+      "height": 3,
+      "slot": "wings",
+      "wingTier": "third",
+      "statProfile": "thirdTierWing",
+      "level": 150,
+      "durability": 220,
+      "defense": 75,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "tags": [
+        "cape",
+        "valuable"
+      ]
+    },
+    {
+      "number": 221,
+      "name": {
+        "en": "Cape of Aniversary",
+        "pt": "Capa Aniversary"
+      },
+      "options": [
+        "luck"
+      ],
+      "description": [
+        {
+          "text": "@damageIncrease",
+          "values": {
+            "percent": "table:wingDamageIncrease3rd"
+          }
+        },
+        {
+          "text": "@damageAbsorb",
+          "values": {
+            "percent": "table:wingDamageAbsorb3rd"
+          }
+        },
+        {
+          "text": "@increaseSpeed"
+        },
+        {
+          "text": {
+            "en": "Eminence: +1000 max HP",
+            "pt": "Eminence: +1000 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +200 damage",
+            "pt": "Eminence: +200 de dano"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +5% double damage rate",
+            "pt": "Eminence: +5% de chance de dano duplo"
+          },
+          "color": "blue"
+        }
+      ],
+      "width": 4,
+      "height": 3,
+      "slot": "wings",
+      "wingTier": "third",
+      "statProfile": "thirdTierWing",
+      "level": 150,
+      "durability": 220,
+      "defense": 75,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "tags": [
+        "cape",
+        "valuable"
+      ]
+    }
+  ]
+}

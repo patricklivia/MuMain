@@ -1,0 +1,200 @@
+{
+  "formatVersion": 1,
+  "group": 8,
+  "items": [
+    {
+      "number": 273,
+      "name": {
+        "en": "Armor Glory of Divine M",
+        "pt": "Armadura Glory of Divine M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 274,
+      "name": {
+        "en": "Armor Glory of Divine F",
+        "pt": "Armadura Glory of Divine F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 275,
+      "name": {
+        "en": "Armor Aniversary M",
+        "pt": "Armadura Aniversary M"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 110,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "rageFighter": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "number": 276,
+      "name": {
+        "en": "Armor Aniversary F",
+        "pt": "Armadura Aniversary F"
+      },
+      "options": [
+        "luck"
+      ],
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "statProfile": "armor",
+      "level": 146,
+      "durability": 86,
+      "defense": 85,
+      "requirements": {
+        "level": 380
+      },
+      "classRequirements": {
+        "fairyElf": 1,
+        "summoner": 1
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Eminence: +400 max HP",
+            "pt": "Eminence: +400 de vida máxima"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +300 max SD",
+            "pt": "Eminence: +300 de SD máximo"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Eminence: +50 defense",
+            "pt": "Eminence: +50 de defesa"
+          },
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}

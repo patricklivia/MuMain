@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "group": 11,
+  "models": [
+    {
+      "number": 273,
+      "file": "Data/Eminence/kits/glory-m/bootmale138.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0032
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 274,
+      "file": "Data/Eminence/kits/glory-f/BootMale139.bmd",
+      "textureFolders": [
+        "Eminence/kits/glory-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0032
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 275,
+      "file": "Data/Eminence/kits/aniversary-m/BootMale141.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-m"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0032
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    },
+    {
+      "number": 276,
+      "file": "Data/Eminence/kits/aniversary-f/BootMale140.bmd",
+      "textureFolders": [
+        "Eminence/kits/aniversary-f"
+      ],
+      "inventory": {
+        "anchor": [
+          0.5,
+          0.9
+        ],
+        "scale": 0.0032
+      },
+      "glow": {
+        "color": "pesteFosco",
+        "shineColor": "pesteFosco",
+        "level": 31,
+        "excellent": false
+      },
+      "material": {
+        "specular": 0
+      }
+    }
+  ]
+}

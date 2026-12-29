@@ -6,7 +6,7 @@ name: Eminence Android APK
 
 on:
   push:
-    branches: [eminence-android]
+    branches: [eminence-android, eminence-android-correcao]
   workflow_dispatch:
 
 concurrency:
@@ -98,6 +98,19 @@ jobs:
           set -o pipefail
           cmake --build "$BUILD_DIR" --target Main -- -k 0 2>&1 | tee ci-logs/build.log
 
+      - name: Telas do Eminence iguais às deste código
+        run: |
+          # Copiadas na hora de compilar (não ficam guardadas no app), para as telas nunca ficarem mais velhas que o jogo.
+          cd src/bin/Data/Interface/RmlUi
+          out="$GITHUB_WORKSPACE/android/app/src/main/assets/dados/Data/Interface/RmlUi"
+          cp --parents workspace.rml eminence_eventos.rml eminence_roleta.rml \
+            themes/*/workspace.rcss themes/*/eminence_*.rcss \
+            themes/*/my_inventory.* themes/*/storage.* "$out/"
+          # fundo da roleta: nos dois lugares onde o jogo procura (os mesmos do launcher do PC)
+          cp ../eminence_roleta_fundo.OZJ "$out/../"
+          cp ../eminence_roleta_fundo.OZJ "$out/themes/"
+          find "$out" -type f
+
       - name: Montar o APK
         id: apk
         env:
@@ -160,10 +173,11 @@ jobs:
           gh release create android-teste MU-Eminence-Android.apk \
             --target "${{ github.sha }}" --prerelease \
             --title "MU Eminence Android (teste ${{ github.run_number }})" \
-            --notes "APK de teste gerado automaticamente do ramo eminence-android (commit ${{ github.sha }})."
+            --notes "APK de teste gerado automaticamente do ramo ${{ github.ref_name }} (commit ${{ github.sha }})."
           echo "https://github.com/${{ github.repository }}/releases/download/android-teste/MU-Eminence-Android.apk" > ci-logs/apk-url.txt
           # Assinado com a chave oficial: também vira a versão para os jogadores (link fixo do site).
-          if [ -n "${{ secrets.EMINENCE_KEYSTORE_BASE64 }}" ]; then
+          # Só o ramo eminence-android publica para os jogadores; os ramos de correção param no APK de teste.
+          if [ "${{ github.ref }}" = "refs/heads/eminence-android" ] && [ -n "${{ secrets.EMINENCE_KEYSTORE_BASE64 }}" ]; then
             # versao.txt: o app compara com a versao instalada e oferece a atualizacao sozinho
             grep -oP 'versionCode\s+\K[0-9]+' android/app/build.gradle | head -1 > versao.txt
             echo "versao para o app: $(cat versao.txt)"
@@ -176,7 +190,7 @@ jobs:
           fi
 
       - name: Publicar os arquivos do jogo (Releases -> android-dados), só quando mudam
-        if: steps.apk.outcome == 'success'
+        if: steps.apk.outcome == 'success' && github.ref == 'refs/heads/eminence-android'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -198,7 +212,7 @@ jobs:
             --notes "Arquivos do jogo baixados pelo app na primeira abertura. versao=$version"
 
       - name: Publicar os sons (Releases -> eminence-sons), só quando mudam
-        if: steps.apk.outcome == 'success'
+        if: steps.apk.outcome == 'success' && github.ref == 'refs/heads/eminence-android'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -241,4 +255,4 @@ jobs:
           git config user.email "eminence-ci@users.noreply.github.com"
           git add -A
           git commit -q -m "logs do run ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/eminence-android-logs
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/${{ github.ref_name }}-logs

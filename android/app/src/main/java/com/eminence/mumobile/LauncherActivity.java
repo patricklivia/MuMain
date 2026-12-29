@@ -67,6 +67,8 @@ public class LauncherActivity extends Activity {
     private static final String SOUNDS_URL =
             "https://github.com/patricklivia/MuMain/releases/download/eminence-sons/Sons.zip";
     private static final String SOUNDS_MARKER = "eminence-sons.ok";
+    /** The phone's item tables are the published ones again (see ItemTables). */
+    private static final String ITEMS_MARKER = "eminence-itens-v1.ok";
     private static final String DEFAULT_PC = "192.168.15.90";
     private static final String DEFAULT_HOST = "179.199.147.193";
     private static final String DEFAULT_PORT = "44406";
@@ -462,7 +464,7 @@ public class LauncherActivity extends Activity {
         }
         getSharedPreferences("eminence", MODE_PRIVATE).edit().putString("host", host).putString("port", port).apply();
 
-        if (dataInstalled() && eminenceInstalled() && soundsInstalled()) {
+        if (dataInstalled() && eminenceInstalled() && itemsRestored() && soundsInstalled()) {
             startGame(host, port);
             return;
         }
@@ -480,6 +482,13 @@ public class LauncherActivity extends Activity {
                 }
                 if (!eminenceInstalled()) {
                     installEminencePackage();
+                } else if (!itemsRestored()) {
+                    try {
+                        restoreItemTables();
+                    } catch (IOException later) {
+                        // file server down: play with what is installed, try again next start
+                        android.util.Log.w("MUEminence", "item tables", later);
+                    }
                 }
                 if (!soundsInstalled()) {
                     try {
@@ -534,6 +543,7 @@ public class LauncherActivity extends Activity {
             }
             install(zip, "Data/", "Instalando Eminence");
             writeMarker(EMINENCE_MARKER, zip.length());
+            writeMarker(ITEMS_MARKER, zip.length());
             //noinspection ResultOfMethodCallIgnored
             zip.delete();
             return;
@@ -541,6 +551,34 @@ public class LauncherActivity extends Activity {
         // Play with the base files; the button offers the Eminence files again next time.
         show("Arquivos do Eminence indisponíveis agora (" + (last != null ? last.getMessage() : "?")
                 + "). O jogo abre com os arquivos base.", 1, 1);
+    }
+
+    private boolean itemsRestored() {
+        return new File(gameDir(), ITEMS_MARKER).exists();
+    }
+
+    /** Puts back the item tables that versions up to 1.4.0 replaced with an old copy (a few KB). */
+    private void restoreItemTables() throws IOException {
+        show("Atualizando a lista de itens (sets do Zodíaco)...", 0, 1);
+        try {
+            ItemTables.restore(EMINENCE_URL, new File(gameDir(), "Data/Items"));
+            writeMarker(ITEMS_MARKER, 0);
+        } catch (ItemTables.NoRangeException whole) {
+            installEminencePackage();
+        }
+    }
+
+    /** Items that came with the app and that the downloaded tables may not have yet. */
+    private void addExtraItems() {
+        for (String table : ItemTables.TABLES) {
+            for (String name : new String[]{table, "Models/" + table}) {
+                try (InputStream in = getAssets().open("itens-extra/" + name)) {
+                    ItemTables.addMissing(new File(gameDir(), "Data/Items/" + name), readAll(in));
+                } catch (IOException error) {
+                    android.util.Log.w("MUEminence", "itens-extra/" + name, error);
+                }
+            }
+        }
     }
 
     private void writeMarker(String name, long size) throws IOException {
@@ -746,6 +784,7 @@ public class LauncherActivity extends Activity {
             return;
         }
         copyBundledData("dados", gameDir());
+        addExtraItems();
         startActivity(new Intent(this, GameActivity.class));
         finish();
     }
