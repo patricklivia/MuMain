@@ -76,10 +76,13 @@ jobs:
             if otool -L "$f" | tail -n +2 | grep -E '/opt/homebrew|/usr/local|/Users/'; then echo "biblioteca de fora em $f"; exit 1; fi
           done
           ( cd src/bin/Data/Interface/RmlUi
-            for f in workspace.rml eminence_*.rml themes/*/workspace.rcss themes/*/eminence_*.rcss; do
+            for f in workspace.rml eminence_*.rml themes/*/workspace.rcss themes/*/eminence_*.rcss themes/*/my_inventory.* themes/*/storage.*; do
               mkdir -p "$GITHUB_WORKSPACE/pacote/Data/Interface/RmlUi/$(dirname "$f")"
               cp "$f" "$GITHUB_WORKSPACE/pacote/Data/Interface/RmlUi/$f"
             done )
+          # fundo da roleta: nos dois lugares onde o jogo procura (os mesmos do launcher do PC)
+          cp src/bin/Data/Interface/eminence_roleta_fundo.OZJ pacote/Data/Interface/
+          cp src/bin/Data/Interface/eminence_roleta_fundo.OZJ pacote/Data/Interface/RmlUi/themes/
           tar -czf "MU-Eminence-Mac-${{ matrix.macos }}.tar.gz" -C pacote "MU Eminence.app" Data
           ls -la *.tar.gz
 

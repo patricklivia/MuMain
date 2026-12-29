@@ -5,7 +5,9 @@
 #include "Network/Server/WSclient.h"
 
 #include <cwchar>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 namespace Eminence::Moedas
 {
